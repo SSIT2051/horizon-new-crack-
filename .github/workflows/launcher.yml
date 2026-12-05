@@ -145,20 +145,25 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    env:
+      RELEASE_SIGNING_KEY: ${{ secrets.RELEASE_SIGNING_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           path: dist
           merge-multiple: true
-      - name: Sign the checksums (SHA256SUMS, SHA256SUMS.sig)
-        env:
-          RELEASE_SIGNING_KEY: ${{ secrets.RELEASE_SIGNING_KEY }}
+      - name: Checksums (signed when RELEASE_SIGNING_KEY is set)
         run: |
-          [[ -n "$RELEASE_SIGNING_KEY" ]] || { echo "::error::The RELEASE_SIGNING_KEY secret is not set"; exit 1; }
-          bash tools/ci/sign_release.sh "$GITHUB_REF_NAME" dist/*
+          if [[ -n "$RELEASE_SIGNING_KEY" ]]; then
+            bash tools/ci/sign_release.sh "$GITHUB_REF_NAME" dist/*
+          else
+            echo "::warning::RELEASE_SIGNING_KEY is not set: publishing unsigned SHA256SUMS."
+            (cd dist && find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%f\n' | sort | xargs sha256sum > SHA256SUMS)
+          fi
       - uses: dtolnay/rust-toolchain@stable
       - name: The signature, checked as launchers check it
+        if: env.RELEASE_SIGNING_KEY != ''
         run: cargo run --locked --quiet -p horizon-release-sign -- verify --tag "$GITHUB_REF_NAME" dist
       - uses: softprops/action-gh-release@v2
         with:
@@ -167,5 +172,6 @@ jobs:
             dist/*
             install.ps1
             install.sh
+            tools/elyby/update-launcher.sh
           make_latest: true
           generate_release_notes: true

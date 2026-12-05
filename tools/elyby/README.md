@@ -37,6 +37,92 @@ the result:
   --ref main --test
 ```
 
+## Installing and updating from the fork (curl)
+
+The fork publishes launcher builds at
+`https://github.com/SSIT2051/horizon-new-crack-/releases`. The updater detects the OS and CPU
+(CachyOS/Arch is Linux x86_64, so it takes `horizon-launcher-linux-x86_64.tar.gz`) and verifies
+the release's `SHA256SUMS` before replacing the binary.
+
+Install once:
+
+```bash
+curl -fsSL https://github.com/SSIT2051/horizon-new-crack-/releases/latest/download/install.sh \
+  | HORIZON_REPO=SSIT2051/horizon-new-crack- sh
+```
+
+Update:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/SSIT2051/horizon-new-crack-/elyby-auth/tools/elyby/update-launcher.sh \
+  -o ~/.local/bin/update-horizon
+chmod +x ~/.local/bin/update-horizon
+update-horizon --check   # exit 1 when an update exists
+update-horizon
+```
+
+`--dry-run` downloads and verifies without installing; `--tag` pins a release; `--install-dir`
+installs somewhere else. The script resolves a symlinked launcher and keeps a `.bak` copy.
+
+Daily automatic updates on CachyOS with a systemd user timer:
+
+```ini
+# ~/.config/systemd/user/horizon-update.service
+[Unit]
+Description=Update Horizon Offline Launcher
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/update-horizon
+```
+
+```ini
+# ~/.config/systemd/user/horizon-update.timer
+[Unit]
+Description=Daily Horizon Offline Launcher update
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+```
+
+```bash
+systemctl --user daemon-reload
+systemctl --user enable --now horizon-update.timer
+```
+
+Or with cron: `0 6 * * * "$HOME/.local/bin/update-horizon" >> "$HOME/.local/state/horizon-update.log" 2>&1`.
+
+On Windows, run the same script from Git Bash after installing with `install.ps1`:
+
+```powershell
+$env:HORIZON_REPO = "SSIT2051/horizon-new-crack-"
+irm https://github.com/SSIT2051/horizon-new-crack-/releases/latest/download/install.ps1 | iex
+```
+
+### Where releases come from
+
+`.github/workflows/upstream-account-sync.yml` runs weekly. When GitLab has new account fixes,
+it merges them, runs the test suite, pushes `upstream-account-sync`, and tags the tested commit
+as `launcher@X.Y.Z` (skipping a tag when that upstream commit was already released). The tag
+triggers `.github/workflows/launcher.yml`, which builds every platform and publishes the
+release. The curl updater follows `releases/latest`, so the next timer run installs it.
+
+If `RELEASE_SIGNING_KEY` is set in the repository, the release is signed as before. If it is
+not set, the release is published unsigned with a plain `SHA256SUMS`; the curl updater checks
+that checksum. The in-app **Update** button still verifies signatures and follows
+`gerdaroot/Horizon-Offline-Launcher`, so use the curl updater for fork releases.
+
+Create a release by hand at any time:
+
+```bash
+git tag launcher@1.4.5
+git push origin launcher@1.4.5
+```
+
 ## Keeping up with upstream
 
 ```bash

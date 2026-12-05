@@ -7,6 +7,10 @@
   One line, in PowerShell:
     irm https://github.com/gerdaroot/Horizon-Offline-Launcher/releases/latest/download/install.ps1 | iex
 
+  From a fork, set HORIZON_REPO first (the release must exist there):
+    $env:HORIZON_REPO = "SSIT2051/horizon-new-crack-"
+    irm https://github.com/SSIT2051/horizon-new-crack-/releases/latest/download/install.ps1 | iex
+
   Or with a launcher you built yourself (build.ps1 does this for you):
     .\install.ps1 -Exe launcher\target\release\horizon-launcher.exe
 #>
@@ -18,7 +22,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$Repo = "gerdaroot/Horizon-Offline-Launcher"
+$Repo = if ($env:HORIZON_REPO) { $env:HORIZON_REPO } else { "gerdaroot/Horizon-Offline-Launcher" }
 $Asset = "horizon-launcher-windows-x64.zip"
 $Name = "Horizon Offline Launcher"
 $Dir = Join-Path $env:LOCALAPPDATA "Programs\HorizonOfflineLauncher"
@@ -52,6 +56,19 @@ if ($Exe) {
     New-Item -ItemType Directory -Force -Path $work | Out-Null
     $zip = Join-Path $work $Asset
     Invoke-WebRequest -Uri $url -OutFile $zip -UseBasicParsing
+    $sumsUrl = "https://github.com/$Repo/releases/latest/download/SHA256SUMS"
+    try {
+        $sums = (Invoke-WebRequest -Uri $sumsUrl -UseBasicParsing).Content
+        $line = ($sums -split "`n") | Where-Object { $_ -match "\s\*?$([regex]::Escape($Asset))\s*$" } | Select-Object -First 1
+        if ($line) {
+            $expected = ($line -split "\s+")[0].ToLower()
+            $actual = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
+            if ($expected -ne $actual) { throw "Checksum mismatch for $Asset" }
+            Say "Checksum verified"
+        }
+    } catch {
+        if ($_.Exception.Message -like "*Checksum mismatch*") { throw }
+    }
     Expand-Archive $zip -DestinationPath $work -Force
     $new = Get-ChildItem $work -Recurse -Filter "horizon-launcher.exe" | Select-Object -First 1
     if (-not $new) { throw "The download has no horizon-launcher.exe" }

@@ -8,6 +8,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write
 
 env:
   HORIZON_TELEMETRY_URL: "0"
@@ -20,6 +21,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          fetch-tags: true
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
@@ -64,3 +66,35 @@ jobs:
             gh pr create --base "$base" --head upstream-account-sync \
               --title "Sync upstream account fixes" --body "$body"
           fi
+
+      - name: Tag a launcher release
+        if: steps.sync.outputs.status == 'synced'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          work="$RUNNER_TEMP/horizon-sync"
+          upstream="$(git -C "$work" show HEAD:patches/upstream-base/COMMIT)"
+          latest_tag="$(git -C "$work" tag -l 'launcher@*' | sort -V | tail -1)"
+          if [ -n "$latest_tag" ] && gh release view "$latest_tag" >/dev/null 2>&1; then
+            released="$(gh api "repos/${{ github.repository }}/contents/patches/upstream-base/COMMIT?ref=$latest_tag" --jq '.content' 2>/dev/null | base64 -d 2>/dev/null || true)"
+            if [ "$released" = "$upstream" ]; then
+              echo "Already released upstream $upstream as $latest_tag"
+              exit 0
+            fi
+          fi
+          latest_version="${latest_tag#launcher@}"
+          if [ -z "$latest_version" ]; then
+            latest_version="$(sed -n 's/^version = "\(.*\)"/\1/p' launcher/Cargo.toml | head -1)"
+          fi
+          IFS=. read -r major minor patch <<< "$latest_version"
+          next="$major.$minor.$((patch + 1))"
+          tag="launcher@$next"
+          while git -C "$work" ls-remote --exit-code --tags origin "$tag" >/dev/null 2>&1; do
+            patch=$((patch + 1))
+            next="$major.$minor.$patch"
+            tag="launcher@$next"
+          done
+          git -C "$work" -c user.name="Horizon sync" -c user.email="horizon-sync@users.noreply.github.com" tag -a "$tag" -m "Horizon Offline Launcher $next (upstream account sync)"
+          git -C "$work" push origin "$tag"
+          gh workflow run launcher.yml --ref "$tag"
+          echo "Tagged $tag and started the launcher release build."
