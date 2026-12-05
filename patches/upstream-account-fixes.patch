@@ -1,0 +1,2436 @@
+diff --git a/launcher/lang/af.json b/launcher/lang/af.json
+index fe9db1a3..007c085b 100644
+--- a/launcher/lang/af.json
++++ b/launcher/lang/af.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Gee as geskenk",
+   "Looks": "Voorkomste",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/ar.json b/launcher/lang/ar.json
+index 3bd51155..d0b16586 100644
+--- a/launcher/lang/ar.json
++++ b/launcher/lang/ar.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "إهداء",
+   "Looks": "إطلالات",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/az.json b/launcher/lang/az.json
+index 07b672f0..6489bc8d 100644
+--- a/launcher/lang/az.json
++++ b/launcher/lang/az.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Hədiyyə et",
+   "Looks": "Görünüşlər",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/ba.json b/launcher/lang/ba.json
+index 63491278..5a6e853e 100644
+--- a/launcher/lang/ba.json
++++ b/launcher/lang/ba.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Бүләк итергә",
+   "Looks": "Образдар",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/be.json b/launcher/lang/be.json
+index b0bf5364..84fe7430 100644
+--- a/launcher/lang/be.json
++++ b/launcher/lang/be.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Падараваць",
+   "Looks": "Вобразы",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/bg.json b/launcher/lang/bg.json
+index d3780dd3..0408657d 100644
+--- a/launcher/lang/bg.json
++++ b/launcher/lang/bg.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Подари",
+   "Looks": "Визии",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/br.json b/launcher/lang/br.json
+index 1a4fc636..f453f80a 100644
+--- a/launcher/lang/br.json
++++ b/launcher/lang/br.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Reiñ e profad",
+   "Looks": "Neuzioù",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/bs.json b/launcher/lang/bs.json
+index cf4e4204..7d3491af 100644
+--- a/launcher/lang/bs.json
++++ b/launcher/lang/bs.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Pokloni",
+   "Looks": "Izgledi",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/ca.json b/launcher/lang/ca.json
+index 06542d8d..b372af50 100644
+--- a/launcher/lang/ca.json
++++ b/launcher/lang/ca.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Regala",
+   "Looks": "Estils",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/cs.json b/launcher/lang/cs.json
+index 793bca32..b5eb5979 100644
+--- a/launcher/lang/cs.json
++++ b/launcher/lang/cs.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Darovat",
+   "Looks": "Vzhledy",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/cv.json b/launcher/lang/cv.json
+index e16a50e3..89519d3b 100644
+--- a/launcher/lang/cv.json
++++ b/launcher/lang/cv.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Парне пар",
+   "Looks": "Сăнарсем",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/cy.json b/launcher/lang/cy.json
+index 1d3bc54e..ea1eeb4c 100644
+--- a/launcher/lang/cy.json
++++ b/launcher/lang/cy.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Rhoi fel anrheg",
+   "Looks": "Gwisgoedd",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/da.json b/launcher/lang/da.json
+index 12ca7e2d..9c582ea8 100644
+--- a/launcher/lang/da.json
++++ b/launcher/lang/da.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Giv i gave",
+   "Looks": "Looks",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/de.json b/launcher/lang/de.json
+index d2da369d..d4e810f2 100644
+--- a/launcher/lang/de.json
++++ b/launcher/lang/de.json
+@@ -1252,7 +1252,6 @@
+   "Choose jar…": "Jar wählen…",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Von selbst im Ordner deines Launchers gefunden. Oder wähle die Datei {version}.jar.",
+   "Minecraft jar": "Minecraft-Jar",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "Diese Launcher-Version hat keine Microsoft-Anmeldung (HORIZON_MSA_CLIENT_ID).",
+   "Offline launcher {version}": "Offline-Launcher {version}",
+   "Ely.by account · Ely.by servers": "Ely.by account · Ely.by servers",
+   "Ely.by could not confirm your account. Sign in again and retry.": "Ely.by could not confirm your account. Sign in again and retry.",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/el.json b/launcher/lang/el.json
+index 7b1ed504..5ad190b0 100644
+--- a/launcher/lang/el.json
++++ b/launcher/lang/el.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Δώρο",
+   "Looks": "Εμφανίσεις",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/eo.json b/launcher/lang/eo.json
+index e9874835..d219bb93 100644
+--- a/launcher/lang/eo.json
++++ b/launcher/lang/eo.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Donaci",
+   "Looks": "Aspektoj",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/es.json b/launcher/lang/es.json
+index e961938d..7b6bb8c9 100644
+--- a/launcher/lang/es.json
++++ b/launcher/lang/es.json
+@@ -1252,7 +1252,6 @@
+   "Choose jar…": "Elegir jar…",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Encontrado solo en la carpeta de tu launcher. O elige el archivo {version}.jar.",
+   "Minecraft jar": "Jar de Minecraft",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "Esta versión del launcher no tiene inicio de sesión de Microsoft (HORIZON_MSA_CLIENT_ID).",
+   "Offline launcher {version}": "Launcher sin conexión {version}",
+   "Ely.by account · Ely.by servers": "Ely.by account · Ely.by servers",
+   "Ely.by could not confirm your account. Sign in again and retry.": "Ely.by could not confirm your account. Sign in again and retry.",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/et.json b/launcher/lang/et.json
+index 2b193cbc..506b7f32 100644
+--- a/launcher/lang/et.json
++++ b/launcher/lang/et.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Kingi",
+   "Looks": "Välimused",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/eu.json b/launcher/lang/eu.json
+index da55d4fa..1c561dcf 100644
+--- a/launcher/lang/eu.json
++++ b/launcher/lang/eu.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Oparitu",
+   "Looks": "Itxurak",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/fa.json b/launcher/lang/fa.json
+index 4d20a9c5..96ac1d0d 100644
+--- a/launcher/lang/fa.json
++++ b/launcher/lang/fa.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "هدیه دادن",
+   "Looks": "ظاهرها",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/fi.json b/launcher/lang/fi.json
+index 58da5151..865371e4 100644
+--- a/launcher/lang/fi.json
++++ b/launcher/lang/fi.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Lahjoita",
+   "Looks": "Asut",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/fil.json b/launcher/lang/fil.json
+index 0532986b..77a04be5 100644
+--- a/launcher/lang/fil.json
++++ b/launcher/lang/fil.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Iregalo",
+   "Looks": "Mga look",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/fo.json b/launcher/lang/fo.json
+index 180bdbef..3e47da7a 100644
+--- a/launcher/lang/fo.json
++++ b/launcher/lang/fo.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Gev í gávu",
+   "Looks": "Útsjónir",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/fr.json b/launcher/lang/fr.json
+index 93c2b70f..6b630401 100644
+--- a/launcher/lang/fr.json
++++ b/launcher/lang/fr.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Offrir",
+   "Looks": "Tenues",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "Un compte Microsoft joue sur les serveurs en ligne avec votre nom et votre skin, et permet à Horizon de télécharger Minecraft chez Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "Cette version du launcher n'a pas de connexion Microsoft (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Jar de Minecraft",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Trouvé tout seul dans le dossier de votre launcher. Ou choisissez le fichier {version}.jar.",
+   "Choose jar…": "Choisir le jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/fur.json b/launcher/lang/fur.json
+index 395ca776..2333dd78 100644
+--- a/launcher/lang/fur.json
++++ b/launcher/lang/fur.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Regale",
+   "Looks": "Stîi",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/fy.json b/launcher/lang/fy.json
+index d43f33d7..2e62f4aa 100644
+--- a/launcher/lang/fy.json
++++ b/launcher/lang/fy.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Kado jaan",
+   "Looks": "Looks",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/ga.json b/launcher/lang/ga.json
+index 8c884d03..c0924f55 100644
+--- a/launcher/lang/ga.json
++++ b/launcher/lang/ga.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Tabhair mar bhronntanas",
+   "Looks": "Stíleanna",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/gd.json b/launcher/lang/gd.json
+index 99aa3395..592a7588 100644
+--- a/launcher/lang/gd.json
++++ b/launcher/lang/gd.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Thoir mar thiodhlac",
+   "Looks": "Coltasan",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/gl.json b/launcher/lang/gl.json
+index d88730e5..de511c2a 100644
+--- a/launcher/lang/gl.json
++++ b/launcher/lang/gl.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Agasallar",
+   "Looks": "Estilos",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/haw.json b/launcher/lang/haw.json
+index 38121e0e..a1e7af1a 100644
+--- a/launcher/lang/haw.json
++++ b/launcher/lang/haw.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Hāʻawi makana",
+   "Looks": "Nā helehelena",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/he.json b/launcher/lang/he.json
+index 2c585d6a..d3dc54c0 100644
+--- a/launcher/lang/he.json
++++ b/launcher/lang/he.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "מתנה",
+   "Looks": "מראות",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/hi.json b/launcher/lang/hi.json
+index 2dab8c7b..e21500dc 100644
+--- a/launcher/lang/hi.json
++++ b/launcher/lang/hi.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "उपहार दें",
+   "Looks": "लुक",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/hr.json b/launcher/lang/hr.json
+index 83a1c1d6..19c44762 100644
+--- a/launcher/lang/hr.json
++++ b/launcher/lang/hr.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Pokloni",
+   "Looks": "Izgledi",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/hu.json b/launcher/lang/hu.json
+index bd22c8c1..5cb3b4bd 100644
+--- a/launcher/lang/hu.json
++++ b/launcher/lang/hu.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Ajándékozás",
+   "Looks": "Szettek",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/hy.json b/launcher/lang/hy.json
+index e675a7b1..968e879a 100644
+--- a/launcher/lang/hy.json
++++ b/launcher/lang/hy.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Նվիրել",
+   "Looks": "Կերպարներ",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/id.json b/launcher/lang/id.json
+index 99e0c4bf..f2a871fd 100644
+--- a/launcher/lang/id.json
++++ b/launcher/lang/id.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Hadiahkan",
+   "Looks": "Tampilan",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/ig.json b/launcher/lang/ig.json
+index 00cf6a06..515bcc16 100644
+--- a/launcher/lang/ig.json
++++ b/launcher/lang/ig.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Nye onyinye",
+   "Looks": "Ọdịdị",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/is.json b/launcher/lang/is.json
+index cff44a1c..bf242ed6 100644
+--- a/launcher/lang/is.json
++++ b/launcher/lang/is.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Gefa",
+   "Looks": "Útlit",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/it.json b/launcher/lang/it.json
+index bb9733fb..ba93a6b7 100644
+--- a/launcher/lang/it.json
++++ b/launcher/lang/it.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Regala",
+   "Looks": "Look",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/ja.json b/launcher/lang/ja.json
+index 84b145be..efbf4b26 100644
+--- a/launcher/lang/ja.json
++++ b/launcher/lang/ja.json
+@@ -1252,7 +1252,6 @@
+   "Choose jar…": "jar を選ぶ…",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "ランチャーのフォルダーで自動的に見つかりました。または {version}.jar ファイルを選んでください。",
+   "Minecraft jar": "Minecraft の jar",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "このランチャーのビルドには Microsoft サインインがありません(HORIZON_MSA_CLIENT_ID)。",
+   "Offline launcher {version}": "オフラインランチャー {version}",
+   "Ely.by account · Ely.by servers": "Ely.by account · Ely.by servers",
+   "Ely.by could not confirm your account. Sign in again and retry.": "Ely.by could not confirm your account. Sign in again and retry.",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/ka.json b/launcher/lang/ka.json
+index 0edf6e39..aa0cf0bc 100644
+--- a/launcher/lang/ka.json
++++ b/launcher/lang/ka.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "ჩუქება",
+   "Looks": "იერსახეები",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/kk.json b/launcher/lang/kk.json
+index 82d89c69..8086f522 100644
+--- a/launcher/lang/kk.json
++++ b/launcher/lang/kk.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Сыйлау",
+   "Looks": "Бейнелер",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/kn.json b/launcher/lang/kn.json
+index 41e5f87d..6503b77a 100644
+--- a/launcher/lang/kn.json
++++ b/launcher/lang/kn.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "ಉಡುಗೊರೆ ನೀಡಿ",
+   "Looks": "ಲುಕ್‌ಗಳು",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/ko.json b/launcher/lang/ko.json
+index bef71e26..eb10ad6a 100644
+--- a/launcher/lang/ko.json
++++ b/launcher/lang/ko.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "선물하기",
+   "Looks": "룩",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/ky.json b/launcher/lang/ky.json
+index f37f4b45..b2b4565d 100644
+--- a/launcher/lang/ky.json
++++ b/launcher/lang/ky.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Белек кылуу",
+   "Looks": "Образдар",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/la.json b/launcher/lang/la.json
+index b4efda9f..f352ec1e 100644
+--- a/launcher/lang/la.json
++++ b/launcher/lang/la.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Dona",
+   "Looks": "Habitus",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/lb.json b/launcher/lang/lb.json
+index 4eb80458..17863e79 100644
+--- a/launcher/lang/lb.json
++++ b/launcher/lang/lb.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Verschenken",
+   "Looks": "Looks",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/li.json b/launcher/lang/li.json
+index 70cfac16..520c0e22 100644
+--- a/launcher/lang/li.json
++++ b/launcher/lang/li.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Cadeau geve",
+   "Looks": "Looks",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/lmo.json b/launcher/lang/lmo.json
+index 0a4b3268..f19d5f07 100644
+--- a/launcher/lang/lmo.json
++++ b/launcher/lang/lmo.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Regalà",
+   "Looks": "Stil",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/lo.json b/launcher/lang/lo.json
+index 6a782a61..6713c686 100644
+--- a/launcher/lang/lo.json
++++ b/launcher/lang/lo.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "ມອບເປັນຂອງຂວັນ",
+   "Looks": "ລຸກ",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/lt.json b/launcher/lang/lt.json
+index 02b7eeb2..d7a35f8d 100644
+--- a/launcher/lang/lt.json
++++ b/launcher/lang/lt.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Dovanoti",
+   "Looks": "Įvaizdžiai",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/lv.json b/launcher/lang/lv.json
+index a1bc5b5b..65c7983a 100644
+--- a/launcher/lang/lv.json
++++ b/launcher/lang/lv.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Dāvināt",
+   "Looks": "Tēli",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/mk.json b/launcher/lang/mk.json
+index 5307d947..dd512739 100644
+--- a/launcher/lang/mk.json
++++ b/launcher/lang/mk.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Подари",
+   "Looks": "Изгледи",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/mn.json b/launcher/lang/mn.json
+index 02bee891..babe0e4c 100644
+--- a/launcher/lang/mn.json
++++ b/launcher/lang/mn.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Бэлэглэх",
+   "Looks": "Төрхүүд",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/ms.json b/launcher/lang/ms.json
+index a0d018b8..907ae14f 100644
+--- a/launcher/lang/ms.json
++++ b/launcher/lang/ms.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Hadiahkan",
+   "Looks": "Gaya",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/mt.json b/launcher/lang/mt.json
+index f4ab4e4c..dd710624 100644
+--- a/launcher/lang/mt.json
++++ b/launcher/lang/mt.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Agħti rigal",
+   "Looks": "Dehriet",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/nl.json b/launcher/lang/nl.json
+index 51b60e54..881b09dc 100644
+--- a/launcher/lang/nl.json
++++ b/launcher/lang/nl.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Cadeau geven",
+   "Looks": "Looks",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/no.json b/launcher/lang/no.json
+index 013872ea..c92ff3ec 100644
+--- a/launcher/lang/no.json
++++ b/launcher/lang/no.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Gi i gave",
+   "Looks": "Antrekk",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/oc.json b/launcher/lang/oc.json
+index de4130fe..1283e9bb 100644
+--- a/launcher/lang/oc.json
++++ b/launcher/lang/oc.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Ofrir",
+   "Looks": "Estils",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/pl.json b/launcher/lang/pl.json
+index 98c7b4d2..a2a491b7 100644
+--- a/launcher/lang/pl.json
++++ b/launcher/lang/pl.json
+@@ -1252,7 +1252,6 @@
+   "Choose jar…": "Wybierz jar…",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Znaleziony sam w folderze Twojego launchera. Albo wybierz plik {version}.jar.",
+   "Minecraft jar": "Jar Minecrafta",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "Ta wersja launchera nie ma logowania Microsoft (HORIZON_MSA_CLIENT_ID).",
+   "Offline launcher {version}": "Launcher offline {version}",
+   "Ely.by account · Ely.by servers": "Ely.by account · Ely.by servers",
+   "Ely.by could not confirm your account. Sign in again and retry.": "Ely.by could not confirm your account. Sign in again and retry.",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/pt-br.json b/launcher/lang/pt-br.json
+index 895766b4..5f4be678 100644
+--- a/launcher/lang/pt-br.json
++++ b/launcher/lang/pt-br.json
+@@ -1252,7 +1252,6 @@
+   "Choose jar…": "Escolher jar…",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Encontrado sozinho na pasta do seu launcher. Ou escolha o arquivo {version}.jar.",
+   "Minecraft jar": "Jar do Minecraft",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "Esta versão do launcher não tem login da Microsoft (HORIZON_MSA_CLIENT_ID).",
+   "Offline launcher {version}": "Launcher offline {version}",
+   "Ely.by account · Ely.by servers": "Ely.by account · Ely.by servers",
+   "Ely.by could not confirm your account. Sign in again and retry.": "Ely.by could not confirm your account. Sign in again and retry.",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/pt.json b/launcher/lang/pt.json
+index edd7658f..85e5b1be 100644
+--- a/launcher/lang/pt.json
++++ b/launcher/lang/pt.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Oferecer",
+   "Looks": "Visuais",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/ro.json b/launcher/lang/ro.json
+index 11a65b57..17252438 100644
+--- a/launcher/lang/ro.json
++++ b/launcher/lang/ro.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Dăruiește",
+   "Looks": "Ținute",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/ru.json b/launcher/lang/ru.json
+index cc43eef4..fdf7af5c 100644
+--- a/launcher/lang/ru.json
++++ b/launcher/lang/ru.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Подарить",
+   "Looks": "Образы",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "Аккаунт Microsoft играет на онлайн-серверах с вашим именем и скином и даёт Horizon скачать Minecraft у Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "В этой сборке лаунчера нет входа Microsoft (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Jar Minecraft",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Найден сам в папке вашего лаунчера. Или выберите файл {version}.jar.",
+   "Choose jar…": "Выбрать jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/sah.json b/launcher/lang/sah.json
+index 7f298a93..2ded6baf 100644
+--- a/launcher/lang/sah.json
++++ b/launcher/lang/sah.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Бэлэхтээ",
+   "Looks": "Обрастар",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/se.json b/launcher/lang/se.json
+index e23b1384..18bf9759 100644
+--- a/launcher/lang/se.json
++++ b/launcher/lang/se.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Atte skeaŋkan",
+   "Looks": "Fárddat",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/sk.json b/launcher/lang/sk.json
+index 0f3801d2..7cbd7705 100644
+--- a/launcher/lang/sk.json
++++ b/launcher/lang/sk.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Darovať",
+   "Looks": "Vzhľady",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/sl.json b/launcher/lang/sl.json
+index 05b07975..1ef3ce3f 100644
+--- a/launcher/lang/sl.json
++++ b/launcher/lang/sl.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Podari",
+   "Looks": "Videzi",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/so.json b/launcher/lang/so.json
+index ab7e8d90..18bb8d24 100644
+--- a/launcher/lang/so.json
++++ b/launcher/lang/so.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Hadiyad sii",
+   "Looks": "Muuqaalo",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/sq.json b/launcher/lang/sq.json
+index d4a4023e..9ed4bf38 100644
+--- a/launcher/lang/sq.json
++++ b/launcher/lang/sq.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Dhuro",
+   "Looks": "Pamje",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/sr.json b/launcher/lang/sr.json
+index f466268e..b89dcacf 100644
+--- a/launcher/lang/sr.json
++++ b/launcher/lang/sr.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Поклони",
+   "Looks": "Изгледи",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/sv.json b/launcher/lang/sv.json
+index a02bd19e..150d1e42 100644
+--- a/launcher/lang/sv.json
++++ b/launcher/lang/sv.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Ge bort",
+   "Looks": "Looks",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/szl.json b/launcher/lang/szl.json
+index f001fca4..2472c049 100644
+--- a/launcher/lang/szl.json
++++ b/launcher/lang/szl.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Podaruj",
+   "Looks": "Stylizacyje",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/ta.json b/launcher/lang/ta.json
+index fff94078..2ccc1af0 100644
+--- a/launcher/lang/ta.json
++++ b/launcher/lang/ta.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "பரிசளி",
+   "Looks": "தோற்றங்கள்",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/th.json b/launcher/lang/th.json
+index 1e84d535..056116f0 100644
+--- a/launcher/lang/th.json
++++ b/launcher/lang/th.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "ซื้อเป็นของขวัญ",
+   "Looks": "ลุค",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/tr.json b/launcher/lang/tr.json
+index 07dace79..94ab5b45 100644
+--- a/launcher/lang/tr.json
++++ b/launcher/lang/tr.json
+@@ -1252,7 +1252,6 @@
+   "Choose jar…": "Jar seç…",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Launcher klasöründe kendiliğinden bulundu. Ya da {version}.jar dosyasını seç.",
+   "Minecraft jar": "Minecraft jar'ı",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "Launcher'ın bu sürümünde Microsoft girişi yok (HORIZON_MSA_CLIENT_ID).",
+   "Offline launcher {version}": "Çevrimdışı launcher {version}",
+   "Ely.by account · Ely.by servers": "Ely.by account · Ely.by servers",
+   "Ely.by could not confirm your account. Sign in again and retry.": "Ely.by could not confirm your account. Sign in again and retry.",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/tt.json b/launcher/lang/tt.json
+index c7830238..268700d1 100644
+--- a/launcher/lang/tt.json
++++ b/launcher/lang/tt.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Бүләк итү",
+   "Looks": "Образлар",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/uk.json b/launcher/lang/uk.json
+index 08250f6e..665969df 100644
+--- a/launcher/lang/uk.json
++++ b/launcher/lang/uk.json
+@@ -1252,7 +1252,6 @@
+   "Choose jar…": "Вибрати jar…",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Знайдено самостійно в теці вашого лаунчера. Або виберіть файл {version}.jar.",
+   "Minecraft jar": "Jar Minecraft",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "У цій збірці лаунчера немає входу Microsoft (HORIZON_MSA_CLIENT_ID).",
+   "Offline launcher {version}": "Офлайн-лаунчер {version}",
+   "Ely.by account · Ely.by servers": "Ely.by account · Ely.by servers",
+   "Ely.by could not confirm your account. Sign in again and retry.": "Ely.by could not confirm your account. Sign in again and retry.",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/ur.json b/launcher/lang/ur.json
+index 7d99b544..5690bed6 100644
+--- a/launcher/lang/ur.json
++++ b/launcher/lang/ur.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "تحفہ دیں",
+   "Looks": "لُکس",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/uz.json b/launcher/lang/uz.json
+index 545b6b77..5959525c 100644
+--- a/launcher/lang/uz.json
++++ b/launcher/lang/uz.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Sovgʻa qilish",
+   "Looks": "Obrazlar",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/vec.json b/launcher/lang/vec.json
+index 2a5608b8..d5081846 100644
+--- a/launcher/lang/vec.json
++++ b/launcher/lang/vec.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Regała",
+   "Looks": "Stiłi",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/vi.json b/launcher/lang/vi.json
+index 91eff47b..b2533303 100644
+--- a/launcher/lang/vi.json
++++ b/launcher/lang/vi.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Tặng",
+   "Looks": "Phong cách",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/yi.json b/launcher/lang/yi.json
+index 45ba5381..6f16ad08 100644
+--- a/launcher/lang/yi.json
++++ b/launcher/lang/yi.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "שענקען",
+   "Looks": "אויסזעענישן",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/yo.json b/launcher/lang/yo.json
+index 1c745c6d..26f59d49 100644
+--- a/launcher/lang/yo.json
++++ b/launcher/lang/yo.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Fi ṣe ẹ̀bùn",
+   "Looks": "Ìrísí",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/zh.json b/launcher/lang/zh.json
+index 610abbc3..181ae33a 100644
+--- a/launcher/lang/zh.json
++++ b/launcher/lang/zh.json
+@@ -1252,7 +1252,6 @@
+   "Choose jar…": "选择 jar…",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "已在你的启动器文件夹中自动找到。或者选择 {version}.jar 文件。",
+   "Minecraft jar": "Minecraft jar",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "此版本的启动器没有 Microsoft 登录(HORIZON_MSA_CLIENT_ID)。",
+   "Offline launcher {version}": "离线启动器 {version}",
+   "Ely.by account · Ely.by servers": "Ely.by account · Ely.by servers",
+   "Ely.by could not confirm your account. Sign in again and retry.": "Ely.by could not confirm your account. Sign in again and retry.",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/lang/zu.json b/launcher/lang/zu.json
+index 4949a0e9..276dd796 100644
+--- a/launcher/lang/zu.json
++++ b/launcher/lang/zu.json
+@@ -1248,7 +1248,6 @@
+   "Gift": "Nikeza njengesipho",
+   "Looks": "Ukubukeka",
+   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
+-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
+   "Minecraft jar": "Minecraft jar",
+   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
+   "Choose jar…": "Choose jar…",
+@@ -1264,5 +1263,7 @@
+   "Play with an Ely.by account": "Play with an Ely.by account",
+   "Signing in to Ely.by…": "Signing in to Ely.by…",
+   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
+-  "Ely.by account": "Ely.by account"
++  "Ely.by account": "Ely.by account",
++  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
++  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
+ }
+diff --git a/launcher/src/account.rs b/launcher/src/account.rs
+index 6d28e333..094e5bcd 100644
+--- a/launcher/src/account.rs
++++ b/launcher/src/account.rs
+@@ -7,7 +7,7 @@
+ //! output.
+ //!
+ //! The owner gate ([`launch`]): the launcher starts the game only while an account in it owns
+-//! Minecraft: Java Edition, as other launchers do. Offline names play behind such an account.
++//! Minecraft: Java Edition, as other launchers do, and the game plays as the selected account.
+ //! The game binary itself, its harnesses and the servers don't go through the launcher's gate.
+ //!
+ //! The Azure app (client ID) is Horizon's own and is configuration: `HORIZON_MSA_CLIENT_ID` at
+@@ -16,6 +16,7 @@ pub mod session;
+ 
+ use serde_json::{json, Value};
+ use std::collections::HashMap;
++use std::net::{SocketAddr, ToSocketAddrs};
+ use std::path::{Path, PathBuf};
+ use std::sync::{Mutex, OnceLock};
+ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+@@ -23,8 +24,7 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+ /// The keychain service name every secret is stored under.
+ pub const SERVICE: &str = "dev.playhorizon.launcher";
+ const SCOPE: &str = "XboxLive.signin offline_access";
+-pub const NOT_CONFIGURED: &str =
+-    "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).";
++pub const NOT_CONFIGURED: &str = "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID), so it can't start the game.";
+ 
+ /// This fork plays without an account that owns the game: the owner gate stays open, as if the
+ /// hidden developer option (`offline_without_owner`) were always on. Downloading the game from
+@@ -83,17 +83,59 @@ impl Endpoints {
+     }
+ }
+ 
++/// Orders resolved addresses so the two families alternate, the first one's address first (the
++/// order RFC 8305 asks a client to try them in). A host whose IPv6 route is dead then costs one
++/// short attempt before its IPv4 address is tried, instead of every AAAA record in turn.
++fn interleave(addrs: Vec<SocketAddr>) -> Vec<SocketAddr> {
++    let Some(first) = addrs.first().map(SocketAddr::is_ipv6) else {
++        return addrs;
++    };
++    let (mut same, mut other): (Vec<_>, Vec<_>) =
++        addrs.into_iter().partition(|a| a.is_ipv6() == first);
++    same.reverse();
++    other.reverse();
++    let mut out = Vec::with_capacity(same.len() + other.len());
++    while !same.is_empty() || !other.is_empty() {
++        out.extend(same.pop());
++        out.extend(other.pop());
++    }
++    out
++}
++
++/// The system's resolver with its answer interleaved (`interleave`).
++struct Interleaved<R>(R);
++
++impl<R: ureq::Resolver> ureq::Resolver for Interleaved<R> {
++    fn resolve(&self, netloc: &str) -> std::io::Result<Vec<SocketAddr>> {
++        self.0.resolve(netloc).map(interleave)
++    }
++}
++
++struct System;
++
++impl ureq::Resolver for System {
++    fn resolve(&self, netloc: &str) -> std::io::Result<Vec<SocketAddr>> {
++        netloc.to_socket_addrs().map(Iterator::collect)
++    }
++}
++
++/// The agent builder sign-in requests start from: the launcher's user agent, a 20 s timeout, a
++/// 10 s connect timeout (shared between the addresses, so a dead IPv6 route falls back to IPv4
++/// long before the 20 s run out) and addresses of both families interleaved.
++fn builder() -> ureq::AgentBuilder {
++    ureq::AgentBuilder::new()
++        .timeout(Duration::from_secs(20))
++        .timeout_connect(Duration::from_secs(10))
++        .resolver(Interleaved(System))
++        .user_agent(&format!("horizon-launcher/{}", crate::backend::VERSION))
++}
++
+ /// A request to `url`: the launcher's user agent, a 20 s timeout, and the player's proxy when one
+ /// is set (`proxy`), since a sign-in has to get out the way downloads do.
+ fn request_to(method: &str, url: &str) -> ureq::Request {
+-    crate::proxy::agent(
+-        ureq::AgentBuilder::new()
+-            .timeout(Duration::from_secs(20))
+-            .user_agent(&format!("horizon-launcher/{}", crate::backend::VERSION)),
+-        url,
+-    )
+-    .build()
+-    .request(method, url)
++    crate::proxy::agent(builder(), url)
++        .build()
++        .request(method, url)
+ }
+ 
+ /// One request's result: the status and the JSON body (empty when there is none). Transport
+@@ -193,8 +235,14 @@ pub fn device_code(ep: &Endpoints, client_id: &str) -> Result<DeviceCode, String
+                 .get("interval")
+                 .and_then(Value::as_u64)
+                 .unwrap_or(5)
+-                .max(1),
+-            expires_at: now() + v.get("expires_in").and_then(Value::as_u64).unwrap_or(900),
++                .clamp(1, 60),
++            // The service's numbers, bounded: Instant + a huge interval panics the sign-in thread.
++            expires_at: now().saturating_add(
++                v.get("expires_in")
++                    .and_then(Value::as_u64)
++                    .unwrap_or(900)
++                    .min(3600),
++            ),
+             device_code,
+         }),
+         _ => Err(oauth_error(&v)),
+@@ -268,7 +316,7 @@ pub fn wait_for_sign_in(
+         }
+         match poll(ep, client_id, code)? {
+             Poll::Pending => {}
+-            Poll::SlowDown => interval += 5,
++            Poll::SlowDown => interval = (interval + 5).min(60),
+             Poll::Done(tokens) => return Ok(tokens),
+         }
+     }
+@@ -354,7 +402,7 @@ fn minecraft_login(
+     let (token, expires_in) = minecraft_token(ep, &format!("XBL3.0 x={uhs};{xsts_token}"))?;
+     Ok(Minecraft {
+         token,
+-        expires_at: now() + expires_in,
++        expires_at: now().saturating_add(expires_in.min(7 * 86_400)),
+         xuid,
+     })
+ }
+@@ -740,6 +788,122 @@ impl SecretStore for MemoryStore {
+     }
+ }
+ 
++/// How long a call to the system keyring may take before the launcher gives up on it (#12179). An
++/// unlock prompt the player is typing a password into counts as an answer still coming, so this is
++/// longer than a working keyring ever takes, short enough that Play says what is wrong.
++pub const KEYCHAIN_WAIT: Duration = Duration::from_secs(20);
++
++/// What the launcher says when the system keyring didn't answer within `wait`.
++pub fn keyring_no_answer(wait: Duration) -> String {
++    crate::i18n::trf(
++        "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.",
++        &[("seconds", &wait.as_secs().max(1).to_string())],
++    )
++}
++
++/// One call to a [`Bounded`] keyring: its answer, or that the caller gave up on it.
++struct Call<T> {
++    answer: Option<T>,
++    gave_up: bool,
++}
++
++/// A keyring whose calls give up after `wait` (#12179): a Secret Service that never answers (a
++/// stuck KWallet or GNOME Keyring daemon) otherwise holds the account lock forever, and Play stays
++/// on "Starting…" with nothing said. Each call runs on a thread of its own; one given up on keeps
++/// running there, and while it does, later calls fail at once instead of piling up behind it.
++pub struct Bounded {
++    keyring: std::sync::Arc<dyn SecretStore>,
++    wait: Duration,
++    /// Calls given up on that haven't come back yet.
++    stuck: std::sync::Arc<std::sync::atomic::AtomicUsize>,
++}
++
++impl Bounded {
++    pub fn new(keyring: impl SecretStore + 'static, wait: Duration) -> Self {
++        Self {
++            keyring: std::sync::Arc::new(keyring),
++            wait,
++            stuck: Default::default(),
++        }
++    }
++
++    fn call<T: Send + 'static>(
++        &self,
++        f: impl FnOnce(&dyn SecretStore) -> Result<T, String> + Send + 'static,
++    ) -> Result<T, String> {
++        use std::sync::atomic::Ordering::SeqCst;
++        let no_answer = || {
++            let said = keyring_no_answer(self.wait);
++            eprintln!("Horizon: {said}");
++            Err(said)
++        };
++        if self.stuck.load(SeqCst) > 0 {
++            return no_answer();
++        }
++        let call = std::sync::Arc::new((
++            Mutex::new(Call::<Result<T, String>> {
++                answer: None,
++                gave_up: false,
++            }),
++            std::sync::Condvar::new(),
++        ));
++        let (keyring, stuck, theirs) = (self.keyring.clone(), self.stuck.clone(), call.clone());
++        let spawned = std::thread::Builder::new()
++            .name("keyring".into())
++            .spawn(move || {
++                let answer = f(keyring.as_ref());
++                let (slot, done) = &*theirs;
++                let mut slot = slot.lock().unwrap_or_else(|e| e.into_inner());
++                if slot.gave_up {
++                    stuck.fetch_sub(1, SeqCst);
++                } else {
++                    slot.answer = Some(answer);
++                    done.notify_one();
++                }
++            });
++        if let Err(e) = spawned {
++            return Err(e.to_string());
++        }
++        let (slot, done) = &*call;
++        let slot = slot.lock().unwrap_or_else(|e| e.into_inner());
++        let (mut slot, _) = done
++            .wait_timeout_while(slot, self.wait, |call| call.answer.is_none())
++            .unwrap_or_else(|e| e.into_inner());
++        if let Some(answer) = slot.answer.take() {
++            return answer;
++        }
++        // Under the call's lock: the thread, when it ends, sees this and counts itself back.
++        slot.gave_up = true;
++        self.stuck.fetch_add(1, SeqCst);
++        drop(slot);
++        no_answer()
++    }
++}
++
++impl SecretStore for Bounded {
++    fn get(&self, key: &str) -> Result<Option<String>, String> {
++        let key = key.to_string();
++        self.call(move |keyring| keyring.get(&key))
++    }
++    fn set(&self, key: &str, secret: &str) -> Result<(), String> {
++        let (key, secret) = (key.to_string(), secret.to_string());
++        self.call(move |keyring| keyring.set(&key, &secret))
++    }
++    fn delete(&self, key: &str) -> Result<(), String> {
++        let key = key.to_string();
++        self.call(move |keyring| keyring.delete(&key))
++    }
++    fn persistent(&self) -> bool {
++        self.keyring.persistent()
++    }
++    fn lock_file(&self) -> Option<PathBuf> {
++        self.keyring.lock_file()
++    }
++    fn operations(&self) -> &Mutex<()> {
++        self.keyring.operations()
++    }
++}
++
+ /// The secrets file in the launcher's data folder, when no keychain answers (#5095): many Linux
+ /// systems run no Secret Service, and sign-ins would otherwise last one run. One JSON object, key
+ /// to secret, encrypted with a key of this computer's ([`seal`]), readable and writable by the
+@@ -1595,7 +1759,8 @@ fn keychain_or_why() -> Result<Box<dyn SecretStore>, String> {
+         if std::env::var_os("HORIZON_NO_KEYCHAIN").is_some() {
+             return Err("HORIZON_NO_KEYCHAIN is set.".into());
+         }
+-        SystemStore.get("probe").map(|_| Box::new(SystemStore) as _)
++        let keychain = Bounded::new(SystemStore, KEYCHAIN_WAIT);
++        keychain.get("probe").map(|_| Box::new(keychain) as _)
+     }
+     #[cfg(not(all(
+         not(test),
+@@ -1619,7 +1784,10 @@ pub fn store() -> &'static dyn SecretStore {
+         .get_or_init(|| {
+             #[cfg(all(not(test), any(target_os = "linux", target_os = "freebsd")))]
+             if std::env::var_os("HORIZON_NO_KEYCHAIN").is_none() {
+-                return Box::new(Layered::new(Box::new(SystemStore), FileStore::launcher()));
++                return Box::new(Layered::new(
++                    Box::new(Bounded::new(SystemStore, KEYCHAIN_WAIT)),
++                    FileStore::launcher(),
++                ));
+             }
+             keychain_or_why().unwrap_or_else(|why| {
+                 let _ = NO_KEYCHAIN_WHY.set(why);
+@@ -1658,7 +1826,7 @@ pub fn in_secrets_file() -> bool {
+ #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize)]
+ pub struct Accounts {
+     pub accounts: Vec<Account>,
+-    /// The UUID of the account the game starts with; none plays offline.
++    /// The UUID of the account the game starts with; none: the first one.
+     pub selected: Option<String>,
+     /// Offline names the player keeps, to switch between (`--name`): no account, no skin.
+     #[serde(default, skip_serializing_if = "Vec::is_empty")]
+@@ -1707,7 +1875,7 @@ fn secrets_in(store: &dyn SecretStore, uuid: &str) -> Option<Secrets> {
+         .and_then(|s| serde_json::from_str(&s).ok())
+ }
+ 
+-/// Whether `name` can be an offline name: 3 to 16 letters, digits or `_`, as account names are.
++/// An offline name: 3 to 16 letters, digits or `_`.
+ pub fn valid_offline_name(name: &str) -> bool {
+     (3..=16).contains(&name.chars().count())
+         && name.chars().all(|c| c.is_ascii_alphanumeric() || c == '_')
+@@ -1734,7 +1902,39 @@ impl Accounts {
+             std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
+         }
+         let text = serde_json::to_string_pretty(self).map_err(|e| e.to_string())?;
+-        std::fs::write(path, text + "\n").map_err(|e| e.to_string())
++        // A new file renamed over the old one: a crash or a full disk mid-write leaves the old list,
++        // not an empty file that reads as no accounts at all.
++        let tmp = path.with_extension(format!("json.{}.tmp", std::process::id()));
++        if let Err(e) = std::fs::write(&tmp, text + "\n").and_then(|()| std::fs::rename(&tmp, path))
++        {
++            let _ = std::fs::remove_file(&tmp);
++            return Err(e.to_string());
++        }
++        Ok(())
++    }
++    /// Saves what a launch renewed (names, skins) into `accounts.json` as it is now, under the
++    /// accounts' lock: an account signed in or out while the services were asked stays so, where
++    /// saving this copy, loaded before, would undo it.
++    pub fn save_renewed(&self) -> Result<(), String> {
++        self.save_renewed_to(store(), &Self::path())
++    }
++    pub(crate) fn save_renewed_to(
++        &self,
++        store: &dyn SecretStore,
++        path: &Path,
++    ) -> Result<(), String> {
++        let _operation = session::lock(store)?;
++        let mut saved = Self::load_from(path);
++        for account in &self.accounts {
++            saved.update(account.clone());
++        }
++        if saved.selected().is_none() {
++            saved.selected = self
++                .selected
++                .clone()
++                .filter(|u| saved.accounts.iter().any(|a| &a.uuid == u));
++        }
++        saved.save_to(path)
+     }
+     pub fn selected(&self) -> Option<&Account> {
+         let uuid = self.selected.as_ref()?;
+@@ -1776,7 +1976,7 @@ impl Accounts {
+         Ok(())
+     }
+     /// Whether an account here owned the game at its last check (the keychain's answer, no
+-    /// request): what Play and offline names need.
++    /// request): what Play needs.
+     pub fn has_owner(&self, store: &dyn SecretStore) -> bool {
+         // The selected account first: it owning the game ends the search after one account's
+         // item — every account's item read can ask for the keychain (macOS, #4912).
+@@ -1899,8 +2099,7 @@ impl Accounts {
+         }
+     }
+ 
+-    /// Sign out: the secrets leave the keychain, the account the list. Offline names stay, but
+-    /// play only once an account that owns the game is back.
++    /// Sign out: the secrets leave the keychain, the account the list.
+     pub fn remove(&mut self, store: &dyn SecretStore, uuid: &str) -> Result<(), String> {
+         let _operation = session::lock(store)?;
+         store.delete(uuid)?;
+@@ -1913,18 +2112,29 @@ impl Accounts {
+ }
+ 
+ /// No account in the launcher owns Minecraft: Java Edition: the game must not start.
+-#[derive(Debug, PartialEq)]
+-pub struct NoOwner;
++#[derive(Debug, Default, PartialEq)]
++pub struct NoOwner {
++    /// Why a sign-in couldn't be read, when the keyring didn't give it (#12179), or why the
++    /// account that plays can't: what is said instead of the refusal, which would tell a
++    /// signed-in player to sign in.
++    pub keyring: Option<String>,
++}
+ impl std::fmt::Display for NoOwner {
+     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+-        write!(f, "{NEEDS_OWNER}.")
++        match &self.keyring {
++            Some(why) => write!(f, "{why}"),
++            None => write!(f, "{NEEDS_OWNER}."),
++        }
+     }
+ }
+ 
+ impl NoOwner {
+     /// The same refusal for the window, which has Settings rather than a command to name.
+-    pub fn in_window() -> String {
++    pub fn in_window(&self) -> String {
+         use crate::i18n::tr;
++        if let Some(why) = &self.keyring {
++            return why.clone();
++        }
+         format!(
+             "{}. {}",
+             tr(NEEDS_OWNER),
+@@ -1936,8 +2146,8 @@ impl NoOwner {
+ /// The owner gate's pass for one launch.
+ #[derive(Debug, Default)]
+ pub struct Launch {
+-    /// The selected account and its renewed session; none when an offline name plays, or when
+-    /// its sign-in couldn't be renewed now (`offline` says why).
++    /// The selected account and its renewed session; none when its sign-in couldn't be renewed
++    /// now (`offline` says why).
+     pub session: Option<(Account, Secrets)>,
+     /// Why the selected account plays without its session this time.
+     pub offline: Option<String>,
+@@ -1979,13 +2189,31 @@ pub fn launch(
+     // The selected account's session is usable (a Microsoft owner, or an Ely.by account): the
+     // game can start even when no account owns Minecraft: Java Edition.
+     let mut ready = false;
++    let mut unreadable = None;
+     for account in order {
+         if owned {
+             break;
+         }
+         let plays = Some(&account.uuid) == selected.as_ref();
+         let operation = session::lock(store);
+-        let Some(secrets) = secrets_in(store, &account.uuid) else {
++        let read = match store.get(&account.uuid) {
++            Ok(text) => text.and_then(|s| serde_json::from_str::<Secrets>(&s).ok()),
++            Err(why) => {
++                // Not "signed out": the keyring didn't say (#12179). With no owner, the refusal
++                // says this instead.
++                let said = crate::i18n::trf(
++                    "Can't read {name}'s sign-in: {why}",
++                    &[("name", &account.name), ("why", &why)],
++                );
++                eprintln!("Horizon: {said}");
++                if plays {
++                    pass.offline = Some(said.clone());
++                }
++                unreadable = Some(said);
++                continue;
++            }
++        };
++        let Some(secrets) = read else {
+             if plays {
+                 pass.offline = Some(format!(
+                     "{} is no longer signed in on this computer. Sign in again.",
+@@ -2042,14 +2270,15 @@ pub fn launch(
+     if owned || ready {
+         Ok(pass)
+     } else {
+-        Err(NoOwner)
++        Err(NoOwner {
++            keyring: unreadable,
++        })
+     }
+ }
+ 
+-/// The owner gate before the game starts. With the window's hidden developer option
+-/// (`backend::Settings::dev_offline`, `offline_without_owner`) no owner is no refusal: the game
+-/// starts offline, without a session and without an `owner`. Downloads never come through here:
+-/// `backend::download_for_owner` asks [`launch`] itself, so the option never downloads the game.
++/// The owner gate before the game starts: [`launch`], where the account that plays (the selected
++/// one, else the first) must own the game itself, by the services' answer or, when they can't be
++/// asked, its last one. Never another account's ownership for a name of its own.
+ pub fn launch_for_game(
+     ep: &Endpoints,
+     client_id: Option<&str>,
+@@ -2058,7 +2287,7 @@ pub fn launch_for_game(
+     offline_without_owner: bool,
+ ) -> Result<Launch, NoOwner> {
+     match launch(ep, client_id, store, accounts) {
+-        Err(NoOwner) if offline_without_owner || GATE_OPEN => Ok(Launch::default()),
++        Err(NoOwner { .. }) if offline_without_owner || GATE_OPEN => Ok(Launch::default()),
+         pass => pass,
+     }
+ }
+@@ -2360,8 +2589,7 @@ pub struct GameSession {
+ }
+ 
+ /// The owner gate for the game about to start, then the selected account's session in a file
+-/// for it, and the other accounts' for its splitscreen players. `offline_without_owner`: see
+-/// [`launch_for_game`].
++/// for it, and the other accounts' for its splitscreen players.
+ pub fn session_for_game(
+     game_home: &Path,
+     offline_without_owner: bool,
+@@ -2379,7 +2607,7 @@ pub fn session_for_game(
+         &mut accounts,
+         pass.session.as_ref().map(|(a, _)| a.uuid.as_str()),
+     );
+-    if let Err(e) = accounts.save() {
++    if let Err(e) = accounts.save_renewed() {
+         eprintln!("Horizon: the accounts are not saved: {e}");
+     }
+     Ok(session_file(game_home, pass, env))
+@@ -2398,7 +2626,7 @@ pub fn session_for_game_as(game_home: &Path, who: &Player) -> Result<GameSession
+         &mut accounts,
+         who,
+     );
+-    if let Err(e) = accounts.save() {
++    if let Err(e) = accounts.save_renewed() {
+         eprintln!("Horizon: the accounts are not saved: {e}");
+     }
+     let pass = pass?;
+@@ -2407,7 +2635,7 @@ pub fn session_for_game_as(game_home: &Path, who: &Player) -> Result<GameSession
+         &mut accounts,
+         pass.session.as_ref().map(|(a, _)| a.uuid.as_str()),
+     );
+-    if let Err(e) = accounts.save() {
++    if let Err(e) = accounts.save_renewed() {
+         eprintln!("Horizon: the accounts are not saved: {e}");
+     }
+     Ok(session_file(game_home, pass, env))
+@@ -2429,7 +2657,7 @@ fn launch_as(
+     let pass = accounts.play_as(store, who.clone()).and_then(|()| {
+         match launch(ep, client_id, store, accounts) {
+             // This fork: no owner plays offline, as `launch_for_game` lets it.
+-            Err(NoOwner) if GATE_OPEN => Ok(Launch::default()),
++            Err(NoOwner { .. }) if GATE_OPEN => Ok(Launch::default()),
+             pass => pass.map_err(|e| e.to_string()),
+         }
+     });
+@@ -2463,7 +2691,7 @@ fn split_sessions(
+     playing: Option<&str>,
+ ) -> Vec<(&'static str, String)> {
+     if splitscreen_on(game_home) {
+-        // The launch may override the saved player, or play with an offline name.
++        // The launch may override the saved player.
+         let selected = std::mem::replace(&mut accounts.selected, playing.map(str::to_owned));
+         let env = account_sessions(
+             &Endpoints::live(),
+@@ -2612,7 +2840,7 @@ pub fn java_player() -> Result<crate::java_launch::Player, String> {
+         store(),
+         &mut accounts,
+     );
+-    if let Err(e) = accounts.save() {
++    if let Err(e) = accounts.save_renewed() {
+         eprintln!("Horizon: the accounts are not saved: {e}");
+     }
+     player
+@@ -2635,7 +2863,7 @@ fn java_player_with(
+         .session
+         .or(pass.owner)
+         .or_else(kept)
+-        .ok_or_else(|| NoOwner.to_string())?;
++        .ok_or_else(|| NoOwner::default().to_string())?;
+     let ely = account.provider == Provider::ElyBy;
+     Ok(crate::java_launch::Player {
+         name: account.name,
+diff --git a/launcher/src/account/tests.rs b/launcher/src/account/tests.rs
+index c102ce69..1bf50811 100644
+--- a/launcher/src/account/tests.rs
++++ b/launcher/src/account/tests.rs
+@@ -750,20 +750,20 @@ fn a_no_from_the_services_blocks_at_once() {
+     assert!(accounts.has_owner(&store));
+     assert_eq!(
+         launch(&ep, Some("test-client"), &store, &mut accounts).unwrap_err(),
+-        NoOwner
++        NoOwner::default()
+     );
+     // The answer is kept beside the tokens: offline now, it still says no.
+     assert!(!kept(&store).owns && !accounts.has_owner(&store));
+     assert_eq!(
+         launch(&offline(), Some("test-client"), &store, &mut accounts).unwrap_err(),
+-        NoOwner
++        NoOwner::default()
+     );
+     assert_eq!(
+-        NoOwner.to_string(),
++        NoOwner::default().to_string(),
+         "Sign in with a Microsoft account that owns Minecraft: Java Edition to play."
+     );
+     assert_eq!(
+-        NoOwner::in_window(),
++        NoOwner::default().in_window(),
+         "Sign in with a Microsoft account that owns Minecraft: Java Edition to play. Open Settings and sign in under Account."
+     );
+ }
+@@ -1371,7 +1371,7 @@ fn the_java_edition_plays_as_an_owner_even_offline() {
+     let mut accounts = signed_in(&store, &secrets("mc-token", false));
+     assert_eq!(
+         java_player_with(&offline(), Some("test-client"), &store, &mut accounts).unwrap_err(),
+-        NoOwner.to_string()
++        NoOwner::default().to_string()
+     );
+ }
+ 
+diff --git a/launcher/src/backend.rs b/launcher/src/backend.rs
+index 4cae98a1..1e4baf1d 100644
+--- a/launcher/src/backend.rs
++++ b/launcher/src/backend.rs
+@@ -4827,8 +4827,8 @@ mod tests {
+         let log = |_: String| {};
+         let no_owner = || Ok(account::Launch::default());
+         for (pass, signed_in) in [
+-            (Err(account::NoOwner), false),
+-            (Err(account::NoOwner), true),
++            (Err(account::NoOwner::default()), false),
++            (Err(account::NoOwner::default()), true),
+             (no_owner(), false),
+             (no_owner(), true),
+         ] {
+@@ -4872,7 +4872,7 @@ mod tests {
+         )
+         .unwrap();
+         asked.lock().unwrap().clear();
+-        for (pass, signed_in) in [(Err(account::NoOwner), true), (no_owner(), true)] {
++        for (pass, signed_in) in [(Err(account::NoOwner::default()), true), (no_owner(), true)] {
+             assert!(download_for(&pins, &dir, pass, signed_in, &fetch, &log).is_err());
+         }
+         assert!(asked.lock().unwrap().is_empty());
+diff --git a/launcher/src/main.rs b/launcher/src/main.rs
+index 079788cd..7d991b12 100644
+--- a/launcher/src/main.rs
++++ b/launcher/src/main.rs
+@@ -1203,10 +1203,10 @@ impl Launcher {
+                             self.step_aside(cx);
+                         }
+                         Err(e) => {
+-                            if e == account::NoOwner.to_string() {
++                            if e == account::NoOwner::default().to_string() {
+                                 self.owner = Some(false);
+                                 self.owner_screen_open = true;
+-                                self.client_error = Some(account::NoOwner::in_window());
++                                self.client_error = Some(account::NoOwner::default().in_window());
+                             } else {
+                                 self.client_error = Some(e);
+                             }
+@@ -1219,10 +1219,10 @@ impl Launcher {
+                         let mut cmd = backend::client_command(&tag);
+                         let account::GameSession { file, offline, env } = match session {
+                             Ok(pass) => pass,
+-                            Err(account::NoOwner) => {
++                            Err(e) => {
+                                 self.owner = Some(false);
+                                 self.owner_screen_open = true;
+-                                self.client_error = Some(account::NoOwner::in_window());
++                                self.client_error = Some(e.in_window());
+                                 self.starting_pack = None;
+                                 self.joining = None;
+                                 self.quick_play = None;

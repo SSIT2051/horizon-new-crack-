@@ -1252,7 +1252,6 @@
   "Choose jar…": "Elegir jar…",
   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Encontrado solo en la carpeta de tu launcher. O elige el archivo {version}.jar.",
   "Minecraft jar": "Jar de Minecraft",
-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "Esta versión del launcher no tiene inicio de sesión de Microsoft (HORIZON_MSA_CLIENT_ID).",
   "Offline launcher {version}": "Launcher sin conexión {version}",
   "Ely.by account · Ely.by servers": "Ely.by account · Ely.by servers",
   "Ely.by could not confirm your account. Sign in again and retry.": "Ely.by could not confirm your account. Sign in again and retry.",
@@ -1264,5 +1263,7 @@
   "Play with an Ely.by account": "Play with an Ely.by account",
   "Signing in to Ely.by…": "Signing in to Ely.by…",
   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
-  "Ely.by account": "Ely.by account"
+  "Ely.by account": "Ely.by account",
+  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
+  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
 }

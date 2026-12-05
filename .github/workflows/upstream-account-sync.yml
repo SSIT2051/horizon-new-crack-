@@ -1,0 +1,66 @@
+name: upstream-account-sync
+
+on:
+  schedule:
+    - cron: '0 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  HORIZON_TELEMETRY_URL: "0"
+
+jobs:
+  sync:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: launcher
+      - name: Libraries GPUI links to
+        run: bash "$GITHUB_WORKSPACE/tools/ci/apt_install.sh" libxkbcommon-x11-dev libwayland-dev libx11-xcb-dev libfontconfig-dev libvulkan-dev libasound2-dev
+      - name: Merge upstream account fixes
+        id: sync
+        run: |
+          ./tools/elyby/sync-upstream-account.sh \
+            --test \
+            --push origin \
+            --workdir "$RUNNER_TEMP/horizon-sync" \
+            --report sync-report.json
+          status=$(python3 -c 'import json; print(json.load(open("sync-report.json"))["status"])')
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: upstream-account-sync
+          path: |
+            sync-report.json
+            ${{ runner.temp }}/horizon-sync/.conflicts
+          if-no-files-found: ignore
+      - name: Open or update pull request
+        if: steps.sync.outputs.status == 'synced'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          base="${{ github.event.repository.default_branch }}"
+          body=$(cat <<'EOF'
+          This pull request was created by an AI agent (OpenHands) on behalf of the repository owner.
+
+          Weekly sync of the account files from https://gitlab.com/horizon-rust/horizon, merged on top of this fork's Ely.by and offline-player changes. The merge base is `patches/upstream-base`; tests ran before the branch was pushed.
+          EOF
+          )
+          existing=$(gh pr list --head upstream-account-sync --state open --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh pr edit "$existing" --title "Sync upstream account fixes" --body "$body"
+          else
+            gh pr create --base "$base" --head upstream-account-sync \
+              --title "Sync upstream account fixes" --body "$body"
+          fi

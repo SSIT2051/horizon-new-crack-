@@ -1248,7 +1248,6 @@
   "Gift": "Парне пар",
   "Looks": "Сăнарсем",
   "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.": "A Microsoft account plays online servers with your name and skin, and lets Horizon download Minecraft from Mojang.",
-  "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).": "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID).",
   "Minecraft jar": "Minecraft jar",
   "Found by itself in your launcher's folder. Or pick the {version}.jar file.": "Found by itself in your launcher's folder. Or pick the {version}.jar file.",
   "Choose jar…": "Choose jar…",
@@ -1264,5 +1263,7 @@
   "Play with an Ely.by account": "Play with an Ely.by account",
   "Signing in to Ely.by…": "Signing in to Ely.by…",
   "Type your Ely.by email and password.": "Type your Ely.by email and password.",
-  "Ely.by account": "Ely.by account"
+  "Ely.by account": "Ely.by account",
+  "Can't read {name}'s sign-in: {why}": "Can't read {name}'s sign-in: {why}",
+  "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher.": "Your system keyring didn't answer within {seconds} seconds. Make sure it is running and unlocked, then restart the launcher."
 }
