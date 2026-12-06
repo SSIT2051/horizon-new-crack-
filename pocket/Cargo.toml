@@ -43,3 +43,11 @@ lto = true
 codegen-units = 1
 strip = true
 panic = "abort"
+
+# A throwaway debug key: the APK is for sideloading, not Play. CI generates this file before
+# building; keep the same key to install an update over an older build.
+[package.metadata.android.signing.release]
+path = "debug.keystore"
+keystore_password = "android"
+key_alias = "androiddebugkey"
+key_password = "android"

@@ -29,6 +29,11 @@ jobs:
         run: |
           rustup target add aarch64-linux-android
           cargo install cargo-apk --locked
+      - name: Debug signing key
+        run: |
+          keytool -genkeypair -v -keystore pocket/debug.keystore -alias androiddebugkey \
+            -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android \
+            -dname "CN=Android Debug,O=Android,C=US"
       - name: Build
         env:
           ANDROID_HOME: /usr/local/lib/android/sdk
