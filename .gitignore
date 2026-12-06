@@ -37,7 +37,6 @@
 /exporters/
 
 # Horizon Pocket CI signing key
-pocket/debug.keystore
 
 # Android CI signing key
-android/app/debug.keystore
+gpui-app/android/app/debug.keystore

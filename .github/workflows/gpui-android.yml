@@ -47,10 +47,11 @@ jobs:
           ANDROID_HOME: /usr/local/lib/android/sdk
           ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
         run: |
+          keytool -genkeypair -v             -keystore gpui-app/android/app/debug.keystore             -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000             -storepass android -keypass android             -dname "CN=Android Debug,O=Android,C=US"
           cd gpui-app/android
-          gradle assembleDebug --no-daemon --stacktrace
+          gradle assembleRelease --no-daemon --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: horizon-gpui-apk
-          path: gpui-app/android/app/build/outputs/apk/debug/app-debug.apk
+          path: gpui-app/android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
