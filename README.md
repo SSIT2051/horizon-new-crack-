@@ -104,6 +104,25 @@ The browser flow is OAuth 2.0's device code, so no password is typed into Horizo
 
 To enable it, register a **desktop application** on [account.ely.by](https://account.ely.by/) and copy its client ID. Give it to the launcher as `HORIZON_ELY_CLIENT_ID` or as `"ely_client_id"` in `settings.json`. Desktop clients are public: there is no client secret. The scopes are `account_info minecraft_server_session offline_access`; the access token is the Minecraft session, and the refresh token renews it.
 
+## Android
+
+`android/` is the native phone shell, built with Kotlin and Jetpack Compose. It keeps the desktop launcher's glass look, bundled Geist/Bricolage fonts, navigation and cards:
+
+- Home, Instances, Mods, Servers, Wardrobe, Shop and Settings
+- live server status, player list, start/stop/restart and console commands through `/api/v1`
+- ~1.4 MB minified release APK
+
+It is a companion, not a Java runtime: Android cannot start the Java Minecraft client that the desktop launcher prepares. The desktop app still launches the game and manages instances, worlds and mod files.
+
+Download the latest `horizon-android-apk` artifact from the **Horizon Android** workflow, or build it yourself:
+
+```bash
+cd android
+gradle :app:assembleRelease
+```
+
+See [`android/README.md`](android/README.md).
+
 ## Settings defaults
 
 `launcher/fork-settings.json` is compiled into the launcher. It holds this fork's defaults, such as keeping 3 old game versions; your own `settings.json` overrides them key by key.
