@@ -11,11 +11,11 @@ use std::sync::{Arc, Mutex};
 
 /// Game and launcher releases come from this fork (signed with its own key, release-keys.txt),
 /// never from upstream's `horizon-rust/horizon`: those would bring the account gate back.
-pub const REPO: &str = "gerdaroot/Horizon-Offline-Launcher";
+pub const REPO: &str = "SSIT2051/horizon-new-crack-";
 /// Horizon's own repository: native mods' sources and commits this fork doesn't have come from it.
 pub const UPSTREAM_REPO: &str = "horizon-rust/horizon";
 pub const README_URL: &str =
-    "https://github.com/gerdaroot/Horizon-Offline-Launcher/blob/main/launcher/README.md";
+    "https://github.com/SSIT2051/horizon-new-crack-/blob/main/launcher/README.md";
 /// The players' page on connecting an AI agent (the website's docs/agents.md).
 pub const AGENT_DOCS_URL: &str = "https://playhorizon.dev/docs/agents";
 /// This launcher's version: the release workflow sets `HORIZON_LAUNCHER_VERSION` from the
@@ -1134,6 +1134,17 @@ pub(crate) fn fetch_small(url: &str) -> Result<Option<Vec<u8>>, String> {
 /// The SHA-256 the release's signed checksums give for `asset`, or why it must not be installed.
 fn signed_digest(tag: &str, asset: &str) -> Result<String, String> {
     crate::signed::digest(
+        tag,
+        asset,
+        &horizon_release_sign::trusted_keys(),
+        fetch_small,
+    )
+}
+
+/// The launcher's SHA-256: signed when the release carries a signature, otherwise the plain
+/// `SHA256SUMS` this fork publishes.
+fn launcher_digest(tag: &str, asset: &str) -> Result<String, String> {
+    crate::signed::digest_allow_unsigned(
         tag,
         asset,
         &horizon_release_sign::trusted_keys(),
@@ -3982,7 +3993,7 @@ pub fn stage_update(release: &Release, progress: impl Fn(f32)) -> Result<Option<
     {
         return Ok(None);
     }
-    let sha256 = signed_digest(&release.tag, launcher_asset().unwrap_or_default())?;
+    let sha256 = launcher_digest(&release.tag, launcher_asset().unwrap_or_default())?;
     let work = update_work_dir();
     remove_abandoned_stages(&work, std::time::SystemTime::now(), process_alive);
     let stage = new_stage_folder(&work)?;

@@ -126,7 +126,7 @@ To enable it, register a **desktop application** on [account.ely.by](https://acc
 
 **Where are my worlds?** Where the official Horizon launcher keeps them: both use the same data folder, so worlds, instances and settings are shared.
 
-**How do I update?** Run `update-horizon` (above). It follows this repository's latest release and verifies `SHA256SUMS`; `--check` only reports. The in-app Settings → Updates check still follows the signed `gerdaroot/Horizon-Offline-Launcher` releases, so use the curl updater for this fork. Game versions still come from the offline fork's releases. Worlds and settings stay.
+**How do I update?** Run `update-horizon` (above), or use Settings → Updates in the launcher. Both follow this repository's latest release and verify `SHA256SUMS`; `--check` only reports. Releases are unsigned while `RELEASE_SIGNING_KEY` is unset, so the launcher accepts their plain `SHA256SUMS` and checks the download's SHA-256 (GitHub serves both over TLS). With the secret set, the same path checks the signature. Game versions still come from the offline fork's releases. Worlds and settings stay.
 
 ## Building from source
 
@@ -155,7 +155,7 @@ GitHub Actions builds Windows, Linux and macOS (Apple Silicon and Intel):
 - A `launcher@1.4.6` tag: the launcher, with the Windows installer and the install scripts. It becomes the repository's latest release.
 - The game, like Horizon, ships as Nightlies: running the `game` workflow puts this fork's client into Horizon's current Nightly files and publishes them as the `nightly` pre-release, "Nightly <date> · <commit>". The previous one stays a week as `nightly-<date>`.
 
-With the `RELEASE_SIGNING_KEY` secret set, both are signed. Without it, this fork publishes launcher releases unsigned with a plain `SHA256SUMS`; `update-horizon` checks that file. The in-app updater still refuses unsigned launcher archives.
+With the `RELEASE_SIGNING_KEY` secret set, both are signed. Without it, this fork publishes launcher releases unsigned with a plain `SHA256SUMS`; both `update-horizon` and the in-app updater check that file.
 
 ## How it differs from Horizon
 
@@ -292,7 +292,7 @@ update-horizon
 
 **Где мои миры?** Там же, где у официального лаунчера Horizon: обе программы используют одну папку данных, так что миры, сборки и настройки общие.
 
-**Как обновиться?** Запустите `update-horizon` (выше). Он берёт последний релиз этого репозитория и проверяет `SHA256SUMS`; `--check` только показывает. Кнопка «Проверить» в настройках по-прежнему смотрит подписанные релизы `gerdaroot/Horizon-Offline-Launcher`, поэтому для этого форка используйте curl-обновление. Версии игры по-прежнему берутся из релизов офлайн-форка. Миры и настройки останутся.
+**Как обновиться?** Запустите `update-horizon` (выше) или кнопку «Проверить» в настройках. Оба варианта берут последний релиз этого репозитория и проверяют `SHA256SUMS`; `--check` только показывает. Пока `RELEASE_SIGNING_KEY` не задан, релизы не подписаны, поэтому лаунчер принимает обычный `SHA256SUMS` и сверяет SHA-256 загрузки (GitHub отдаёт оба файла по TLS). С заданным секретом проверяется подпись. Версии игры по-прежнему берутся из релизов офлайн-форка. Миры и настройки останутся.
 
 ### Сборка из исходников
 

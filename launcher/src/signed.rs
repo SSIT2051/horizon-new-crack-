@@ -2,7 +2,8 @@
 //! SHA-256 matches the release's SHA256SUMS and that list is signed by one of the keys built in
 //! from crates/horizon-release-sign/release-keys.txt. A release from before signing installs only
 //! with the SHA-256 pinned for it in legacy-releases.txt (a rollback). Anything else is refused
-//! with a message saying why.
+//! with a message saying why. Launcher releases from this fork may carry a plain SHA256SUMS
+//! without a signature (`digest_allow_unsigned`); game releases never do.
 
 use crate::backend::REPO;
 use horizon_release_sign::{PublicKey, SIGNATURE, SIGNATURE_V2, SUMS};
@@ -28,6 +29,40 @@ pub fn digest(
     let signature = fetch(&asset_url(tag, SIGNATURE))?
         .map(|bytes| String::from_utf8_lossy(&bytes).into_owned());
     horizon_release_sign::signed_digest(tag, asset, sums.as_deref(), signature.as_deref(), keys)
+}
+
+/// Like [`digest`], but accepts a release whose `SHA256SUMS` has no `.sig`. This fork publishes
+/// launcher releases without `RELEASE_SIGNING_KEY`; the checksum still pins the bytes and GitHub
+/// serves both over TLS. Game releases keep the stricter [`digest`].
+pub fn digest_allow_unsigned(
+    tag: &str,
+    asset: &str,
+    keys: &[PublicKey],
+    fetch: impl Fn(&str) -> Result<Option<Vec<u8>>, String>,
+) -> Result<String, String> {
+    if let Some(hex) = horizon_release_sign::legacy_digest(tag, asset) {
+        return Ok(hex.to_owned());
+    }
+    let sums = fetch(&asset_url(tag, SUMS))?;
+    let signature = fetch(&asset_url(tag, SIGNATURE))?
+        .map(|bytes| String::from_utf8_lossy(&bytes).into_owned());
+    if signature.is_some() {
+        return horizon_release_sign::signed_digest(
+            tag,
+            asset,
+            sums.as_deref(),
+            signature.as_deref(),
+            keys,
+        );
+    }
+    let sums = sums.ok_or_else(|| format!("{tag} has no {SUMS}: it cannot be checked."))?;
+    horizon_release_sign::parse_sums(&String::from_utf8_lossy(&sums))?
+        .into_iter()
+        .find(|(name, _)| name == asset)
+        .map(|(_, hex)| hex)
+        .ok_or_else(|| {
+            format!("{asset} is not in {tag}'s {SUMS}, so it was not installed.")
+        })
 }
 
 /// The signed SHA-256 of `asset` in the Nightly published under `tag` (`nightly`, or a dated
@@ -116,6 +151,22 @@ mod tests {
         // Checksums that can't be fetched are an error too, never a pass.
         let offline = |_: &str| -> Result<Option<Vec<u8>>, String> { Err("No connection".into()) };
         assert!(digest("v2099.01.01", "horizon.zip", &keys, offline).is_err());
+    }
+
+    #[test]
+    fn launcher_accepts_plain_checksums_without_a_signature() {
+        let sums = sums_file(&[("horizon.zip".into(), sha256_hex(b"launcher"))]);
+        let plain = |url: &str| -> Result<Option<Vec<u8>>, String> {
+            Ok((!url.ends_with(".sig")).then(|| sums.clone().into_bytes()))
+        };
+        assert_eq!(
+            digest_allow_unsigned("launcher@1.4.6", "horizon.zip", &[], plain),
+            Ok(sha256_hex(b"launcher"))
+        );
+        // A different archive is not in the checksums.
+        assert!(digest_allow_unsigned("launcher@1.4.6", "other.zip", &[], plain).is_err());
+        // The strict path still refuses the same unsigned release.
+        assert!(digest("launcher@1.4.6", "horizon.zip", &[], plain).is_err());
     }
 
     /// The release channel never installs what was signed for a Nightly, whatever tag it is served

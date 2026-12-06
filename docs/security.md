@@ -66,6 +66,10 @@ and some are waiting for Ludovic:
   a secret of GitHub's `release` environment, which only real releases from main can use. The job that signs runs
   nothing from the repository but a short script calling OpenSSL, so no pull request can read the key by changing
   the code that gets built. Nobody, Ludovic included, ever needs to see it.
+  This fork (`SSIT2051/horizon-new-crack-`) has no `RELEASE_SIGNING_KEY`, so its launcher releases carry only a
+  plain `SHA256SUMS`. The in-app launcher updater accepts that file when no `.sig` is present, and still checks the
+  downloaded archive's SHA-256; game releases keep the stricter signature check. Set the secret and add its public
+  key to `release-keys.txt` to sign launcher releases again.
 - **Nightly signatures.** A Nightly carries two signatures over the same `SHA256SUMS`. `SHA256SUMS.sig` is signed
   for the channel (`horizon release nightly`), for launchers and servers from before this change, which read only
   that one. `SHA256SUMS.v2.sig` is signed for the Nightly's own version (`horizon release nightly-<date>-<commit>`),

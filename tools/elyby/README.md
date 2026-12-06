@@ -33,7 +33,7 @@ the result:
 
 ```bash
 ./tools/elyby/apply-account-patch.sh \
-  --repo https://github.com/gerdaroot/Horizon-Offline-Launcher.git \
+  --repo https://github.com/SSIT2051/horizon-new-crack-.git \
   --ref main --test
 ```
 
@@ -114,7 +114,7 @@ release. The curl updater follows `releases/latest`, so the next timer run insta
 If `RELEASE_SIGNING_KEY` is set in the repository, the release is signed as before. If it is
 not set, the release is published unsigned with a plain `SHA256SUMS`; the curl updater checks
 that checksum. The in-app **Update** button still verifies signatures and follows
-`gerdaroot/Horizon-Offline-Launcher`, so use the curl updater for fork releases.
+`SSIT2051/horizon-new-crack-`, so use the curl updater for fork releases.
 
 Create a release by hand at any time:
 
