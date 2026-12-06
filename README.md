@@ -106,22 +106,26 @@ To enable it, register a **desktop application** on [account.ely.by](https://acc
 
 ## Android
 
-`android/` is the native phone shell, built with Kotlin and Jetpack Compose. It keeps the desktop launcher's glass look, bundled Geist/Bricolage fonts, navigation and cards:
+`gpui-app/` is the native phone shell, written in Rust and drawn with Zed's GPUI through the community `gpui-mobile` Android backend. It keeps the desktop launcher's glass palette, spacing, cards and navigation:
 
 - Home, Instances, Mods, Servers, Wardrobe, Shop and Settings
-- live server status, player list, start/stop/restart and console commands through `/api/v1`
-- ~1.4 MB minified release APK
+- touch-first tabs, mod toggles and server status/action cards
+- Vulkan / OpenGL ES rendering through wgpu, no WebView and no Kotlin UI
 
-It is a companion, not a Java runtime: Android cannot start the Java Minecraft client that the desktop launcher prepares. The desktop app still launches the game and manages instances, worlds and mod files.
+Upstream GPUI has no Android backend, so this uses `gpui-mobile`, which implements GPUI's platform trait for Android. It is a companion shell, not a Java runtime: the desktop launcher still starts the Minecraft client and manages worlds and mod files.
 
-Download the latest `horizon-android-apk` artifact from the **Horizon Android** workflow, or build it yourself:
+Download the latest `horizon-gpui-apk` artifact from the **Horizon GPUI Android** workflow, or build it yourself:
 
 ```bash
-cd android
-gradle :app:assembleRelease
+rustup target add aarch64-linux-android
+cargo install cargo-ndk
+cargo ndk -t arm64-v8a -P 26 -o gpui-app/android/app/src/main/jniLibs \
+  build --manifest-path gpui-app/Cargo.toml --release
+cd gpui-app/android
+gradle assembleDebug
 ```
 
-See [`android/README.md`](android/README.md).
+See [`gpui-app/README.md`](gpui-app/README.md).
 
 ## Settings defaults
 
