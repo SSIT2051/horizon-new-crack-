@@ -35,3 +35,6 @@
 
 # Release-only compiled original exporter bundle.
 /exporters/
+
+# Horizon Pocket CI signing key
+pocket/debug.keystore
