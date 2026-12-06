@@ -1,8 +1,7 @@
-//! Opt-in data collection from the launcher (`horizon_telemetry`): the player's answer, what
-//! would be sent, deleting it, bug reports and benchmark uploads, and sending the outbox when
-//! the launcher starts and closes. The window, the CLI and the MCP server all go through here.
-//! Also the live count's side here: what the "I'm playing" ping holds, in words, and reading
-//! how many play now (`horizon_telemetry::live`).
+//! This fork sends no data. The window no longer asks for consent, queues reports or uploads an
+//! outbox, and every game launch sets `HORIZON_TELEMETRY_URL=off`, so the game's telemetry and
+//! its "I'm playing" ping stay off too. What remains here is read-only: the multiplayer page's
+//! server status and the live count, when the player opens them.
 use std::path::{Path, PathBuf};
 
 use horizon_telemetry::payload::{Bug, Crash, Perf, System, Timings};

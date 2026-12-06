@@ -347,6 +347,7 @@ fn an_ely_by_account_signs_in_renews_and_joins() {
         minecraft_expires_at: tokens.expires_at,
         xuid: None,
         owns: false,
+        oauth: false,
     };
     store
         .set(&account.uuid, &serde_json::to_string(&secrets).unwrap())
@@ -389,6 +390,7 @@ fn an_ely_by_account_passes_the_owner_gate() {
         minecraft_expires_at: 4102444800,
         xuid: None,
         owns: false,
+        oauth: false,
     };
     let mut accounts = Accounts::default();
     accounts.add(&store, account, &secrets).unwrap();
@@ -460,6 +462,7 @@ fn secrets(token: &str, owns: bool) -> Secrets {
         minecraft_expires_at: now() + 7200,
         xuid: None,
         owns,
+        oauth: false,
     }
 }
 
@@ -943,6 +946,7 @@ fn accounts_keep_secrets_in_the_store_only() {
         minecraft_expires_at: 1,
         xuid: None,
         owns: true,
+        oauth: false,
     };
     accounts.add(&store, account.clone(), &secrets).unwrap();
     assert_eq!(accounts.selected(), Some(&account));
@@ -1247,6 +1251,7 @@ fn session_files_are_private_and_complete() {
         minecraft_expires_at: 1,
         xuid: Some("25".into()),
         owns: true,
+        oauth: false,
     };
     let path = write_session_file(&dir, &account, &secrets).unwrap();
     let v: Value = serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();

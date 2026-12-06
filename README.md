@@ -29,6 +29,8 @@
 
 - **No account is required.** Play starts the game offline under your own name, and everything works without one: mods, resource packs, shaders, instances, servers, friends. These builds have no Microsoft sign-in at all.
 - **Ely.by accounts work too.** Settings → Account → Ely.by signs in with an Ely.by email or username, or with **Sign in with browser** (OAuth 2.0 device code): Ely.by's own page opens, you confirm, and the launcher keeps and refreshes the token and starts the game with authlib-injector. Ely.by-enabled servers see your Ely.by profile. There is no Microsoft sign-in.
+- **No data collection.** The launcher sends no telemetry, and every game launch sets `HORIZON_TELEMETRY_URL=off`, so the game's telemetry and its "I'm playing" ping stay off.
+- **Wardrobe and Shop** show whenever cosmetics are on (the default); the Shop uses Horizon's cosmetics service.
 - **Your own skin and cape.** Pick a skin PNG (classic or slim arms) and a cape PNG in Settings → Account: you wear them in single player and on servers that send no skin of their own.
 - **You can pick your own jar.** "Choose jar…" takes a `26.3.jar` from anywhere: TLauncher, your Downloads folder, a USB stick. Without a choice, the launcher finds it by itself in the folders of the official launcher, TLauncher, Prism, MultiMC, Modrinth, AstralRinth, ATLauncher, GDLauncher, Dawn and SKLauncher.
 - **Launcher updates come from this repository.** `update-horizon` downloads the latest release from `SSIT2051/horizon-new-crack-` and checks its `SHA256SUMS`. Game versions still come from the offline fork's releases. An upstream launcher update can't bring the Microsoft account gate back.
@@ -193,6 +195,8 @@ The game and nearly all of the code are [Horizon](https://github.com/horizon-rus
 
 - **Аккаунт не нужен.** «Играть» запускает игру офлайн под вашим ником, и без аккаунта работает всё: моды, ресурс-паки, шейдеры, сборки, серверы, друзья. Входа через Microsoft в этих сборках нет вообще.
 - **Аккаунты Ely.by тоже работают.** «Настройки → Аккаунт → Ely.by» — вход по email или нику Ely.by либо кнопкой **«Войти через браузер»** (OAuth 2.0 device code): открывается страница Ely.by, вы подтверждаете вход, а лаунчер хранит и обновляет токен и запускает игру с authlib-injector. Серверы с Ely.by видят ваш профиль. Входа через Microsoft нет.
+- **Никакого сбора данных.** Лаунчер ничего не отправляет, а игра запускается с `HORIZON_TELEMETRY_URL=off`, поэтому телеметрия и пинг «I'm playing» тоже выключены.
+- **Гардероб и магазин** показываются, когда косметика включена (по умолчанию); магазин использует сервис косметики Horizon.
 - **Свой скин и плащ.** PNG скина (обычные или тонкие руки) и PNG плаща выбираются в «Настройки → Аккаунт»: они видны на вас в одиночной игре и на серверах, которые не дают свой скин.
 - **Можно выбрать свой jar.** Кнопка «Выбрать jar…» берёт файл `26.3.jar` откуда угодно: из TLauncher, папки «Загрузки» или с флешки. Без выбора лаунчер сам ищет его в папках официального лаунчера, TLauncher, Prism, MultiMC, Modrinth, AstralRinth, ATLauncher, GDLauncher, Dawn и SKLauncher.
 - **Обновления лаунчера — из этого репозитория.** `update-horizon` скачивает последний релиз `SSIT2051/horizon-new-crack-` и проверяет `SHA256SUMS`. Версии игры по-прежнему берутся из релизов офлайн-форка. Обновление из upstream не вернёт обязательный вход Microsoft.

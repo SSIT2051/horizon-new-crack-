@@ -61,8 +61,8 @@ pub fn enabled() -> bool {
     })
 }
 
-/// `HORIZON_COSMETICS=1` asked for this run: the launcher shows its Wardrobe even while the
-/// cosmetics service has no Shop to show (development, screenshots).
+/// The launcher shows its Wardrobe and Shop whenever cosmetics are on, even while the cosmetics
+/// service has no founder-set window to show. `HORIZON_COSMETICS=0` still hides them.
 pub fn forced() -> bool {
-    std::env::var("HORIZON_COSMETICS").as_deref() == Ok("1")
+    enabled()
 }

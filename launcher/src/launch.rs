@@ -506,6 +506,8 @@ pub fn wrap(cmd: Command, launch: &Launch) -> Command {
     }
     out.envs(switch_env(launch, &found));
     out.envs(&launch.env);
+    // This fork sends no data: the game's telemetry and its "I'm playing" ping stay off.
+    out.env("HORIZON_TELEMETRY_URL", "off");
     out
 }
 
