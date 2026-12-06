@@ -269,7 +269,7 @@ fn icon_tile(glyph: &'static str, label: &'static str, cx: &mut Context<HorizonA
         .justify_center()
         .child(text(18., FontWeight::NORMAL, 0xFFFFFF, glyph))
         .child(text(10., FontWeight::MEDIUM, 0xFFFFFF, label))
-        .on_click(cx.listener(|this, _, _, cx| {
+        .on_mouse_down(gpui::MouseButton::Left, cx.listener(|this, _, _, cx| {
             this.notice = true;
             cx.notify();
         }))
@@ -314,7 +314,7 @@ impl HorizonApp {
                     .items_center()
                     .justify_center()
                     .child(text(20., FontWeight::NORMAL, 0xFFFFFF, "⚙"))
-                    .on_click(cx.listener(|this, _, _, cx| {
+                    .on_mouse_down(gpui::MouseButton::Left, cx.listener(|this, _, _, cx| {
                         this.page = Page::Settings;
                         cx.notify();
                     })),
@@ -354,7 +354,7 @@ impl HorizonApp {
                         if active { 0xFFFFFF } else { 0xFFFFFF },
                         page.label(),
                     ))
-                    .on_click(cx.listener(move |this, _, _, cx| {
+                    .on_mouse_down(gpui::MouseButton::Left, cx.listener(move |this, _, _, cx| {
                         this.page = page;
                         cx.notify();
                     })),
@@ -390,7 +390,7 @@ impl HorizonApp {
             .items_center()
             .justify_center()
             .child(text(15., FontWeight::SEMIBOLD, 0xFFFFFF, "Play  ▶"))
-            .on_click(cx.listener(|this, _, _, cx| {
+            .on_mouse_down(gpui::MouseButton::Left, cx.listener(|this, _, _, cx| {
                 this.notice = true;
                 cx.notify();
             }));
@@ -501,7 +501,7 @@ impl HorizonApp {
                         13.,
                         "Horizon GPUI is the touch shell. The desktop launcher still starts the Java game.",
                     ))
-                    .on_click(cx.listener(|this, _, _, cx| {
+                    .on_mouse_down(gpui::MouseButton::Left, cx.listener(|this, _, _, cx| {
                         this.notice = false;
                         cx.notify();
                     })),
@@ -520,7 +520,7 @@ impl HorizonApp {
             .px_3()
             .py_2()
             .child(text(13., FontWeight::MEDIUM, 0xFFFFFF, label))
-            .on_click(cx.listener(move |this, _, _, cx| {
+            .on_mouse_down(gpui::MouseButton::Left, cx.listener(move |this, _, _, cx| {
                 this.page = page;
                 cx.notify();
             }))
@@ -571,7 +571,7 @@ impl HorizonApp {
                             .child(text(13., FontWeight::NORMAL, 0xFFFFFF, "▶")),
                     ),
             )
-            .on_click(cx.listener(|this, _, _, cx| {
+            .on_mouse_down(gpui::MouseButton::Left, cx.listener(|this, _, _, cx| {
                 this.notice = true;
                 cx.notify();
             }))
@@ -648,7 +648,7 @@ impl HorizonApp {
                             )
                             .child(dot),
                     )
-                    .on_click(cx.listener(move |this, _, _, cx| {
+                    .on_mouse_down(gpui::MouseButton::Left, cx.listener(move |this, _, _, cx| {
                         this.mods[index].1 = !this.mods[index].1;
                         cx.notify();
                     })),
@@ -718,7 +718,7 @@ impl HorizonApp {
                             0xFFFFFF,
                             if self.server_connected { "Connected" } else { "Connect" },
                         ))
-                        .on_click(cx.listener(|this, _, _, cx| {
+                        .on_mouse_down(gpui::MouseButton::Left, cx.listener(|this, _, _, cx| {
                             this.server_connected = !this.server_connected;
                             cx.notify();
                         })),
@@ -807,7 +807,7 @@ impl HorizonApp {
                         .items_center()
                         .justify_center()
                         .child(text(13., FontWeight::MEDIUM, 0xFFFFFF, label))
-                        .on_click(cx.listener(|this, _, _, cx| {
+                        .on_mouse_down(gpui::MouseButton::Left, cx.listener(|this, _, _, cx| {
                             this.notice = true;
                             cx.notify();
                         })),
@@ -840,7 +840,7 @@ impl HorizonApp {
 }
 
 impl HorizonApp {
-    fn wardrobe(&mut self, cx: &mut Context<Self>) -> AnyElement {
+    fn wardrobe(&mut self, _cx: &mut Context<Self>) -> AnyElement {
         let mut col = div().flex().flex_col().gap_3().p_5();
         col = col.child(section_header("Wardrobe", Some("Shop")));
         col = col.child(
@@ -930,7 +930,7 @@ impl HorizonApp {
                         .px_3()
                         .py_2()
                         .child(text(13., FontWeight::MEDIUM, 0xFFFFFF, "Get"))
-                        .on_click(cx.listener(|this, _, _, cx| {
+                        .on_mouse_down(gpui::MouseButton::Left, cx.listener(|this, _, _, cx| {
                             this.notice = true;
                             cx.notify();
                         })),
@@ -1020,7 +1020,7 @@ impl HorizonApp {
                             .rounded_full()
                             .bg(rgb(0xFFFFFF)),
                     )
-                    .on_click(cx.listener(move |this, _, _, cx| {
+                    .on_mouse_down(gpui::MouseButton::Left, cx.listener(move |this, _, _, cx| {
                         match setting {
                             Setting::AutoUpdate => this.auto_update = !this.auto_update,
                             Setting::ReduceMotion => this.reduce_motion = !this.reduce_motion,
