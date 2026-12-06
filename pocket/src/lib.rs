@@ -103,6 +103,7 @@ impl Pocket {
         self.busy = true;
         self.message = format!("{what}…");
         let (url, token) = (self.url.clone(), self.token.clone());
+        let (method, path) = (method.to_owned(), path.to_owned());
         let tx = self.tx.clone();
         std::thread::spawn(move || {
             let client = Pocket {
@@ -116,7 +117,7 @@ impl Pocket {
                 tx: tx.clone(),
                 rx: channel().1,
             };
-            let result = client.request(method, path, body);
+            let result = client.request(&method, &path, body);
             let _ = tx.send(Reply::Done(result));
         });
     }
