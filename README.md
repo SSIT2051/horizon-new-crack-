@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/gerdaroot/Horizon-Offline-Launcher/releases/latest/download/Horizon-Offline-Launcher-Setup.exe"><b>Download for Windows</b></a> ·
+  <a href="https://github.com/SSIT2051/horizon-new-crack-/releases/latest/download/Horizon-Offline-Launcher-Setup.exe"><b>Download for Windows</b></a> ·
   <a href="#install">Install</a> ·
   <a href="#first-run">First run</a> ·
   <a href="#faq">FAQ</a> ·
@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/gerdaroot/Horizon-Offline-Launcher/actions/workflows/launcher.yml"><img src="https://github.com/gerdaroot/Horizon-Offline-Launcher/actions/workflows/launcher.yml/badge.svg" alt="Build"></a>
+  <a href="https://github.com/SSIT2051/horizon-new-crack-/actions/workflows/launcher.yml"><img src="https://github.com/SSIT2051/horizon-new-crack-/actions/workflows/launcher.yml/badge.svg" alt="Build"></a>
   <img src="https://img.shields.io/badge/Minecraft-Java%2026.3-5D9C3F" alt="Minecraft Java 26.3">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-2A2470" alt="Windows, Linux, macOS">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3B2F7E" alt="MIT"></a>
@@ -28,9 +28,10 @@
 [Horizon](https://github.com/horizon-rust/horizon) is Minecraft: Java Edition 26.3 rewritten in Rust: its own renderer, world, mobs and redstone, compatible with vanilla worlds. This repository is a fork of it where:
 
 - **No account is required.** Play starts the game offline under your own name, and everything works without one: mods, resource packs, shaders, instances, servers, friends. These builds have no Microsoft sign-in at all.
+- **Ely.by accounts work too.** Settings → Account → Ely.by signs in with an Ely.by email or username; the launcher keeps and refreshes the token and starts the game with authlib-injector, so Ely.by-enabled servers see your Ely.by profile. Microsoft sign-in is still not used.
 - **Your own skin and cape.** Pick a skin PNG (classic or slim arms) and a cape PNG in Settings → Account: you wear them in single player and on servers that send no skin of their own.
 - **You can pick your own jar.** "Choose jar…" takes a `26.3.jar` from anywhere: TLauncher, your Downloads folder, a USB stick. Without a choice, the launcher finds it by itself in the folders of the official launcher, TLauncher, Prism, MultiMC, Modrinth, AstralRinth, ATLauncher, GDLauncher, Dawn and SKLauncher.
-- **Updates come from this repository only.** The launcher and the game update themselves from its releases, signed with its own key, so an upstream update can't bring the account requirement back.
+- **Launcher updates come from this repository.** `update-horizon` downloads the latest release from `SSIT2051/horizon-new-crack-` and checks its `SHA256SUMS`. Game versions still come from the offline fork's releases. An upstream launcher update can't bring the Microsoft account gate back.
 - **Horizon's latest fixes.** The game is built from Horizon's current Nightly with this fork's changes on top.
 - **A real Windows installer**, or one command on any system, with desktop and Start menu shortcuts.
 
@@ -41,12 +42,12 @@ Everything else works as in Horizon: mods, resource packs, instances, servers, p
 ## Install
 
 <p align="center">
-  <a href="https://github.com/gerdaroot/Horizon-Offline-Launcher/releases/latest/download/Horizon-Offline-Launcher-Setup.exe"><img src="https://img.shields.io/badge/Download%20for%20Windows-Setup.exe-6C4AE0?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows"></a>
+  <a href="https://github.com/SSIT2051/horizon-new-crack-/releases/latest/download/Horizon-Offline-Launcher-Setup.exe"><img src="https://img.shields.io/badge/Download%20for%20Windows-Setup.exe-6C4AE0?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows"></a>
 </p>
 
 ### Windows
 
-1. **[Download `Horizon-Offline-Launcher-Setup.exe`](https://github.com/gerdaroot/Horizon-Offline-Launcher/releases/latest/download/Horizon-Offline-Launcher-Setup.exe)**.
+1. **[Download `Horizon-Offline-Launcher-Setup.exe`](https://github.com/SSIT2051/horizon-new-crack-/releases/latest/download/Horizon-Offline-Launcher-Setup.exe)**.
 2. **Run it.** If Windows says "Windows protected your PC", click **More info → Run anyway** (the file just isn't code-signed).
 3. **Install → Finish.** The launcher opens by itself; its shortcuts are in the Start menu and, if you ticked it, on the desktop.
 
@@ -58,7 +59,8 @@ No administrator rights needed: it installs for your user only, in `%LOCALAPPDAT
 Win+X → Terminal, then:
 
 ```powershell
-irm https://github.com/gerdaroot/Horizon-Offline-Launcher/releases/latest/download/install.ps1 | iex
+$env:HORIZON_REPO = "SSIT2051/horizon-new-crack-"
+irm https://github.com/SSIT2051/horizon-new-crack-/releases/latest/download/install.ps1 | iex
 ```
 
 It puts the launcher in the same place, with the same shortcuts.
@@ -67,10 +69,19 @@ It puts the launcher in the same place, with the same shortcuts.
 ### Linux and macOS
 
 ```sh
-curl -fsSL https://github.com/gerdaroot/Horizon-Offline-Launcher/releases/latest/download/install.sh | sh
+curl -fsSL https://github.com/SSIT2051/horizon-new-crack-/releases/latest/download/install.sh | HORIZON_REPO=SSIT2051/horizon-new-crack- sh
 ```
 
 Then start it with `horizon-offline-launcher`. On Linux it adds itself to the applications menu.
+
+Update later with:
+
+```sh
+curl -fsSL https://github.com/SSIT2051/horizon-new-crack-/releases/latest/download/update-launcher.sh -o ~/.local/bin/update-horizon
+chmod +x ~/.local/bin/update-horizon
+update-horizon --check
+update-horizon
+```
 
 ## First run
 
@@ -81,6 +92,14 @@ Then start it with `horizon-offline-launcher`. On Linux it adds itself to the ap
 
 Your offline name is changed with the player button at the top right; its skin in Settings → Account.
 
+## Ely.by accounts
+
+Settings → Account → Ely.by: enter your Ely.by email or username and password. The launcher keeps the token, refreshes it, and starts the game with authlib-injector; Ely.by-enabled servers then see your Ely.by profile. No Microsoft account is involved, and offline play still works without any account.
+
+## Settings defaults
+
+`launcher/fork-settings.json` is compiled into the launcher. It holds this fork's defaults, such as keeping 3 old game versions; your own `settings.json` overrides them key by key.
+
 ## FAQ
 
 **Will a jar of another version (1.21, say) work?** No. Horizon reproduces 26.3 exactly: its data and network protocol are tied to that version. The launcher checks the file's checksum and says so when the jar isn't the right one.
@@ -89,7 +108,7 @@ Your offline name is changed with the player button at the top right; its skin i
 
 **How do I play with friends?** Pause → Friends gives an invite code; LAN works too. Any server that lets players without an account in (`online-mode=false`) works; online-mode servers (Hypixel and the like) check every player's Minecraft license with Mojang and don't.
 
-**Do other players see my skin?** Skins between players go through Mojang's servers, which only take a licensed account's. On servers for players without an account, set yours with the server's skin command (SkinsRestorer: `/skin <name or link>`): everyone sees that one. The skin and cape you pick in the launcher are the ones you see on yourself where the server gives none.
+**Do other players see my skin?** With an Ely.by account, the game sends your Ely.by textures, so Ely.by-enabled servers show your Ely.by skin and cape. Otherwise skins between players go through Mojang's servers, which only take a licensed account's. On servers for players without an account, set yours with the server's skin command (SkinsRestorer: `/skin <name or link>`): everyone sees that one. The skin and cape you pick in the launcher are the ones you see on yourself where the server gives none.
 
 **Do resource packs work?** Yes, as in Horizon: Options → Resource Packs in the game, or the launcher's resource packs page.
 
@@ -99,15 +118,15 @@ Your offline name is changed with the player button at the top right; its skin i
 
 **Where are my worlds?** Where the official Horizon launcher keeps them: both use the same data folder, so worlds, instances and settings are shared.
 
-**How do I update?** The launcher does it by itself: it updates itself and offers new game versions from this repository's releases. Launchers 1.0.x never update themselves: run the installer (or the install command) once more to get one that does. Worlds and settings stay.
+**How do I update?** Run `update-horizon` (above). It follows this repository's latest release and verifies `SHA256SUMS`; `--check` only reports. The in-app Settings → Updates check still follows the signed `gerdaroot/Horizon-Offline-Launcher` releases, so use the curl updater for this fork. Game versions still come from the offline fork's releases. Worlds and settings stay.
 
 ## Building from source
 
 Windows (needs [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) with "Desktop development with C++"):
 
 ```powershell
-git clone https://github.com/gerdaroot/Horizon-Offline-Launcher
-cd Horizon-Offline-Launcher
+git clone https://github.com/SSIT2051/horizon-new-crack-
+cd horizon-new-crack-
 powershell -ExecutionPolicy Bypass -File build.ps1
 ```
 
@@ -125,23 +144,24 @@ Linux needs `libxkbcommon-x11-dev libwayland-dev libx11-xcb-dev libfontconfig-de
 
 GitHub Actions builds Windows, Linux and macOS (Apple Silicon and Intel):
 
-- A `launcher@1.4.4` tag: the launcher, with the Windows installer and the install scripts. It becomes the repository's latest release.
+- A `launcher@1.4.6` tag: the launcher, with the Windows installer and the install scripts. It becomes the repository's latest release.
 - The game, like Horizon, ships as Nightlies: running the `game` workflow puts this fork's client into Horizon's current Nightly files and publishes them as the `nightly` pre-release, "Nightly <date> · <commit>". The previous one stays a week as `nightly-<date>`.
 
-Both are signed with the repository's key (the `RELEASE_SIGNING_KEY` secret); launchers refuse anything else.
+With the `RELEASE_SIGNING_KEY` secret set, both are signed. Without it, this fork publishes launcher releases unsigned with a plain `SHA256SUMS`; `update-horizon` checks that file. The in-app updater still refuses unsigned launcher archives.
 
 ## How it differs from Horizon
 
 | | Horizon | Horizon Offline Launcher |
 |---|---|---|
 | Microsoft account | required | not needed |
+| Ely.by account | no | optional, Settings → Account |
 | Your own skin offline | no | yes, Settings → Account |
 | Windows installer | no, a zip | yes, Setup.exe |
 | Your own jar file | no, launcher folders only | yes, "Choose jar…" |
-| Launcher updates | automatic, from Horizon | automatic, from this repository |
+| Launcher updates | automatic, from Horizon | automatic with `update-horizon`, from this repository |
 | The game | Horizon releases | Horizon releases with this fork's client |
 
-The launcher's changes: `launcher/src/account.rs` (signing in is no longer required), `launcher/src/sources.rs` (`from_jar`), `launcher/src/main.rs` (the UI), `launcher/src/backend.rs` (releases from this repository). In the game: `crates/horizon-protocol/src/frame.rs` (compressed packets as vanilla reads them), `crates/horizon-client/src/skins.rs` (the offline skin). The installer: `packaging/windows/setup.iss`.
+The launcher's changes: `launcher/src/account.rs` (signing in is no longer required, plus Ely.by), `launcher/src/ely.rs` (Yggdrasil), `launcher/src/account/session.rs` (session handoff), `launcher/src/java_launch.rs` (authlib-injector), `launcher/src/sources.rs` (`from_jar`), `launcher/src/main.rs` (the UI), `launcher/src/backend.rs` (releases and fork defaults), `launcher/fork-settings.json`. In the game: `crates/horizon-protocol/src/frame.rs` (compressed packets as vanilla reads them), `crates/horizon-client/src/skins.rs` (the offline skin). The installer: `packaging/windows/setup.iss`.
 
 ## Credits and license
 
@@ -154,7 +174,7 @@ The game and nearly all of the code are [Horizon](https://github.com/horizon-rus
 **Horizon Offline Launcher** — лаунчер для [Horizon](https://github.com/horizon-rust/horizon) (Minecraft: Java Edition 26.3, переписанный на Rust) без обязательного аккаунта Microsoft и с выбором своего jar.
 
 <p>
-  <a href="https://github.com/gerdaroot/Horizon-Offline-Launcher/releases/latest/download/Horizon-Offline-Launcher-Setup.exe"><b>Скачать для Windows</b></a> ·
+  <a href="https://github.com/SSIT2051/horizon-new-crack-/releases/latest/download/Horizon-Offline-Launcher-Setup.exe"><b>Скачать для Windows</b></a> ·
   <a href="#установка">Установка</a> ·
   <a href="#первый-запуск">Первый запуск</a> ·
   <a href="#вопросы">Вопросы</a> ·
@@ -166,9 +186,10 @@ The game and nearly all of the code are [Horizon](https://github.com/horizon-rus
 [Horizon](https://github.com/horizon-rust/horizon) — это Minecraft: Java Edition 26.3, заново написанный на Rust: свои рендер, мир, мобы и редстоун, совместимые с ванильными мирами. Этот репозиторий — его форк, в котором:
 
 - **Аккаунт не нужен.** «Играть» запускает игру офлайн под вашим ником, и без аккаунта работает всё: моды, ресурс-паки, шейдеры, сборки, серверы, друзья. Входа через Microsoft в этих сборках нет вообще.
+- **Аккаунты Ely.by тоже работают.** «Настройки → Аккаунт → Ely.by» — вход по email или нику Ely.by; лаунчер хранит и обновляет токен и запускает игру с authlib-injector, поэтому серверы с Ely.by видят ваш профиль. Вход через Microsoft по-прежнему не используется.
 - **Свой скин и плащ.** PNG скина (обычные или тонкие руки) и PNG плаща выбираются в «Настройки → Аккаунт»: они видны на вас в одиночной игре и на серверах, которые не дают свой скин.
 - **Можно выбрать свой jar.** Кнопка «Выбрать jar…» берёт файл `26.3.jar` откуда угодно: из TLauncher, папки «Загрузки» или с флешки. Без выбора лаунчер сам ищет его в папках официального лаунчера, TLauncher, Prism, MultiMC, Modrinth, AstralRinth, ATLauncher, GDLauncher, Dawn и SKLauncher.
-- **Обновления только из этого репозитория.** Лаунчер и игра обновляются сами из его релизов, подписанных своим ключом, поэтому официальное обновление не вернёт обязательный вход.
+- **Обновления лаунчера — из этого репозитория.** `update-horizon` скачивает последний релиз `SSIT2051/horizon-new-crack-` и проверяет `SHA256SUMS`. Версии игры по-прежнему берутся из релизов офлайн-форка. Обновление из upstream не вернёт обязательный вход Microsoft.
 - **Свежие исправления Horizon.** Игра собирается из текущего Nightly Horizon с изменениями этого форка поверх.
 - **Настоящий установщик для Windows** или одна команда на любой системе. Ярлыки на рабочем столе и в меню «Пуск» создаются сами.
 
@@ -179,12 +200,12 @@ The game and nearly all of the code are [Horizon](https://github.com/horizon-rus
 ### Установка
 
 <p align="center">
-  <a href="https://github.com/gerdaroot/Horizon-Offline-Launcher/releases/latest/download/Horizon-Offline-Launcher-Setup.exe"><img src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20Windows-Setup.exe-6C4AE0?style=for-the-badge&logo=windows&logoColor=white" alt="Скачать для Windows"></a>
+  <a href="https://github.com/SSIT2051/horizon-new-crack-/releases/latest/download/Horizon-Offline-Launcher-Setup.exe"><img src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20Windows-Setup.exe-6C4AE0?style=for-the-badge&logo=windows&logoColor=white" alt="Скачать для Windows"></a>
 </p>
 
 **Windows**
 
-1. **[Скачайте `Horizon-Offline-Launcher-Setup.exe`](https://github.com/gerdaroot/Horizon-Offline-Launcher/releases/latest/download/Horizon-Offline-Launcher-Setup.exe)**.
+1. **[Скачайте `Horizon-Offline-Launcher-Setup.exe`](https://github.com/SSIT2051/horizon-new-crack-/releases/latest/download/Horizon-Offline-Launcher-Setup.exe)**.
 2. **Запустите его.** Если Windows покажет «Windows защитила ваш компьютер», нажмите **«Подробнее» → «Выполнить в любом случае»** (файл просто не подписан сертификатом).
 3. **«Установить» → «Завершить».** Лаунчер откроется сам; ярлыки — в меню «Пуск» и, если отметили галочку, на рабочем столе.
 
@@ -196,7 +217,8 @@ The game and nearly all of the code are [Horizon](https://github.com/horizon-rus
 Win+X → «Терминал», затем:
 
 ```powershell
-irm https://github.com/gerdaroot/Horizon-Offline-Launcher/releases/latest/download/install.ps1 | iex
+$env:HORIZON_REPO = "SSIT2051/horizon-new-crack-"
+irm https://github.com/SSIT2051/horizon-new-crack-/releases/latest/download/install.ps1 | iex
 ```
 
 Лаунчер встанет в то же место, с теми же ярлыками.
@@ -205,10 +227,19 @@ irm https://github.com/gerdaroot/Horizon-Offline-Launcher/releases/latest/downlo
 **Linux и macOS:**
 
 ```sh
-curl -fsSL https://github.com/gerdaroot/Horizon-Offline-Launcher/releases/latest/download/install.sh | sh
+curl -fsSL https://github.com/SSIT2051/horizon-new-crack-/releases/latest/download/install.sh | HORIZON_REPO=SSIT2051/horizon-new-crack- sh
 ```
 
 После установки лаунчер запускается командой `horizon-offline-launcher`. На Linux он сам добавит себя в меню приложений.
+
+Обновление потом:
+
+```sh
+curl -fsSL https://github.com/SSIT2051/horizon-new-crack-/releases/latest/download/update-launcher.sh -o ~/.local/bin/update-horizon
+chmod +x ~/.local/bin/update-horizon
+update-horizon --check
+update-horizon
+```
 
 ### Первый запуск
 
@@ -219,6 +250,14 @@ curl -fsSL https://github.com/gerdaroot/Horizon-Offline-Launcher/releases/latest
 
 Ник для офлайн-игры меняется вверху справа, кнопкой с именем игрока, а его скин — в «Настройки → Аккаунт».
 
+### Аккаунт Ely.by
+
+«Настройки → Аккаунт → Ely.by»: введите email или ник Ely.by и пароль. Лаунчер хранит токен, обновляет его и запускает игру с authlib-injector; серверы с Ely.by видят ваш профиль Ely.by. Аккаунт Microsoft не нужен, а офлайн-игра по-прежнему работает без любого аккаунта.
+
+### Настройки по умолчанию
+
+`launcher/fork-settings.json` встраивается в лаунчер. В нём значения по умолчанию этого форка, например хранить 3 старые версии игры; ваш `settings.json` перекрывает их по ключам.
+
 ### Вопросы
 
 **Подойдёт jar другой версии, например 1.21?** Нет. Horizon воспроизводит именно 26.3, его данные и сетевой протокол привязаны к этой версии. Лаунчер проверяет контрольную сумму файла и, если jar не тот, прямо говорит об этом.
@@ -227,7 +266,7 @@ curl -fsSL https://github.com/gerdaroot/Horizon-Offline-Launcher/releases/latest
 
 **Как играть с друзьями?** Пауза → «Друзья» даёт код приглашения, LAN тоже работает. Подходит любой сервер, который пускает игроков без аккаунта (`online-mode=false`). Серверы с online-mode (Hypixel и подобные) проверяют лицензию каждого игрока у Mojang и не пустят.
 
-**Видят ли другие мой скин?** Скины между игроками раздают серверы Mojang, а туда загружается только скин лицензии. На серверах для игроков без аккаунта ставьте скин командой сервера (SkinsRestorer: `/skin <ник или ссылка>`) — его увидят все. Скин и плащ из лаунчера — те, что вы видите на себе там, где сервер не дал свой.
+**Видят ли другие мой скин?** С аккаунтом Ely.by игра отправляет текстуры Ely.by, поэтому серверы с Ely.by показывают ваш скин и плащ Ely.by. Иначе скины между игроками раздают серверы Mojang, а туда загружается только скин лицензии. На серверах для игроков без аккаунта ставьте скин командой сервера (SkinsRestorer: `/skin <ник или ссылка>`) — его увидят все. Скин и плащ из лаунчера — те, что вы видите на себе там, где сервер не дал свой.
 
 **Ресурс-паки работают?** Да, как в Horizon: «Настройки → Пакеты ресурсов» в игре или страница ресурс-паков в лаунчере.
 
@@ -237,15 +276,15 @@ curl -fsSL https://github.com/gerdaroot/Horizon-Offline-Launcher/releases/latest
 
 **Где мои миры?** Там же, где у официального лаунчера Horizon: обе программы используют одну папку данных, так что миры, сборки и настройки общие.
 
-**Как обновиться?** Лаунчер делает это сам: обновляется и предлагает новые версии игры из релизов этого репозитория. Лаунчеры 1.0.x сами не обновляются: запустите установщик (или команду установки) ещё раз, чтобы получить тот, что умеет. Миры и настройки останутся на месте.
+**Как обновиться?** Запустите `update-horizon` (выше). Он берёт последний релиз этого репозитория и проверяет `SHA256SUMS`; `--check` только показывает. Кнопка «Проверить» в настройках по-прежнему смотрит подписанные релизы `gerdaroot/Horizon-Offline-Launcher`, поэтому для этого форка используйте curl-обновление. Версии игры по-прежнему берутся из релизов офлайн-форка. Миры и настройки останутся.
 
 ### Сборка из исходников
 
 Windows (нужны [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) с «Разработкой классических приложений на C++»):
 
 ```powershell
-git clone https://github.com/gerdaroot/Horizon-Offline-Launcher
-cd Horizon-Offline-Launcher
+git clone https://github.com/SSIT2051/horizon-new-crack-
+cd horizon-new-crack-
 powershell -ExecutionPolicy Bypass -File build.ps1
 ```
 
@@ -263,23 +302,24 @@ cargo build --release
 
 GitHub Actions собирает Windows, Linux и macOS (Apple Silicon и Intel):
 
-- Тег `launcher@1.4.4` — лаунчер, с установщиком для Windows и скриптами установки. Становится последним релизом репозитория.
+- Тег `launcher@1.4.6` — лаунчер, с установщиком для Windows и скриптами установки. Становится последним релизом репозитория.
 - Игра, как и у Horizon, выходит Nightly-сборками: запуск workflow `game` кладёт клиент этого форка в файлы текущего Nightly Horizon и публикует их пре-релизом `nightly`, «Nightly <дата> · <коммит>». Предыдущий хранится неделю как `nightly-<дата>`.
 
-Оба подписываются ключом репозитория (секрет `RELEASE_SIGNING_KEY`), всё остальное лаунчеры отвергают.
+При секрете `RELEASE_SIGNING_KEY` оба подписываются. Без него этот форк публикует релизы лаунчера без подписи, с обычным `SHA256SUMS`; `update-horizon` проверяет этот файл. Встроенное обновление по-прежнему отвергает неподписанные архивы лаунчера.
 
 ### Чем отличается от Horizon
 
 | | Horizon | Horizon Offline Launcher |
 |---|---|---|
 | Аккаунт Microsoft | обязателен | не нужен |
+| Аккаунт Ely.by | нет | по желанию, «Настройки → Аккаунт» |
 | Свой скин без аккаунта | нет | да, «Настройки → Аккаунт» |
 | Установщик для Windows | нет, zip | да, Setup.exe |
 | Свой jar-файл | нет, только папки лаунчеров | да, кнопка «Выбрать jar…» |
-| Обновление лаунчера | само, из Horizon | само, из этого репозитория |
+| Обновление лаунчера | само, из Horizon | само через `update-horizon`, из этого репозитория |
 | Игра | релизы Horizon | релизы Horizon с клиентом этого форка |
 
-Изменения лаунчера: `launcher/src/account.rs` (вход больше не обязателен), `launcher/src/sources.rs` (`from_jar`), `launcher/src/main.rs` (интерфейс), `launcher/src/backend.rs` (релизы из этого репозитория). В игре: `crates/horizon-protocol/src/frame.rs` (сжатые пакеты читаются как в ванилле), `crates/horizon-client/src/skins.rs` (офлайн-скин). Установщик: `packaging/windows/setup.iss`.
+Изменения лаунчера: `launcher/src/account.rs` (вход больше не обязателен, плюс Ely.by), `launcher/src/ely.rs` (Yggdrasil), `launcher/src/account/session.rs` (передача сессии), `launcher/src/java_launch.rs` (authlib-injector), `launcher/src/sources.rs` (`from_jar`), `launcher/src/main.rs` (интерфейс), `launcher/src/backend.rs` (релизы и настройки форка), `launcher/fork-settings.json`. В игре: `crates/horizon-protocol/src/frame.rs` (сжатые пакеты читаются как в ванилле), `crates/horizon-client/src/skins.rs` (офлайн-скин). Установщик: `packaging/windows/setup.iss`.
 
 ### Благодарности и лицензия
 
