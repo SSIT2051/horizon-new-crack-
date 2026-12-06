@@ -4544,14 +4544,45 @@ pub struct Settings {
     pub dev_offline: bool,
 }
 
+/// Defaults this fork ships, compiled in from `launcher/fork-settings.json`. The player's own
+/// `settings.json` is merged over them, key by key, so the player always wins.
+pub const FORK_SETTINGS: &str = include_str!("../fork-settings.json");
+
 impl Settings {
-    pub fn load() -> Self {
-        Self::parse(&fs::read_to_string(data_dir().join("settings.json")).unwrap_or_default())
+    fn merge(base: &mut serde_json::Value, over: serde_json::Value) {
+        match (base, over) {
+            (serde_json::Value::Object(base), serde_json::Value::Object(over)) => {
+                for (key, value) in over {
+                    Self::merge(base.entry(key).or_insert(serde_json::Value::Null), value);
+                }
+            }
+            (base, over) => *base = over,
+        }
     }
+
+    pub fn load() -> Self {
+        Self::from_sources(
+            FORK_SETTINGS,
+            &fs::read_to_string(data_dir().join("settings.json")).unwrap_or_default(),
+        )
+    }
+
     pub fn parse(text: &str) -> Self {
-        let Ok(mut value) = serde_json::from_str::<serde_json::Value>(text) else {
+        let Ok(value) = serde_json::from_str::<serde_json::Value>(text) else {
             return Self::default();
         };
+        Self::sanitized(value)
+    }
+
+    fn from_sources(fork: &str, player: &str) -> Self {
+        let mut value = serde_json::from_str::<serde_json::Value>(fork).unwrap_or_default();
+        if let Ok(over) = serde_json::from_str::<serde_json::Value>(player) {
+            Self::merge(&mut value, over);
+        }
+        Self::sanitized(value)
+    }
+
+    fn sanitized(mut value: serde_json::Value) -> Self {
         if let Some(fields) = value.as_object_mut() {
             // An appearance from a newer launcher is Dark, not a reason to lose every setting.
             if fields
@@ -5455,6 +5486,25 @@ pub fn {f}("
         // The next crash (OpenGL had no GPU either and Vulkan ran again) leaves it: no loop.
         assert_eq!(switch_from_auto(&home, api), Ok(false));
         let _ = fs::remove_dir_all(&home);
+    }
+
+    #[test]
+    fn fork_defaults_sit_under_the_players_settings() {
+        let fork = r#"{"keep_versions": 3, "glass": 10, "game_args": "-Xmx4G"}"#;
+        let defaults = Settings::from_sources(fork, "");
+        assert_eq!(defaults.keep_versions, Some(3));
+        assert_eq!(defaults.glass, Some(10.));
+        assert_eq!(defaults.game_args, "-Xmx4G");
+
+        // The player's file wins on the keys it sets, and leaves the rest alone.
+        let player = Settings::from_sources(fork, r#"{"glass": 2}"#);
+        assert_eq!(player.glass, Some(2.));
+        assert_eq!(player.keep_versions, Some(3));
+
+        // A broken player file still gets the fork defaults.
+        let broken = Settings::from_sources(fork, "not json");
+        assert_eq!(broken.keep_versions, Some(3));
+        assert_eq!(Settings::from_sources("not json", r#"{"glass": 4}"#).glass, Some(4.));
     }
 
     #[test]

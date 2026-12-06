@@ -123,6 +123,31 @@ git tag launcher@1.4.5
 git push origin launcher@1.4.5
 ```
 
+## Fork defaults
+
+`launcher/fork-settings.json` is compiled into the launcher (`Settings::load`). Every key is a
+default; the player's own `settings.json` is merged over it, key by key, so the player always
+wins. Edit the file, cut a release, and new installs start with those values. Existing installs
+keep the values already in their `settings.json`.
+
+The shipped file sets `keep_versions` to 3 (the upstream default is 2) and makes the other
+defaults explicit. Any key from `Settings` works, for example:
+
+```json
+{
+  "keep_versions": 3,
+  "appearance": "Dark",
+  "glass": 8,
+  "blur": 28,
+  "game_args": "--render-distance 32",
+  "dev_offline": true
+}
+```
+
+`dev_offline` is the hidden offline-play switch; `game_args` is the extra game command line;
+`glass` and `blur` are the glass look's tint (0–16) and blur (0–48 px). The player's Settings
+page still changes all of these at run time.
+
 ## Keeping up with upstream
 
 ```bash

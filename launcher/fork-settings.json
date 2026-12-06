@@ -1,0 +1,10 @@
+{
+  "install_new_versions": true,
+  "prune_old_versions": true,
+  "keep_versions": 3,
+  "skip_opening": false,
+  "desktop_entry": true,
+  "appearance": "Dark",
+  "performance": false,
+  "mods_auto_update": true
+}
