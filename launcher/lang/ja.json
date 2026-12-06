@@ -379,7 +379,6 @@
   "{program} said: {output}": "{program} の回答：{output}",
   "{program} is not installed here (or not on the PATH): copy the config instead.": "{program} がインストールされていないか、PATHに含まれていません。代わりに設定ファイルをコピーしてください。",
   "Could not run {program}: {error}": "{program} を実行できませんでした：{error}",
-  "Delete my data": "私のデータを削除",
   "Performance statistics": "パフォーマンス統計",
   "After each session: frame-time percentiles and a 14-bucket histogram, tick times, peak memory and startup times, with your machine (OS, CPU and its cores and clocks, memory size, GPU, its memory and driver, drive type, screen size and refresh rate, laptop or desktop, on battery or not) and the settings that change performance.": "各セッション後：フレーム時間のパーセンタイルと14ビンのヒストグラム、ティック時間、ピークメモリ使用量、起動時間。さらにマシンスペック（OS、CPUとそのコア数・クロック数、メモリ容量、GPUとそのメモリ・ドライバー、ドライブ種類、画面サイズ・リフレッシュレート、ノートPCかデスクトップか、バッテリー駆動かどうか）およびパフォーマンスに影響する設定情報を含みます。",
   "Crash reports": "クラッシュレポート",

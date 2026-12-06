@@ -379,7 +379,6 @@
   "{program} said: {output}": "{program} disse: {output}",
   "{program} is not installed here (or not on the PATH): copy the config instead.": "{program} não está instalado aqui (ou não está no PATH): copie a configuração em vez disso.",
   "Could not run {program}: {error}": "Não foi possível executar {program}: {error}",
-  "Delete my data": "Apagar meus dados",
   "Performance statistics": "Estatísticas de desempenho",
   "After each session: frame-time percentiles and a 14-bucket histogram, tick times, peak memory and startup times, with your machine (OS, CPU and its cores and clocks, memory size, GPU, its memory and driver, drive type, screen size and refresh rate, laptop or desktop, on battery or not) and the settings that change performance.": "Após cada sessão: percentis do tempo de quadro e um histograma de 14 faixas, tempos de tick, pico de uso de memória e tempos de inicialização. Esses dados são enviados junto com informações sobre seu computador (sistema operacional, CPU, número de núcleos e frequências, quantidade de memória, GPU, memória e driver da GPU, tipo de unidade de armazenamento, tamanho e taxa de atualização da tela, se é notebook ou desktop e se está usando bateria) e as configurações que afetam o desempenho.",
   "Crash reports": "Relatórios de crash",
