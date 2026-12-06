@@ -28,7 +28,7 @@
 [Horizon](https://github.com/horizon-rust/horizon) is Minecraft: Java Edition 26.3 rewritten in Rust: its own renderer, world, mobs and redstone, compatible with vanilla worlds. This repository is a fork of it where:
 
 - **No account is required.** Play starts the game offline under your own name, and everything works without one: mods, resource packs, shaders, instances, servers, friends. These builds have no Microsoft sign-in at all.
-- **Ely.by accounts work too.** Settings → Account → Ely.by signs in with an Ely.by email or username; the launcher keeps and refreshes the token and starts the game with authlib-injector, so Ely.by-enabled servers see your Ely.by profile. Microsoft sign-in is still not used.
+- **Ely.by accounts work too.** Settings → Account → Ely.by signs in with an Ely.by email or username, or with **Sign in with browser** (OAuth 2.0 device code): Ely.by's own page opens, you confirm, and the launcher keeps and refreshes the token and starts the game with authlib-injector. Ely.by-enabled servers see your Ely.by profile. There is no Microsoft sign-in.
 - **Your own skin and cape.** Pick a skin PNG (classic or slim arms) and a cape PNG in Settings → Account: you wear them in single player and on servers that send no skin of their own.
 - **You can pick your own jar.** "Choose jar…" takes a `26.3.jar` from anywhere: TLauncher, your Downloads folder, a USB stick. Without a choice, the launcher finds it by itself in the folders of the official launcher, TLauncher, Prism, MultiMC, Modrinth, AstralRinth, ATLauncher, GDLauncher, Dawn and SKLauncher.
 - **Launcher updates come from this repository.** `update-horizon` downloads the latest release from `SSIT2051/horizon-new-crack-` and checks its `SHA256SUMS`. Game versions still come from the offline fork's releases. An upstream launcher update can't bring the Microsoft account gate back.
@@ -94,7 +94,13 @@ Your offline name is changed with the player button at the top right; its skin i
 
 ## Ely.by accounts
 
-Settings → Account → Ely.by: enter your Ely.by email or username and password. The launcher keeps the token, refreshes it, and starts the game with authlib-injector; Ely.by-enabled servers then see your Ely.by profile. No Microsoft account is involved, and offline play still works without any account.
+Settings → Account → Ely.by: enter your Ely.by email or username and password, or press **Sign in with browser**. The launcher keeps the token, refreshes it, and starts the game with authlib-injector; Ely.by-enabled servers then see your Ely.by profile. No Microsoft account is involved, and offline play still works without any account.
+
+### Ely.by browser sign-in
+
+The browser flow is OAuth 2.0's device code, so no password is typed into Horizon. Press **Sign in with browser**: Ely.by opens in your browser, you confirm, and the launcher gets the session.
+
+To enable it, register a **desktop application** on [account.ely.by](https://account.ely.by/) and copy its client ID. Give it to the launcher as `HORIZON_ELY_CLIENT_ID` or as `"ely_client_id"` in `settings.json`. Desktop clients are public: there is no client secret. The scopes are `account_info minecraft_server_session offline_access`; the access token is the Minecraft session, and the refresh token renews it.
 
 ## Settings defaults
 
@@ -153,15 +159,15 @@ With the `RELEASE_SIGNING_KEY` secret set, both are signed. Without it, this for
 
 | | Horizon | Horizon Offline Launcher |
 |---|---|---|
-| Microsoft account | required | not needed |
-| Ely.by account | no | optional, Settings → Account |
+| Microsoft account | required | removed |
+| Ely.by account | no | optional, browser sign-in |
 | Your own skin offline | no | yes, Settings → Account |
 | Windows installer | no, a zip | yes, Setup.exe |
 | Your own jar file | no, launcher folders only | yes, "Choose jar…" |
 | Launcher updates | automatic, from Horizon | automatic with `update-horizon`, from this repository |
 | The game | Horizon releases | Horizon releases with this fork's client |
 
-The launcher's changes: `launcher/src/account.rs` (signing in is no longer required, plus Ely.by), `launcher/src/ely.rs` (Yggdrasil), `launcher/src/account/session.rs` (session handoff), `launcher/src/java_launch.rs` (authlib-injector), `launcher/src/sources.rs` (`from_jar`), `launcher/src/main.rs` (the UI), `launcher/src/backend.rs` (releases and fork defaults), `launcher/fork-settings.json`. In the game: `crates/horizon-protocol/src/frame.rs` (compressed packets as vanilla reads them), `crates/horizon-client/src/skins.rs` (the offline skin). The installer: `packaging/windows/setup.iss`.
+The launcher's changes: `launcher/src/account.rs` (Microsoft sign-in removed, plus Ely.by), `launcher/src/ely.rs` (Yggdrasil and the OAuth device flow), `launcher/src/account/session.rs` (session handoff), `launcher/src/java_launch.rs` (authlib-injector), `launcher/src/sources.rs` (`from_jar`), `launcher/src/main.rs` (the UI), `launcher/src/backend.rs` (releases and fork defaults), `launcher/fork-settings.json`. In the game: `crates/horizon-protocol/src/frame.rs` (compressed packets as vanilla reads them), `crates/horizon-client/src/skins.rs` (the offline skin). The installer: `packaging/windows/setup.iss`.
 
 ## Credits and license
 
@@ -186,7 +192,7 @@ The game and nearly all of the code are [Horizon](https://github.com/horizon-rus
 [Horizon](https://github.com/horizon-rust/horizon) — это Minecraft: Java Edition 26.3, заново написанный на Rust: свои рендер, мир, мобы и редстоун, совместимые с ванильными мирами. Этот репозиторий — его форк, в котором:
 
 - **Аккаунт не нужен.** «Играть» запускает игру офлайн под вашим ником, и без аккаунта работает всё: моды, ресурс-паки, шейдеры, сборки, серверы, друзья. Входа через Microsoft в этих сборках нет вообще.
-- **Аккаунты Ely.by тоже работают.** «Настройки → Аккаунт → Ely.by» — вход по email или нику Ely.by; лаунчер хранит и обновляет токен и запускает игру с authlib-injector, поэтому серверы с Ely.by видят ваш профиль. Вход через Microsoft по-прежнему не используется.
+- **Аккаунты Ely.by тоже работают.** «Настройки → Аккаунт → Ely.by» — вход по email или нику Ely.by либо кнопкой **«Войти через браузер»** (OAuth 2.0 device code): открывается страница Ely.by, вы подтверждаете вход, а лаунчер хранит и обновляет токен и запускает игру с authlib-injector. Серверы с Ely.by видят ваш профиль. Входа через Microsoft нет.
 - **Свой скин и плащ.** PNG скина (обычные или тонкие руки) и PNG плаща выбираются в «Настройки → Аккаунт»: они видны на вас в одиночной игре и на серверах, которые не дают свой скин.
 - **Можно выбрать свой jar.** Кнопка «Выбрать jar…» берёт файл `26.3.jar` откуда угодно: из TLauncher, папки «Загрузки» или с флешки. Без выбора лаунчер сам ищет его в папках официального лаунчера, TLauncher, Prism, MultiMC, Modrinth, AstralRinth, ATLauncher, GDLauncher, Dawn и SKLauncher.
 - **Обновления лаунчера — из этого репозитория.** `update-horizon` скачивает последний релиз `SSIT2051/horizon-new-crack-` и проверяет `SHA256SUMS`. Версии игры по-прежнему берутся из релизов офлайн-форка. Обновление из upstream не вернёт обязательный вход Microsoft.
@@ -252,7 +258,13 @@ update-horizon
 
 ### Аккаунт Ely.by
 
-«Настройки → Аккаунт → Ely.by»: введите email или ник Ely.by и пароль. Лаунчер хранит токен, обновляет его и запускает игру с authlib-injector; серверы с Ely.by видят ваш профиль Ely.by. Аккаунт Microsoft не нужен, а офлайн-игра по-прежнему работает без любого аккаунта.
+«Настройки → Аккаунт → Ely.by»: введите email или ник Ely.by и пароль либо нажмите **«Войти через браузер»**. Лаунчер хранит токен, обновляет его и запускает игру с authlib-injector; серверы с Ely.by видят ваш профиль Ely.by. Аккаунт Microsoft не нужен, а офлайн-игра по-прежнему работает без любого аккаунта.
+
+### Вход через браузер Ely.by
+
+Вход идёт по OAuth 2.0 device code, поэтому пароль в Horizon вводить не нужно. Нажмите **«Войти через браузер»**: откроется страница Ely.by, вы подтвердите вход, и лаунчер получит сессию.
+
+Чтобы это работало, зарегистрируйте **десктопное приложение** на [account.ely.by](https://account.ely.by/) и скопируйте его client ID. Укажите его лаунчеру в `HORIZON_ELY_CLIENT_ID` или в `"ely_client_id"` в `settings.json`. Десктопные клиенты публичные: client secret не нужен. Права: `account_info minecraft_server_session offline_access`; access token — это сессия Minecraft, refresh token её продлевает.
 
 ### Настройки по умолчанию
 
@@ -311,15 +323,15 @@ GitHub Actions собирает Windows, Linux и macOS (Apple Silicon и Intel)
 
 | | Horizon | Horizon Offline Launcher |
 |---|---|---|
-| Аккаунт Microsoft | обязателен | не нужен |
-| Аккаунт Ely.by | нет | по желанию, «Настройки → Аккаунт» |
+| Аккаунт Microsoft | обязателен | удалён |
+| Аккаунт Ely.by | нет | по желанию, вход через браузер |
 | Свой скин без аккаунта | нет | да, «Настройки → Аккаунт» |
 | Установщик для Windows | нет, zip | да, Setup.exe |
 | Свой jar-файл | нет, только папки лаунчеров | да, кнопка «Выбрать jar…» |
 | Обновление лаунчера | само, из Horizon | само через `update-horizon`, из этого репозитория |
 | Игра | релизы Horizon | релизы Horizon с клиентом этого форка |
 
-Изменения лаунчера: `launcher/src/account.rs` (вход больше не обязателен, плюс Ely.by), `launcher/src/ely.rs` (Yggdrasil), `launcher/src/account/session.rs` (передача сессии), `launcher/src/java_launch.rs` (authlib-injector), `launcher/src/sources.rs` (`from_jar`), `launcher/src/main.rs` (интерфейс), `launcher/src/backend.rs` (релизы и настройки форка), `launcher/fork-settings.json`. В игре: `crates/horizon-protocol/src/frame.rs` (сжатые пакеты читаются как в ванилле), `crates/horizon-client/src/skins.rs` (офлайн-скин). Установщик: `packaging/windows/setup.iss`.
+Изменения лаунчера: `launcher/src/account.rs` (вход через Microsoft убран, плюс Ely.by), `launcher/src/ely.rs` (Yggdrasil и OAuth device flow), `launcher/src/account/session.rs` (передача сессии), `launcher/src/java_launch.rs` (authlib-injector), `launcher/src/sources.rs` (`from_jar`), `launcher/src/main.rs` (интерфейс), `launcher/src/backend.rs` (релизы и настройки форка), `launcher/fork-settings.json`. В игре: `crates/horizon-protocol/src/frame.rs` (сжатые пакеты читаются как в ванилле), `crates/horizon-client/src/skins.rs` (офлайн-скин). Установщик: `packaging/windows/setup.iss`.
 
 ### Благодарности и лицензия
 

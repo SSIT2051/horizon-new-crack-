@@ -4470,6 +4470,10 @@ pub struct Settings {
     /// Unset means none: the environment's `HTTPS_PROXY` and `HTTP_PROXY` apply instead.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub proxy: Option<String>,
+    /// The Ely.by OAuth desktop application's client ID (`HORIZON_ELY_CLIENT_ID` wins). Needed
+    /// for the browser (device-code) sign-in; the password form works without it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ely_client_id: Option<String>,
     /// Dark, Light, or the system's: the launcher's look. Dark by default.
     #[serde(default)]
     pub appearance: Appearance,

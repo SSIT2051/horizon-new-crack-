@@ -375,9 +375,11 @@ struct Launcher {
     auth_next: u64,
     sign_in: Option<SignIn>,
     sign_in_state: Option<SignInState>,
-    /// Settings' Ely.by form open, its sign-in on its own thread, and what it last said.
+    /// Settings' Ely.by form open, its password or browser sign-in, and what it last said.
     ely_open: bool,
     ely_sign_in: Option<account::ElySignIn>,
+    ely_browser: Option<account::ElyBrowserSignIn>,
+    ely_browser_opened: bool,
     ely_note: Option<String>,
     /// What to say when the keychain doesn't keep sign-ins ([`account::no_keychain`]).
     keychain: Option<String>,
@@ -683,7 +685,12 @@ impl Launcher {
             root_focus: cx.focus_handle(),
             palette: None,
             toast_seen: None,
-            accounts: Accounts::load(),
+            accounts: {
+                let mut accounts = Accounts::load();
+                accounts.keep_ely_only();
+                let _ = accounts.save();
+                accounts
+            },
             auth_status: HashMap::new(),
             auth_progress: HashMap::new(),
             profile_heads: profile_heads::Heads::default(),
@@ -695,6 +702,8 @@ impl Launcher {
             sign_in_state: None,
             ely_open: false,
             ely_sign_in: None,
+            ely_browser: None,
+            ely_browser_opened: false,
             ely_note: None,
             keychain: None,
             owner: None,
@@ -882,7 +891,7 @@ impl Launcher {
         // The game may have made up a name since, and the CLI or another window may have
         // changed the accounts: read them again (small files, once a switch).
         self.offline_name = offline_name();
-        self.accounts = Accounts::load();
+        self.reload_accounts();
         // Each check reads the keychain (a prompt on macOS): page switches check every account
         // at most once a minute, and an account added meanwhile at once.
         if self
@@ -1179,7 +1188,7 @@ impl Launcher {
                     self.auth_progress.remove(&uuid);
                     match result {
                         Ok(owns) => {
-                            self.accounts = Accounts::load();
+                            self.reload_accounts();
                             self.auth_status.remove(&uuid);
                             self.owner = Some(owns);
                         }
@@ -1245,7 +1254,7 @@ impl Launcher {
                         } else if let Some(e) = account::take_unsaved() {
                             self.client_error = Some(e);
                         }
-                        self.accounts = Accounts::load();
+                        self.reload_accounts();
                         // An offline name the player picked (the quick switch).
                         if let Some(name) = self.accounts.name_arg() {
                             cmd.arg("--name").arg(name);
@@ -1573,7 +1582,7 @@ impl Launcher {
                 if let SignInState::Done(Ok(ref account)) = state {
                     self.auth_busy.remove(&account.uuid);
                     self.sign_in_target = None;
-                    self.accounts = Accounts::load();
+                    self.reload_accounts();
                     self.load_profile_heads();
                     self.load_auth_statuses(false);
                     // Sign-in refuses accounts that don't own the game.
@@ -1592,7 +1601,7 @@ impl Launcher {
                 self.ely_sign_in = None;
                 match result {
                     Ok(account) => {
-                        self.accounts = Accounts::load();
+                        self.reload_accounts();
                         self.load_profile_heads();
                         self.load_auth_statuses(false);
                         self.ely_open = false;
@@ -1608,6 +1617,45 @@ impl Launcher {
                     Err(e) => self.ely_note = Some(e),
                 }
                 changed = true;
+            }
+        }
+        if let Some(state) = self.ely_browser.as_ref().map(|b| b.state()) {
+            match state {
+                account::ElyBrowserState::Code {
+                    user_code,
+                    verification_uri,
+                } => {
+                    if !self.ely_browser_opened {
+                        self.ely_browser_opened = true;
+                        let base = verification_uri.replacen("http://", "https://", 1);
+                        let url = if base.contains('?') {
+                            format!("{base}&user_code={user_code}")
+                        } else {
+                            format!("{base}?user_code={user_code}")
+                        };
+                        cx.open_url(&url);
+                    }
+                    self.ely_note =
+                        Some(format!("Open {verification_uri} and enter {user_code}."));
+                    changed = true;
+                }
+                account::ElyBrowserState::Done(result) => {
+                    self.ely_browser = None;
+                    self.ely_browser_opened = false;
+                    match result {
+                        Ok(account) => {
+                            self.reload_accounts();
+                            self.load_profile_heads();
+                            self.load_auth_statuses(false);
+                            self.ely_open = false;
+                            self.ely_note =
+                                Some(format!("Signed in as {} with Ely.by.", account.name));
+                        }
+                        Err(e) => self.ely_note = Some(e),
+                    }
+                    changed = true;
+                }
+                account::ElyBrowserState::Starting | account::ElyBrowserState::Working => {}
             }
         }
         if self
@@ -2045,8 +2093,24 @@ impl Launcher {
         }
     }
 
-    /// Starts the Ely.by sign-in from the Settings form: the password goes to the background
-    /// thread and is cleared from the field at once.
+    fn reload_accounts(&mut self) {
+        let mut accounts = Accounts::load();
+        accounts.keep_ely_only();
+        self.accounts = accounts;
+    }
+
+    /// Starts the browser (device-code) Ely.by sign-in; the code arrives on the worker's state.
+    fn ely_browser_start(&mut self) {
+        if self.ely_browser.is_some() {
+            return;
+        }
+        self.ely_note = None;
+        self.ely_browser_opened = false;
+        self.ely_browser = Some(account::ElyBrowserSignIn::start());
+    }
+
+    /// Starts the password Ely.by sign-in from the Settings form: the password goes to the
+    /// background thread and is cleared from the field at once.
     fn ely_submit(&mut self) {
         if self.ely_sign_in.is_some() {
             return;
@@ -2070,6 +2134,8 @@ impl Launcher {
 
     fn ely_cancel(&mut self) {
         self.ely_open = false;
+        self.ely_browser = None;
+        self.ely_browser_opened = false;
         self.ely_note = None;
         self.servers
             .text(servers_page::Field::ElyPassword)
@@ -4529,17 +4595,18 @@ impl Launcher {
     /// rows are numbered from 01; returns them and how many there are.
     fn account_rows(&mut self, cx: &mut Context<Self>) -> (Div, usize) {
         let t = self.theme;
-        let (mut rows, mut n) = self.microsoft_rows(cx, account::Provider::Microsoft);
-        let (ely, ely_n) = self.microsoft_rows(cx, account::Provider::ElyBy);
-        rows = rows.child(ely);
-        n += ely_n;
+        let (mut rows, mut n) = self.microsoft_rows(cx, account::Provider::ElyBy);
         n += 1;
-        let (title, detail, action) = self.sign_in_parts(cx);
+        let add = button("ely-browser-add", "Sign in with Ely.by", Kind::Secondary, &t)
+            .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
+                this.ely_browser_start();
+                cx.notify();
+            }));
         rows = rows.child(index_row(
             n,
-            title,
-            Some(detail.into_any_element()),
-            action,
+            "Ely.by",
+            Some(div().child(tr("Browser sign-in")).into_any_element()),
+            Some(add.into_any_element()),
             &t,
         ));
         (rows, n)

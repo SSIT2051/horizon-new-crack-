@@ -318,6 +318,230 @@ fn https(url: &str) -> String {
         .unwrap_or_else(|| url.to_owned())
 }
 
+/// Ely.by's OAuth 2.0 endpoints for a desktop application. Desktop clients are public: the
+/// device-code flow needs no client secret, and the code is confirmed in the browser.
+pub const OAUTH_DEVICE_CODE: &str = "https://account.ely.by/api/oauth2/v1/devicecode";
+pub const OAUTH_TOKEN: &str = "https://account.ely.by/api/oauth2/v1/token";
+pub const OAUTH_INFO: &str = "https://account.ely.by/account/v1/info";
+pub const OAUTH_SCOPE: &str = "account_info minecraft_server_session offline_access";
+
+/// The desktop application's client ID: the environment first, then `settings.json`.
+pub fn client_id() -> Option<String> {
+    std::env::var("HORIZON_ELY_CLIENT_ID")
+        .ok()
+        .map(|id| id.trim().to_owned())
+        .filter(|id| !id.is_empty())
+        .or_else(|| crate::backend::Settings::load().ely_client_id)
+}
+
+/// A device-code sign-in the player confirms in the browser.
+#[derive(Clone, Debug)]
+pub struct DeviceCode {
+    pub device_code: String,
+    pub user_code: String,
+    pub verification_uri: String,
+    pub interval: u64,
+    pub expires_in: u64,
+}
+
+/// The tokens Ely.by's OAuth flow returns. `access` is also the Minecraft session token.
+#[derive(Clone)]
+pub struct OAuthTokens {
+    pub access: String,
+    pub refresh: String,
+    pub expires_at: u64,
+}
+
+impl std::fmt::Debug for OAuthTokens {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("OAuthTokens")
+            .field("expires_at", &self.expires_at)
+            .finish_non_exhaustive()
+    }
+}
+
+/// Why one poll of the device-code endpoint did not finish.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum PollError {
+    /// The player has not confirmed yet.
+    Pending,
+    /// Ely.by wants the launcher to wait longer.
+    SlowDown,
+    /// The code expired before the player confirmed it.
+    Expired,
+    /// The player refused the sign-in.
+    Denied,
+    /// Anything else, with Ely.by's message.
+    Failed(String),
+}
+
+impl PollError {
+    pub fn message(&self) -> String {
+        match self {
+            Self::Pending => "Waiting for Ely.by…".into(),
+            Self::SlowDown => "Ely.by asked the launcher to slow down.".into(),
+            Self::Expired => "The Ely.by code expired. Start again.".into(),
+            Self::Denied => "Ely.by sign-in was denied.".into(),
+            Self::Failed(message) => message.clone(),
+        }
+    }
+}
+
+fn form_body(pairs: &[(&str, &str)]) -> String {
+    pairs
+        .iter()
+        .map(|(key, value)| format!("{key}={}", value.replace(' ', "+")))
+        .collect::<Vec<_>>()
+        .join("&")
+}
+
+fn send_form(url: &str, pairs: &[(&str, &str)]) -> Result<(u16, Value), Error> {
+    let result = request_to("POST", url)
+        .set("Content-Type", "application/x-www-form-urlencoded")
+        .set("Accept", "application/json")
+        .send_string(&form_body(pairs));
+    let response = match result {
+        Ok(r) => r,
+        Err(ureq::Error::Status(_, r)) => r,
+        Err(ureq::Error::Transport(_)) => return Err(Error::Unreachable("Ely.by".to_owned())),
+    };
+    let status = response.status();
+    let text = response.into_string().unwrap_or_default();
+    Ok((status, serde_json::from_str(&text).unwrap_or(Value::Null)))
+}
+
+fn get_json(url: &str, bearer: &str) -> Result<(u16, Value), Error> {
+    let result = request_to("GET", url)
+        .set("Authorization", &format!("Bearer {bearer}"))
+        .call();
+    let response = match result {
+        Ok(r) => r,
+        Err(ureq::Error::Status(_, r)) => r,
+        Err(ureq::Error::Transport(_)) => return Err(Error::Unreachable("Ely.by".to_owned())),
+    };
+    let status = response.status();
+    let text = response.into_string().unwrap_or_default();
+    Ok((status, serde_json::from_str(&text).unwrap_or(Value::Null)))
+}
+
+fn oauth_tokens(v: &Value) -> Result<OAuthTokens, Error> {
+    let access = str_field(v, "access_token")
+        .ok_or_else(|| Error::Other("Ely.by sent no access token.".into()))?;
+    let refresh = str_field(v, "refresh_token").unwrap_or_default();
+    let expires_at = v
+        .get("expires_in")
+        .and_then(Value::as_u64)
+        .map(|seconds| now() + seconds)
+        .or_else(|| jwt_exp(&access))
+        .unwrap_or_else(|| now() + ASSUMED_LIFE);
+    Ok(OAuthTokens {
+        access,
+        refresh,
+        expires_at,
+    })
+}
+
+fn poll_error(status: u16, v: &Value) -> PollError {
+    match v.get("error").and_then(Value::as_str).unwrap_or("") {
+        "authorization_pending" => PollError::Pending,
+        "slow_down" => PollError::SlowDown,
+        "expired_token" => PollError::Expired,
+        "access_denied" => PollError::Denied,
+        _ => PollError::Failed(
+            v.get("error_description")
+                .and_then(Value::as_str)
+                .map_or_else(|| format!("Ely.by answered {status}."), str::to_owned),
+        ),
+    }
+}
+
+/// Start a device-code sign-in: the code the player confirms in the browser.
+pub fn device_code(client_id: &str) -> Result<DeviceCode, Error> {
+    let (status, v) = send_form(
+        OAUTH_DEVICE_CODE,
+        &[("client_id", client_id), ("scope", OAUTH_SCOPE)],
+    )?;
+    if status != 200 {
+        return Err(error_of(status, &v));
+    }
+    let device_code = str_field(&v, "device_code")
+        .ok_or_else(|| Error::Other("Ely.by sent no device code.".into()))?;
+    let user_code = str_field(&v, "user_code")
+        .ok_or_else(|| Error::Other("Ely.by sent no user code.".into()))?;
+    let verification_uri =
+        str_field(&v, "verification_uri").unwrap_or_else(|| "https://account.ely.by/code".into());
+    let interval = v.get("interval").and_then(Value::as_u64).unwrap_or(5).max(1);
+    let expires_in = v.get("expires_in").and_then(Value::as_u64).unwrap_or(600);
+    Ok(DeviceCode {
+        device_code,
+        user_code,
+        verification_uri,
+        interval,
+        expires_in,
+    })
+}
+
+/// One poll. `Pending` and `SlowDown` mean wait and poll again; the caller owns the sleep.
+pub fn poll_token(client_id: &str, device: &DeviceCode) -> Result<OAuthTokens, PollError> {
+    let (status, v) = send_form(
+        OAUTH_TOKEN,
+        &[
+            ("grant_type", "urn:ietf:params:oauth:grant-type:device_code"),
+            ("device_code", device.device_code.as_str()),
+            ("client_id", client_id),
+        ],
+    )
+    .map_err(|e| PollError::Failed(e.message()))?;
+    if status == 200 {
+        return oauth_tokens(&v).map_err(|e| PollError::Failed(e.message()));
+    }
+    Err(poll_error(status, &v))
+}
+
+/// Renew an OAuth session with its refresh token. No client secret: desktop clients are public.
+pub fn oauth_refresh(client_id: &str, refresh: &str) -> Result<OAuthTokens, Error> {
+    let (status, v) = send_form(
+        OAUTH_TOKEN,
+        &[
+            ("grant_type", "refresh_token"),
+            ("client_id", client_id),
+            ("refresh_token", refresh),
+        ],
+    )?;
+    if status != 200 {
+        return Err(error_of(status, &v));
+    }
+    let mut tokens = oauth_tokens(&v)?;
+    if tokens.refresh.is_empty() {
+        tokens.refresh = refresh.to_owned();
+    }
+    Ok(tokens)
+}
+
+/// The profile behind an OAuth access token: `account/v1/info` gives the UUID and name, then the
+/// usual profile endpoint fills the skin and cape.
+pub fn oauth_profile(base: &str, access: &str) -> Result<Account, Error> {
+    let (status, v) = get_json(OAUTH_INFO, access)?;
+    if status != 200 {
+        return Err(error_of(status, &v));
+    }
+    let uuid = str_field(&v, "uuid")
+        .ok_or_else(|| Error::Other("Ely.by sent no UUID.".into()))?;
+    let name = str_field(&v, "username")
+        .ok_or_else(|| Error::Other("Ely.by sent no username.".into()))?;
+    let mut account = Account {
+        provider: Provider::ElyBy,
+        uuid: uuid.replace('-', "").to_lowercase(),
+        name,
+        skin: None,
+        cape: None,
+    };
+    if let Ok(Some(profile)) = profile(base, access, &account.uuid) {
+        account = profile;
+    }
+    Ok(account)
+}
+
 /// authlib-injector's release metadata (its `download_url` and `sha256`).
 pub const INJECTOR_LATEST: &str = "https://authlib-injector.yushi.moe/artifact/latest.json";
 /// What the agent is pointed at: Ely.by's own authlib-injector entry.
@@ -416,6 +640,31 @@ mod tests {
         assert_eq!(a.len(), 32);
         assert!(a.chars().all(|c| c.is_ascii_hexdigit()));
         assert_ne!(a, b);
+    }
+
+    #[test]
+    fn oauth_form_bodies_and_poll_errors_are_known() {
+        assert_eq!(form_body(&[("scope", "a b")]), "scope=a+b");
+        assert_eq!(
+            poll_error(400, &json!({"error": "authorization_pending"})),
+            PollError::Pending
+        );
+        assert_eq!(
+            poll_error(400, &json!({"error": "slow_down"})),
+            PollError::SlowDown
+        );
+        assert_eq!(
+            poll_error(400, &json!({"error": "expired_token"})),
+            PollError::Expired
+        );
+        assert_eq!(
+            poll_error(400, &json!({"error": "access_denied"})),
+            PollError::Denied
+        );
+        assert!(matches!(
+            poll_error(500, &json!({"error": "server_error"})),
+            PollError::Failed(_)
+        ));
     }
 
     #[test]

@@ -21,7 +21,6 @@ impl Launcher {
             .flex()
             .flex_col()
             .gap(px(8.))
-            .child(self.glass_microsoft_card(cx))
             .child(self.glass_ely_card(cx));
         if wide {
             div()
@@ -400,11 +399,29 @@ impl Launcher {
         } else {
             (div(), 0)
         };
-        let busy = self.ely_sign_in.is_some();
+        let busy = self.ely_sign_in.is_some() || self.ely_browser.is_some();
         let mut form = div().flex().flex_col();
         if self.ely_open && !busy {
             form = form
-                .child(self.field(Field::ElyEmail, tr("Ely.by email or username"), 280., cx))
+                .child(
+                    div().child(
+                        button("ely-browser", "Sign in with browser", Kind::Primary, &t)
+                            .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
+                                this.ely_browser_start();
+                                cx.notify();
+                            })),
+                    ),
+                )
+                .child(
+                    ui::text(12., FontWeight::NORMAL, 0.45)
+                        .mt(px(8.))
+                        .child(tr("No password: Ely.by opens in your browser.")),
+                )
+                .child(
+                    div()
+                        .mt(px(16.))
+                        .child(self.field(Field::ElyEmail, tr("Ely.by email or username"), 280., cx)),
+                )
                 .child(
                     div()
                         .mt(px(8.))

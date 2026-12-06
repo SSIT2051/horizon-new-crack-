@@ -567,6 +567,9 @@ pub struct Secrets {
     /// existed passed the same check at sign-in, which refuses everyone else.
     #[serde(default = "owned_at_sign_in")]
     owns: bool,
+    /// The tokens came from Ely.by's OAuth device flow: renew through OAuth, not Yggdrasil.
+    #[serde(default)]
+    oauth: bool,
 }
 fn owned_at_sign_in() -> bool {
     true
@@ -606,6 +609,7 @@ impl Secrets {
             minecraft_expires_at: mc.expires_at,
             xuid: mc.xuid,
             owns: true,
+            oauth: false,
         }
     }
 }
@@ -710,11 +714,28 @@ fn check_ely(
     }
     if force || secrets.minecraft_expires_at <= now() + RENEW_BEFORE {
         progress(session::Phase::ElyBy);
-        match crate::ely::refresh(&ep.ely, &secrets.minecraft_token, &secrets.refresh_token) {
-            Ok(tokens) => {
-                secrets.minecraft_token = tokens.access;
-                secrets.refresh_token = tokens.client;
-                secrets.minecraft_expires_at = tokens.expires_at;
+        let renewed = if secrets.oauth {
+            match crate::ely::client_id() {
+                Some(client) => crate::ely::oauth_refresh(&client, &secrets.refresh_token)
+                    .map(|t| (t.access, t.refresh, t.expires_at)),
+                None => {
+                    secrets.sign_in_required = true;
+                    return Check::NoAnswer(
+                        "Ely.by browser sign-in needs HORIZON_ELY_CLIENT_ID. Sign in again."
+                            .into(),
+                        secrets,
+                    );
+                }
+            }
+        } else {
+            crate::ely::refresh(&ep.ely, &secrets.minecraft_token, &secrets.refresh_token)
+                .map(|t| (t.access, t.client, t.expires_at))
+        };
+        match renewed {
+            Ok((access, refresh, expires_at)) => {
+                secrets.minecraft_token = access;
+                secrets.refresh_token = refresh;
+                secrets.minecraft_expires_at = expires_at;
             }
             Err(e) if e.sign_in_again() => {
                 secrets.sign_in_required = true;
@@ -1888,6 +1909,18 @@ impl Accounts {
     pub fn load() -> Self {
         Self::load_from(&Self::path())
     }
+    /// This fork has no Microsoft sign-in: hide accounts from before, and clear a selection that
+    /// pointed at one. Offline names are kept.
+    pub fn keep_ely_only(&mut self) {
+        self.accounts.retain(|a| a.provider == Provider::ElyBy);
+        if self
+            .selected
+            .as_ref()
+            .is_some_and(|uuid| !self.accounts.iter().any(|a| &a.uuid == uuid))
+        {
+            self.selected = None;
+        }
+    }
     pub fn save(&self) -> Result<(), String> {
         self.save_to(&Self::path())
     }
@@ -2559,6 +2592,7 @@ impl ElySignIn {
                     minecraft_expires_at: tokens.expires_at,
                     xuid: None,
                     owns: false,
+                    oauth: false,
                 };
                 let store = store();
                 let _operation = session::lock(store)?;
@@ -2573,6 +2607,84 @@ impl ElySignIn {
     }
 
     pub fn state(&self) -> ElySignInState {
+        self.state.lock().unwrap().clone()
+    }
+}
+
+/// An Ely.by browser sign-in: a device code the player confirms, then the token and profile.
+#[derive(Clone, Debug)]
+pub enum ElyBrowserState {
+    Starting,
+    Code {
+        user_code: String,
+        verification_uri: String,
+    },
+    Working,
+    Done(Result<Account, String>),
+}
+
+/// An Ely.by sign-in over OAuth 2.0's device-code flow: no password, no client secret, and the
+/// confirmation happens on Ely.by's own page. The tokens are kept like a password sign-in's.
+pub struct ElyBrowserSignIn {
+    state: std::sync::Arc<Mutex<ElyBrowserState>>,
+}
+
+impl ElyBrowserSignIn {
+    pub fn start() -> Self {
+        let state = std::sync::Arc::new(Mutex::new(ElyBrowserState::Starting));
+        let thread_state = state.clone();
+        std::thread::spawn(move || {
+            let set = |s| *thread_state.lock().unwrap() = s;
+            let result = (|| -> Result<Account, String> {
+                let client_id = crate::ely::client_id().ok_or(
+                    "Set HORIZON_ELY_CLIENT_ID to the Ely.by desktop application's client ID.",
+                )?;
+                let code = crate::ely::device_code(&client_id).map_err(|e| e.message())?;
+                set(ElyBrowserState::Code {
+                    user_code: code.user_code.clone(),
+                    verification_uri: code.verification_uri.clone(),
+                });
+                let mut interval = code.interval.max(1);
+                let tokens = loop {
+                    match crate::ely::poll_token(&client_id, &code) {
+                        Ok(tokens) => break tokens,
+                        Err(crate::ely::PollError::Pending) => {
+                            std::thread::sleep(std::time::Duration::from_secs(interval));
+                        }
+                        Err(crate::ely::PollError::SlowDown) => {
+                            interval += 5;
+                            std::thread::sleep(std::time::Duration::from_secs(interval));
+                        }
+                        Err(e) => return Err(e.message()),
+                    }
+                };
+                set(ElyBrowserState::Working);
+                let base = crate::ely::base();
+                let account = crate::ely::oauth_profile(&base, &tokens.access)
+                    .map_err(|e| e.message())?;
+                let secrets = Secrets {
+                    refresh_token: tokens.refresh,
+                    sign_in_required: false,
+                    minecraft_token: tokens.access,
+                    minecraft_expires_at: tokens.expires_at,
+                    xuid: None,
+                    owns: false,
+                    oauth: true,
+                };
+                let store = store();
+                let _operation = session::lock(store)?;
+                let mut accounts = Accounts::load();
+                accounts.keep_ely_only();
+                accounts.keep_sign_in(store, account.clone(), &secrets)?;
+                accounts.save()?;
+                Ok(account)
+            })();
+            set(ElyBrowserState::Done(result));
+        });
+        Self { state }
+    }
+
+    pub fn state(&self) -> ElyBrowserState {
         self.state.lock().unwrap().clone()
     }
 }
