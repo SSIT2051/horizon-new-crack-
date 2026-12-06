@@ -164,7 +164,7 @@ impl Render for HorizonApp {
             })
             .child(self.top_bar(cx))
             .child(self.tabs(cx))
-            .child(div().flex_1().overflow_y_scroll().child(content))
+            .child(div().id("horizon-content").flex_1().overflow_y_scroll().child(content))
             .when(self.safe_bottom > 0.0, |d| {
                 d.child(div().w_full().h(px(self.safe_bottom)).bg(rgb(PAGE)))
             })
