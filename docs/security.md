@@ -69,7 +69,7 @@ and some are waiting for Ludovic:
   This fork (`SSIT2051/horizon-new-crack-`) publishes launcher releases without `RELEASE_SIGNING_KEY`, so they
   carry a plain `SHA256SUMS`. The in-app launcher updater accepts that file when no `.sig` is present, and still
   checks the downloaded archive's SHA-256. Game releases are Horizon's own Nightlies from `horizon-rust/horizon`;
-  their `SHA256SUMS.v2.sig` is checked against Horizon's public keys, the first two in `release-keys.txt`. Set the
+  their `SHA256SUMS.v2.sig` is checked against Horizon's public key in `release-keys.txt`. Set the
   secret and add this fork's public key to sign launcher releases again.
 - **Nightly signatures.** A Nightly carries two signatures over the same `SHA256SUMS`. `SHA256SUMS.sig` is signed
   for the channel (`horizon release nightly`), for launchers and servers from before this change, which read only
