@@ -1,7 +1,7 @@
 <h1 align="center">Horizon Offline Launcher</h1>
 
 <p align="center">
-  <b>A launcher for <a href="https://github.com/horizon-rust/horizon">Horizon</a> (Minecraft: Java Edition 26.3 rewritten in Rust) that plays without a Microsoft account and lets you pick your own jar.</b>
+  <b>A launcher for <a href="https://github.com/horizon-rust/horizon">Horizon</a> (Minecraft: Java Edition rewritten in Rust) that plays without a Microsoft account and lets you pick your own jar.</b>
 </p>
 
 <p align="center">
