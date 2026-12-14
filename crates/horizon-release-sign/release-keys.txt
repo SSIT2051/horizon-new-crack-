@@ -1,7 +1,6 @@
 # The public keys Horizon Offline Launcher's releases are signed with (docs/security.md, "Signed updates"): one
 # base64 Ed25519 key per line. The launcher and horizon-server build these in and refuse a download no key here
-# signed. The first two are Horizon's own keys, so the game's Nightlies can be installed directly from
+# signed. The first is Horizon's own key, so the game's Nightlies can be installed directly from
 # horizon-rust/horizon. The last is this fork's launcher key.
 MU4oiIQcCxkZvbwSjjXs7SySCuM6ywRQ3nGaJYZG0gw=
-m++JJAsVOqwwVfOArWR4yvwctB7mxJbeapvFs2ZcUfw=
 uzGcg2Sc1fAl26IpR2jEnhbmRhXTaiTyO9eWc2cpK1E=
