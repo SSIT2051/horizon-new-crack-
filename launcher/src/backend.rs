@@ -9,11 +9,14 @@ use std::process::{Child, ChildStdin, Command, Stdio};
 use std::sync::mpsc::Sender;
 use std::sync::{Arc, Mutex};
 
-/// Game and launcher releases come from this fork (signed with its own key, release-keys.txt),
-/// never from upstream's `horizon-rust/horizon`: those would bring the account gate back.
+/// Launcher releases come from this fork, so the Update button installs the patched build.
 pub const REPO: &str = "SSIT2051/horizon-new-crack-";
-/// Horizon's own repository: native mods' sources and commits this fork doesn't have come from it.
+/// Horizon's own repository: the game's Nightlies come straight from here, and so do native mods'
+/// sources and commits this fork doesn't have.
 pub const UPSTREAM_REPO: &str = "horizon-rust/horizon";
+/// The game's release source. It is separate from [`REPO`] on purpose: a new Minecraft/Horizon
+/// build arrives without waiting for a launcher release.
+pub const GAME_REPO: &str = UPSTREAM_REPO;
 pub const README_URL: &str =
     "https://github.com/SSIT2051/horizon-new-crack-/blob/main/launcher/README.md";
 /// The players' page on connecting an AI agent (the website's docs/agents.md).
@@ -54,8 +57,8 @@ pub struct Release {
 }
 
 /// The release assets of each system Horizon ships for: (OS, architecture, the game, the launcher).
-/// game-build.yml builds the game's, nightly-build.yml signs and publishes them, and launcher.yml
-/// builds the launcher's (`platform_assets_are_published`).
+/// Horizon's own workflows build and sign the game's; launcher.yml builds this fork's launcher
+/// (`platform_assets_are_published`).
 pub const PLATFORMS: [(&str, &str, &str, &str); 5] = [
     (
         "linux",
@@ -680,9 +683,19 @@ pub fn compare_versions(a: &str, b: &str) -> std::cmp::Ordering {
     release_order(a).cmp(&release_order(b))
 }
 
-/// Every published release of the repository, both kinds, as GitHub's JSON (kept on disk with its
-/// ETag, and read through Kira's mirror past GitHub's rate limit: [`crate::github`]).
-fn release_list() -> Result<serde_json::Value, String> {
+/// The game's published releases, newest first, as GitHub's JSON. This reads Horizon's repository
+/// directly, so a new Nightly is offered as soon as upstream publishes it. The answer is kept on
+/// disk with its ETag and read through Kira's mirror past GitHub's rate limit
+/// ([`crate::github`]).
+fn game_release_list() -> Result<serde_json::Value, String> {
+    crate::github::json(&format!(
+        "https://api.github.com/repos/{GAME_REPO}/releases?per_page=100"
+    ))
+}
+
+/// This fork's published releases, for the launcher's own Update button. It is a separate request
+/// from the game's list because the two repositories publish independently.
+fn launcher_release_list() -> Result<serde_json::Value, String> {
     crate::github::json(&format!(
         "https://api.github.com/repos/{REPO}/releases?per_page=100"
     ))
@@ -740,7 +753,7 @@ fn is_launcher_tag(tag: &str) -> bool {
 /// 2026-10-28, docs/release-flow.md), the last week's Nightlies, then the releases from before.
 /// Drafts never reach the anonymous API, and launcher releases are left out.
 pub fn releases() -> Result<Vec<Release>, String> {
-    Ok(game_releases(&release_list()?))
+    Ok(game_releases(&game_release_list()?))
 }
 
 /// The game's builds in `list`, newest first. A Nightly is listed under the version it installs as
@@ -1133,7 +1146,8 @@ pub(crate) fn fetch_small(url: &str) -> Result<Option<Vec<u8>>, String> {
 
 /// The SHA-256 the release's signed checksums give for `asset`, or why it must not be installed.
 fn signed_digest(tag: &str, asset: &str) -> Result<String, String> {
-    crate::signed::digest(
+    crate::signed::digest_in(
+        GAME_REPO,
         tag,
         asset,
         &horizon_release_sign::trusted_keys(),
@@ -1268,7 +1282,8 @@ pub fn install(release: &Release, progress: impl Fn(f32)) -> Result<(), String> 
                         &[("title", &format!("{:?}", release.name))],
                     )
                 })?;
-            crate::signed::nightly_digest(
+            crate::signed::nightly_digest_in(
+                GAME_REPO,
                 github_tag,
                 &version,
                 asset,
@@ -3385,37 +3400,57 @@ fn launcher_update_from(releases: &[Release], own: &str) -> Option<Release> {
         .cloned()
 }
 
-/// Load the game's release list and both update kinds from the same GitHub response.
+/// Load the game's releases from Horizon and the launcher's releases from this fork. The two
+/// requests are independent: a failed game list still lets the launcher update itself, and a
+/// failed fork list still lets a new game build be offered.
+///
 /// Publish the game releases before any fallback lookups for older launcher tags, so those
-/// lookups cannot hold up the release pages or opening animation. A list error reaches both.
+/// lookups cannot hold up the release pages or opening animation.
 pub fn releases_and_updates(
     on_releases: impl FnOnce(Result<Vec<Release>, String>),
 ) -> Result<Updates, String> {
-    releases_and_updates_with(release_list, installed, launcher_releases_in, on_releases)
+    releases_and_updates_with(
+        game_release_list,
+        launcher_release_list,
+        installed,
+        launcher_releases_in,
+        on_releases,
+    )
 }
 
 fn releases_and_updates_with(
-    load: impl FnOnce() -> Result<serde_json::Value, String>,
+    load_game: impl FnOnce() -> Result<serde_json::Value, String>,
+    load_launcher: impl FnOnce() -> Result<serde_json::Value, String>,
     installed: impl FnOnce() -> Vec<String>,
     launchers: impl FnOnce(&serde_json::Value) -> Vec<Release>,
     on_releases: impl FnOnce(Result<Vec<Release>, String>),
 ) -> Result<Updates, String> {
-    let list = match load() {
-        Ok(list) => list,
-        Err(e) => {
-            on_releases(Err(e.clone()));
-            return Err(e);
+    match (load_game(), load_launcher()) {
+        (Ok(list), launcher) => {
+            let releases = game_releases(&list);
+            let installed_versions = installed();
+            let horizon = horizon_update(&installable_updates(&releases), &installed_versions)
+                .or_else(|| architecture_update(&releases, &installed_versions));
+            on_releases(Ok(releases));
+            let launcher = launcher
+                .ok()
+                .and_then(|list| launcher_update(&launchers(&list)));
+            Ok(Updates { horizon, launcher })
         }
-    };
-    let releases = game_releases(&list);
-    let installed_versions = installed();
-    let horizon = horizon_update(&installable_updates(&releases), &installed_versions)
-        .or_else(|| architecture_update(&releases, &installed_versions));
-    on_releases(Ok(releases));
-    Ok(Updates {
-        horizon,
-        launcher: launcher_update(&launchers(&list)),
-    })
+        (Err(game_error), Ok(list)) => {
+            on_releases(Err(game_error));
+            Ok(Updates {
+                horizon: None,
+                launcher: launcher_update(&launchers(&list)),
+            })
+        }
+        (Err(game_error), Err(launcher_error)) => {
+            on_releases(Err(game_error.clone()));
+            Err(format!(
+                "game releases: {game_error}; launcher releases: {launcher_error}"
+            ))
+        }
+    }
 }
 
 /// If the selected installed game has the wrong architecture, offer the same release again so
@@ -5390,30 +5425,16 @@ pub fn {f}("
         assert!(update.asset.unwrap().0.ends_with(arm));
     }
 
-    /// Every asset a launcher looks for is one the release workflows build, sign and publish.
+    /// Every launcher asset a launcher looks for is one the release workflow builds and publishes.
+    /// The game is not built here: it comes from Horizon's own Nightlies.
     #[test]
     fn platform_assets_are_published() {
         let repo = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
-        let read = |path: &str| fs::read_to_string(repo.join(path)).unwrap();
-        // This fork builds, signs and publishes the game in one workflow, game.yml.
-        let game_yml = read(".github/workflows/game.yml");
-        let launcher = read(".github/workflows/launcher.yml");
-        for (os, arch, game, launcher_asset) in PLATFORMS {
-            assert!(
-                game_yml.contains(&format!("asset: {game}")),
-                "game.yml builds no {game}"
-            );
-            // Signed (SHA256SUMS), then published. Windows ARM64's build may fail without holding the
-            // Nightly, so both steps name it again where they check that it was built.
-            let named = game_yml.matches(&format!("dist/{game}")).count();
-            let optional = (os, arch) == ("windows", "aarch64");
-            assert!(
-                named == 2 || (optional && named > 2),
-                "game.yml must sign and publish {game} ({os} {arch})"
-            );
+        let launcher = fs::read_to_string(repo.join(".github/workflows/launcher.yml")).unwrap();
+        for (os, arch, _, launcher_asset) in PLATFORMS {
             assert!(
                 launcher.contains(&format!("asset: {launcher_asset}")),
-                "launcher.yml builds no {launcher_asset}"
+                "launcher.yml builds no {launcher_asset} ({os} {arch})"
             );
         }
     }

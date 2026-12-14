@@ -36,7 +36,7 @@
 # Release-only compiled original exporter bundle.
 /exporters/
 
-# Horizon Pocket CI signing key
-
-# Android CI signing key
-gpui-app/android/app/debug.keystore
+# Upstream sync scratch files.
+/.upstream-changed
+/.upstream-conflicts
+/sync-report.json

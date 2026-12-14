@@ -105,16 +105,23 @@ irm https://github.com/SSIT2051/horizon-new-crack-/releases/latest/download/inst
 
 ### Where releases come from
 
-`.github/workflows/upstream-account-sync.yml` runs weekly. When GitLab has new account fixes,
-it merges them, runs the test suite, pushes `upstream-account-sync`, and tags the tested commit
-as `launcher@X.Y.Z` (skipping a tag when that upstream commit was already released). The tag
-triggers `.github/workflows/launcher.yml`, which builds every platform and publishes the
-release. The curl updater follows `releases/latest`, so the next timer run installs it.
+`.github/workflows/upstream-sync.yml` runs daily. It merges the launcher upstream
+(`gerdaroot/Horizon-Offline-Launcher`) into this fork, runs `cargo test --release --locked` in
+`launcher/`, pushes the default branch, tags the tested commit as `launcher@X.Y.Z`, and
+dispatches `.github/workflows/launcher.yml`. That workflow builds every platform and publishes
+the release. The curl updater follows `releases/latest`, so the next timer run installs it; the
+in-app **Update** button reads the same release list and installs the same patched build.
 
-If `RELEASE_SIGNING_KEY` is set in the repository, the release is signed as before. If it is
-not set, the release is published unsigned with a plain `SHA256SUMS`; the curl updater checks
-that checksum. The in-app **Update** button still verifies signatures and follows
-`SSIT2051/horizon-new-crack-`, so use the curl updater for fork releases.
+The first sync connected the fork's snapshot history to upstream commit `280c0ed`
+(`patches/fork-base/COMMIT`). Every later run is an ordinary merge, so the Ely.by and offline
+changes stay in the fork while upstream launcher changes arrive.
+
+Game versions are separate: the launcher reads `horizon-rust/horizon`'s Nightlies directly and
+checks Horizon's signatures. A new game build does not need a launcher release.
+
+If `RELEASE_SIGNING_KEY` is set in the repository, launcher releases are signed as before. If it
+is not set, they are published unsigned with a plain `SHA256SUMS`; both the curl updater and the
+in-app updater check that checksum. Game Nightlies are always Horizon's signed builds.
 
 Create a release by hand at any time:
 
@@ -151,24 +158,22 @@ page still changes all of these at run time.
 ## Keeping up with upstream
 
 ```bash
-./tools/elyby/sync-upstream-account.sh --test --report sync.json
+./tools/upstream/sync-launcher.sh --test --report sync.json
 ```
 
-The script clones this repository into a temporary directory, fetches GitLab `main`, and
-three-way merges these source files, using `patches/upstream-base/` as the base:
+The script fetches `gerdaroot/Horizon-Offline-Launcher` and merges it into this checkout. The
+fork's first upstream commit is in `patches/fork-base/COMMIT`; the first run created a merge
+commit joining the two histories, and later runs are ordinary three-way merges. That means the
+Ely.by provider, the offline player model and the launcher's updater changes stay in the fork
+while upstream's launcher fixes come in.
 
-- `launcher/src/account.rs`
-- `launcher/src/account/session.rs`
-- `launcher/src/java_launch.rs`
+A clean merge is tested and committed; with `--push origin` it is pushed to the current branch.
+`--tag-release` tags the next `launcher@X.Y.Z` and dispatches the launcher build. Conflicts abort
+the merge and are reported in `sync-report.json`; the workflow opens or updates the
+"Upstream sync needs attention" issue.
 
-Tests stay with the fork: they cover the offline player model and Ely.by, and upstream's test
-files diverge too far to merge mechanically.
-
-A clean merge is tested and committed on `upstream-account-sync`; the upstream base is updated
-in the same commit, so the next run only sees new upstream changes. The branch is replaced on
-each run (`--push` forces it). Conflicts are reported and left with markers under
-`<workdir>/.conflicts/`; the script exits 2 without changing the repository. Pass
-`--push origin` to push the branch, or run `.github/workflows/upstream-account-sync.yml` weekly.
+`tools/elyby/sync-upstream-account.sh` still exists for a small, account-files-only merge from
+`gitlab.com/horizon-rust/horizon`. The full launcher merge above is the normal path.
 
 The fork deliberately keeps the offline player model and `GATE_OPEN`; upstream removed both.
 If upstream edits the same regions, expect conflicts in `Accounts`, `play_as`/`play_as_with`,

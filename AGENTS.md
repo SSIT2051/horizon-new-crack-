@@ -14,21 +14,22 @@ This is **Horizon Offline Launcher** (`SSIT2051/horizon-new-crack-`), a fork of
   Prism's folder; a lone jar (copied to Downloads) takes the libraries and assets of a launcher folder
   that has 26.3 (`backend::minecraft_folders`). AstralRinth (`AstralRinthApp`) is searched like the
   Modrinth App.
-- Updates come only from this fork (`backend::REPO`, also `horizon-server`'s update.rs), signed with
-  its own key (`crates/horizon-release-sign/release-keys.txt`; the private key is the repository's
-  `RELEASE_SIGNING_KEY` secret). The launcher updates itself unless `HORIZON_LAUNCHER_NO_SELF_UPDATE=1`.
+- Launcher updates come from this fork (`backend::REPO`, also `horizon-server`'s update.rs), signed
+  with its own key when `RELEASE_SIGNING_KEY` is set. The launcher updates itself unless
+  `HORIZON_LAUNCHER_NO_SELF_UPDATE=1`.
+- Game updates come straight from Horizon (`backend::GAME_REPO`, `horizon-rust/horizon`): the
+  launcher reads that repository's Nightly list, trusts Horizon's release keys in
+  `crates/horizon-release-sign/release-keys.txt`, and downloads Horizon's signed Nightly. A new
+  Minecraft/Horizon build therefore arrives without a launcher release.
 - Releases: a `launcher@X.Y.Z` tag runs `.github/workflows/launcher.yml` (the launcher, GitHub's
   "latest" release, with the Windows installer `Horizon-Offline-Launcher-Setup.exe` from
-  `packaging/windows/setup.iss`, install.ps1 and install.sh). The game ships as Nightlies, as
-  upstream's does: running `.github/workflows/game.yml` (input `upstream`, default `nightly`) builds
-  this fork's horizon-client (Linux, Windows x64 and ARM64, macOS), puts it into that upstream
-  release's files (exporters and the rest come from there), signs them for the nightly channel
-  (SHA256SUMS.sig) and for the build's own version (SHA256SUMS.v2.sig, `ALSO_FOR`, which current
-  launchers require; a Nightly without it is listed but never offered as an update,
-  `backend::game_releases_with`) and publishes the `nightly` pre-release, "Nightly <date> · <fork commit>"
-  (`nightly::version_of`). The Windows ARM64 builds (game and launcher) are optional. Old fork releases `vX.Y.Z[.R]` stay: the fourth
-  number is a fork revision (`backend::release_order`). Native mods take sources and commits from
-  this fork, else from upstream (`native_mods::either_repo`, `backend::UPSTREAM_REPO`).
+  `packaging/windows/setup.iss`, install.ps1 and install.sh). `.github/workflows/upstream-sync.yml`
+  merges the launcher upstream (`gerdaroot/Horizon-Offline-Launcher`, base
+  `patches/fork-base/COMMIT`) into this fork, runs `cargo test --release --locked` in `launcher/`,
+  pushes the default branch, tags the next `launcher@X.Y.Z` and dispatches that release build. The
+  game is not rebuilt here. Old fork releases `vX.Y.Z[.R]` stay: the fourth number is a fork revision
+  (`backend::release_order`). Native mods take sources and commits from this fork, else from upstream
+  (`native_mods::either_repo`, `backend::UPSTREAM_REPO`).
 - The protocol reads a compressed packet like vanilla's Inflater: exactly the declared size, without
   needing the stream's end (`horizon-protocol` frame.rs, `Inflater::inflate`).
 - Horizon's GitHub mirror serves upstream's repository only (`github::mirror_url_with`).

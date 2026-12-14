@@ -33,8 +33,8 @@
 - **Wardrobe and Shop** show whenever cosmetics are on (the default); the Shop uses Horizon's cosmetics service.
 - **Your own skin and cape.** Pick a skin PNG (classic or slim arms) and a cape PNG in Settings → Account: you wear them in single player and on servers that send no skin of their own.
 - **You can pick your own jar.** "Choose jar…" takes a `26.3.jar` from anywhere: TLauncher, your Downloads folder, a USB stick. Without a choice, the launcher finds it by itself in the folders of the official launcher, TLauncher, Prism, MultiMC, Modrinth, AstralRinth, ATLauncher, GDLauncher, Dawn and SKLauncher.
-- **Launcher updates come from this repository.** `update-horizon` downloads the latest release from `SSIT2051/horizon-new-crack-` and checks its `SHA256SUMS`. Game versions still come from the offline fork's releases. An upstream launcher update can't bring the Microsoft account gate back.
-- **Horizon's latest fixes.** The game is built from Horizon's current Nightly with this fork's changes on top.
+- **Launcher updates come from this repository.** `update-horizon` and the in-app Update button download the latest launcher release from `SSIT2051/horizon-new-crack-` and check its `SHA256SUMS`. An upstream launcher update can't bring the Microsoft account gate back.
+- **Game updates come straight from Horizon.** The launcher reads `horizon-rust/horizon`'s Nightly list and installs Horizon's signed build, so a new game or Minecraft version needs no launcher release.
 - **A real Windows installer**, or one command on any system, with desktop and Start menu shortcuts.
 
 Everything else works as in Horizon: mods, resource packs, instances, servers, playing with friends by invite code.
@@ -153,9 +153,10 @@ Linux needs `libxkbcommon-x11-dev libwayland-dev libx11-xcb-dev libfontconfig-de
 GitHub Actions builds Windows, Linux and macOS (Apple Silicon and Intel):
 
 - A `launcher@1.4.6` tag: the launcher, with the Windows installer and the install scripts. It becomes the repository's latest release.
-- The game, like Horizon, ships as Nightlies: running the `game` workflow puts this fork's client into Horizon's current Nightly files and publishes them as the `nightly` pre-release, "Nightly <date> · <commit>". The previous one stays a week as `nightly-<date>`.
+- The game is installed straight from Horizon's Nightly (`horizon-rust/horizon`), so a new game or Minecraft version arrives without a launcher release.
+- The daily `upstream-sync` workflow merges the launcher upstream, runs the launcher tests, pushes the default branch, tags the next launcher release and starts its build. Your Ely.by and offline changes travel with the fork through the merge.
 
-With the `RELEASE_SIGNING_KEY` secret set, both are signed. Without it, this fork publishes launcher releases unsigned with a plain `SHA256SUMS`; both `update-horizon` and the in-app updater check that file.
+Launcher releases are signed when `RELEASE_SIGNING_KEY` is set. Without it they carry a plain `SHA256SUMS`; both `update-horizon` and the in-app updater check that file. Game Nightlies are always Horizon's signed builds.
 
 ## How it differs from Horizon
 
@@ -166,8 +167,8 @@ With the `RELEASE_SIGNING_KEY` secret set, both are signed. Without it, this for
 | Your own skin offline | no | yes, Settings → Account |
 | Windows installer | no, a zip | yes, Setup.exe |
 | Your own jar file | no, launcher folders only | yes, "Choose jar…" |
-| Launcher updates | automatic, from Horizon | automatic with `update-horizon`, from this repository |
-| The game | Horizon releases | Horizon releases with this fork's client |
+| Launcher updates | automatic, from Horizon | automatic from this repository, with the Ely.by and offline patches |
+| The game | Horizon releases | the same Horizon Nightlies, installed directly |
 
 The launcher's changes: `launcher/src/account.rs` (Microsoft sign-in removed, plus Ely.by), `launcher/src/ely.rs` (Yggdrasil and the OAuth device flow), `launcher/src/account/session.rs` (session handoff), `launcher/src/java_launch.rs` (authlib-injector), `launcher/src/sources.rs` (`from_jar`), `launcher/src/main.rs` (the UI), `launcher/src/backend.rs` (releases and fork defaults), `launcher/fork-settings.json`. In the game: `crates/horizon-protocol/src/frame.rs` (compressed packets as vanilla reads them), `crates/horizon-client/src/skins.rs` (the offline skin). The installer: `packaging/windows/setup.iss`.
 
@@ -199,8 +200,8 @@ The game and nearly all of the code are [Horizon](https://github.com/horizon-rus
 - **Гардероб и магазин** показываются, когда косметика включена (по умолчанию); магазин использует сервис косметики Horizon.
 - **Свой скин и плащ.** PNG скина (обычные или тонкие руки) и PNG плаща выбираются в «Настройки → Аккаунт»: они видны на вас в одиночной игре и на серверах, которые не дают свой скин.
 - **Можно выбрать свой jar.** Кнопка «Выбрать jar…» берёт файл `26.3.jar` откуда угодно: из TLauncher, папки «Загрузки» или с флешки. Без выбора лаунчер сам ищет его в папках официального лаунчера, TLauncher, Prism, MultiMC, Modrinth, AstralRinth, ATLauncher, GDLauncher, Dawn и SKLauncher.
-- **Обновления лаунчера — из этого репозитория.** `update-horizon` скачивает последний релиз `SSIT2051/horizon-new-crack-` и проверяет `SHA256SUMS`. Версии игры по-прежнему берутся из релизов офлайн-форка. Обновление из upstream не вернёт обязательный вход Microsoft.
-- **Свежие исправления Horizon.** Игра собирается из текущего Nightly Horizon с изменениями этого форка поверх.
+- **Обновления лаунчера — из этого репозитория.** `update-horizon` и кнопка обновления в приложении скачивают последний релиз лаунчера `SSIT2051/horizon-new-crack-` и проверяют `SHA256SUMS`. Обновление из upstream не вернёт обязательный вход Microsoft.
+- **Обновления игры — напрямую из Horizon.** Лаунчер читает список Nightly `horizon-rust/horizon` и ставит подписанную сборку Horizon, поэтому новая версия игры или Minecraft не ждёт релиза лаунчера.
 - **Настоящий установщик для Windows** или одна команда на любой системе. Ярлыки на рабочем столе и в меню «Пуск» создаются сами.
 
 Всё остальное — как в Horizon: моды, ресурс-паки, сборки, серверы, игра с друзьями по коду.
@@ -319,9 +320,10 @@ cargo build --release
 GitHub Actions собирает Windows, Linux и macOS (Apple Silicon и Intel):
 
 - Тег `launcher@1.4.6` — лаунчер, с установщиком для Windows и скриптами установки. Становится последним релизом репозитория.
-- Игра, как и у Horizon, выходит Nightly-сборками: запуск workflow `game` кладёт клиент этого форка в файлы текущего Nightly Horizon и публикует их пре-релизом `nightly`, «Nightly <дата> · <коммит>». Предыдущий хранится неделю как `nightly-<дата>`.
+- Игра ставится напрямую из Nightly Horizon (`horizon-rust/horizon`), поэтому новая версия игры или Minecraft приходит без релиза лаунчера.
+- Ежедневный workflow `upstream-sync` сливает обновления лаунчера, запускает тесты, пушит ветку по умолчанию, ставит следующий тег лаунчера и запускает его сборку. Патчи Ely.by и офлайн-режима остаются в форке и проходят через merge.
 
-При секрете `RELEASE_SIGNING_KEY` оба подписываются. Без него этот форк публикует релизы лаунчера без подписи, с обычным `SHA256SUMS`; `update-horizon` проверяет этот файл. Встроенное обновление по-прежнему отвергает неподписанные архивы лаунчера.
+Релизы лаунчера подписываются при секрете `RELEASE_SIGNING_KEY`. Без него они несут обычный `SHA256SUMS`; `update-horizon` и встроенное обновление проверяют этот файл. Nightly игры всегда подписаны Horizon.
 
 ### Чем отличается от Horizon
 
@@ -333,7 +335,7 @@ GitHub Actions собирает Windows, Linux и macOS (Apple Silicon и Intel)
 | Установщик для Windows | нет, zip | да, Setup.exe |
 | Свой jar-файл | нет, только папки лаунчеров | да, кнопка «Выбрать jar…» |
 | Обновление лаунчера | само, из Horizon | само через `update-horizon`, из этого репозитория |
-| Игра | релизы Horizon | релизы Horizon с клиентом этого форка |
+| Игра | релизы Horizon | те же Nightly Horizon, ставятся напрямую |
 
 Изменения лаунчера: `launcher/src/account.rs` (вход через Microsoft убран, плюс Ely.by), `launcher/src/ely.rs` (Yggdrasil и OAuth device flow), `launcher/src/account/session.rs` (передача сессии), `launcher/src/java_launch.rs` (authlib-injector), `launcher/src/sources.rs` (`from_jar`), `launcher/src/main.rs` (интерфейс), `launcher/src/backend.rs` (релизы и настройки форка), `launcher/fork-settings.json`. В игре: `crates/horizon-protocol/src/frame.rs` (сжатые пакеты читаются как в ванилле), `crates/horizon-client/src/skins.rs` (офлайн-скин). Установщик: `packaging/windows/setup.iss`.
 

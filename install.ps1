@@ -5,7 +5,7 @@
 
 .DESCRIPTION
   One line, in PowerShell:
-    irm https://github.com/gerdaroot/Horizon-Offline-Launcher/releases/latest/download/install.ps1 | iex
+    irm https://github.com/SSIT2051/horizon-new-crack-/releases/latest/download/install.ps1 | iex
 
   From a fork, set HORIZON_REPO first (the release must exist there):
     $env:HORIZON_REPO = "SSIT2051/horizon-new-crack-"
@@ -22,7 +22,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$Repo = if ($env:HORIZON_REPO) { $env:HORIZON_REPO } else { "gerdaroot/Horizon-Offline-Launcher" }
+$Repo = if ($env:HORIZON_REPO) { $env:HORIZON_REPO } else { "SSIT2051/horizon-new-crack-" }
 $Asset = "horizon-launcher-windows-x64.zip"
 $Name = "Horizon Offline Launcher"
 $Dir = Join-Path $env:LOCALAPPDATA "Programs\HorizonOfflineLauncher"

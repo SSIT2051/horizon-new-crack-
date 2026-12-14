@@ -1,6 +1,6 @@
 #!/bin/sh
 # Installs Horizon Offline Launcher on Linux (x86-64) or macOS (Apple Silicon), for this user only.
-#   curl -fsSL https://github.com/gerdaroot/Horizon-Offline-Launcher/releases/latest/download/install.sh | sh
+#   curl -fsSL https://github.com/SSIT2051/horizon-new-crack-/releases/latest/download/install.sh | sh
 # From a fork, set HORIZON_REPO (the release must exist there):
 #   curl -fsSL https://github.com/SSIT2051/horizon-new-crack-/releases/latest/download/install.sh | HORIZON_REPO=SSIT2051/horizon-new-crack- sh
 # Linux: ~/.local/share/horizon-offline-launcher, `horizon-offline-launcher` in ~/.local/bin, and
@@ -8,7 +8,7 @@
 # macOS: ~/Applications/Horizon Offline Launcher/, `horizon-offline-launcher` in ~/.local/bin.
 set -eu
 
-REPO="${HORIZON_REPO:-gerdaroot/Horizon-Offline-Launcher}"
+REPO="${HORIZON_REPO:-SSIT2051/horizon-new-crack-}"
 GITHUB="${HORIZON_GITHUB:-https://github.com}"
 BASE="$GITHUB/$REPO/releases/latest/download"
 
