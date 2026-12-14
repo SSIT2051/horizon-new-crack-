@@ -60,16 +60,19 @@ jobs:
             os: ubuntu-22.04
             binary: horizon-launcher
             asset: horizon-launcher-linux-x86_64.tar.gz
+          # macOS builds are best-effort: a release goes out without them.
           - name: macos
             os: macos-15
             binary: horizon-launcher
             asset: horizon-launcher-macos-arm64.zip
+            optional: true
           # Intel Macs: the same runner, another target.
           - name: macos-x64
             os: macos-15
             target: x86_64-apple-darwin
             binary: horizon-launcher
             asset: horizon-launcher-macos-x64.zip
+            optional: true
     runs-on: ${{ matrix.os }}
     continue-on-error: ${{ matrix.optional == true }}
     timeout-minutes: 60
@@ -138,10 +141,26 @@ jobs:
           name: Horizon-Offline-Launcher-Setup.exe
           path: dist/Horizon-Offline-Launcher-Setup.exe
 
-  release:
+  # The release only needs the builds most players use. macOS and Windows ARM64 are best-effort:
+  # when their runners fail, the release goes out with what was built.
+  gate:
     needs: [test, build]
-    # The ARM64 build is optional: the release goes out with whatever was built.
-    if: ${{ !cancelled() && startsWith(github.ref, 'refs/tags/launcher@') && needs.test.result == 'success' && needs.build.result == 'success' }}
+    if: ${{ always() && needs.test.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Required builds are present
+        run: |
+          test -f dist/horizon-launcher-windows-x64.zip
+          test -f dist/horizon-launcher-linux-x86_64.tar.gz
+          test -f dist/Horizon-Offline-Launcher-Setup.exe
+
+  release:
+    needs: [test, gate]
+    if: ${{ !cancelled() && startsWith(github.ref, 'refs/tags/launcher@') && needs.test.result == 'success' && needs.gate.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
