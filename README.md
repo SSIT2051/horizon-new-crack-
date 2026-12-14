@@ -104,29 +104,6 @@ The browser flow is OAuth 2.0's device code, so no password is typed into Horizo
 
 To enable it, register a **desktop application** on [account.ely.by](https://account.ely.by/) and copy its client ID. Give it to the launcher as `HORIZON_ELY_CLIENT_ID` or as `"ely_client_id"` in `settings.json`. Desktop clients are public: there is no client secret. The scopes are `account_info minecraft_server_session offline_access`; the access token is the Minecraft session, and the refresh token renews it.
 
-## Android
-
-`gpui-app/` is the native phone shell, written in Rust and drawn with Zed's GPUI through the community `gpui-mobile` Android backend. It keeps the desktop launcher's glass palette, spacing, cards and navigation:
-
-- Home, Instances, Mods, Servers, Wardrobe, Shop and Settings
-- touch-first tabs, mod toggles and server status/action cards
-- Vulkan / OpenGL ES rendering through wgpu, no WebView and no Kotlin UI
-
-Upstream GPUI has no Android backend, so this uses `gpui-mobile`, which implements GPUI's platform trait for Android. It is a companion shell, not a Java runtime: the desktop launcher still starts the Minecraft client and manages worlds and mod files.
-
-Download the latest `horizon-gpui-apk` artifact from the **Horizon GPUI Android** workflow, or build it yourself:
-
-```bash
-rustup target add aarch64-linux-android
-cargo install cargo-ndk
-cargo ndk -t arm64-v8a -P 26 -o gpui-app/android/app/src/main/jniLibs \
-  build --manifest-path gpui-app/Cargo.toml --release
-cd gpui-app/android
-gradle assembleDebug
-```
-
-See [`gpui-app/README.md`](gpui-app/README.md).
-
 ## Settings defaults
 
 `launcher/fork-settings.json` is compiled into the launcher. It holds this fork's defaults, such as keeping 3 old game versions; your own `settings.json` overrides them key by key.
