@@ -18,7 +18,7 @@ pub const UPSTREAM_REPO: &str = "horizon-rust/horizon";
 /// build arrives without waiting for a launcher release.
 pub const GAME_REPO: &str = UPSTREAM_REPO;
 pub const README_URL: &str =
-    "https://github.com/SSIT2051/horizon-new-crack-/blob/main/launcher/README.md";
+    "https://github.com/SSIT2051/horizon-new-crack-/blob/elyby-auth/launcher/README.md";
 /// The players' page on connecting an AI agent (the website's docs/agents.md).
 pub const AGENT_DOCS_URL: &str = "https://playhorizon.dev/docs/agents";
 /// This launcher's version: the release workflow sets `HORIZON_LAUNCHER_VERSION` from the
