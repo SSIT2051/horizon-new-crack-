@@ -951,7 +951,7 @@ impl Links {
 
 /// The links from main, or the built-in ones when offline.
 pub fn links() -> Links {
-    let url = format!("https://raw.githubusercontent.com/{REPO}/main/launcher/links.json");
+    let url = format!("https://raw.githubusercontent.com/{REPO}/elyby-auth/launcher/links.json");
     get(&url)
         .ok()
         .and_then(|r| r.into_string().ok())
