@@ -120,7 +120,7 @@ fn both_failures_reach_releases_and_updates() {
         );
         assert_eq!(published.unwrap().unwrap_err(), error);
         let reported = result.unwrap_err();
-        assert!(reported.contains(&error), "{reported}");
+        assert!(reported.contains(error), "{reported}");
         assert!(
             reported.contains("launcher releases: launcher offline"),
             "{reported}"
