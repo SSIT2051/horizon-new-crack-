@@ -5983,6 +5983,27 @@ fn closed_by_press(closed_at: Option<Point<Pixels>>, event: &ClickEvent) -> bool
 
 #[cfg(test)]
 mod tests {
+    /// This fork ships without the Shop and Wardrobe (and the ads they bring). An upstream merge
+    /// that brings their files back fails here, so the scheduled sync stops instead of releasing
+    /// them again.
+    #[test]
+    fn the_fork_ships_without_a_shop_or_a_wardrobe() {
+        let src = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
+        for name in [
+            "shop.rs",
+            "wardrobe.rs",
+            "wardrobe_page.rs",
+            "shop",
+            "wardrobe",
+            "wardrobe_page",
+        ] {
+            assert!(
+                !src.join(name).exists(),
+                "{name} is back: remove the Shop and Wardrobe"
+            );
+        }
+    }
+
     #[test]
     fn an_unopenable_data_folder_starts_on_settings_instead_of_exiting() {
         use super::{page_after_startup, Page};
