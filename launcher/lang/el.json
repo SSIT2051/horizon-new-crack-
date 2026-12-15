@@ -1174,5 +1174,6 @@
   "Play online with your Microsoft account": "Παίξτε online με τον λογαριασμό σας Microsoft",
   "From clipboard": "From clipboard",
   "The clipboard has no picture address.": "The clipboard has no picture address.",
-  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first.",
+  "The sign-in service didn't answer in time; playing offline.": "The sign-in service didn't answer in time; playing offline."
 }

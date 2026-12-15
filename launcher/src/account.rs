@@ -3161,6 +3161,45 @@ pub fn session_for_game(
     game_home: &Path,
     offline_without_owner: bool,
 ) -> Result<GameSession, NoOwner> {
+    if GATE_OPEN {
+        // A slow or unreachable sign-in service must not keep the game from starting: give it a
+        // few seconds, then play offline. The answer is kept when it arrives later.
+        let home = game_home.to_path_buf();
+        let answer = within(SIGN_IN_WAIT, move || {
+            let mut accounts = Accounts::load();
+            let pass = launch_for_game(
+                &Endpoints::live(),
+                client_id().as_deref(),
+                store(),
+                &mut accounts,
+                offline_without_owner,
+            );
+            let env = match &pass {
+                Ok(pass) => split_sessions(
+                    &home,
+                    &mut accounts,
+                    pass.session.as_ref().map(|(a, _)| a.uuid.as_str()),
+                ),
+                Err(_) => Vec::new(),
+            };
+            if let Err(e) = accounts.save_renewed() {
+                log_line(format_args!("Horizon: the accounts are not saved: {e}"));
+            }
+            (pass, env)
+        });
+        return match answer {
+            Some((Ok(pass), env)) => Ok(session_file(game_home, pass, env)),
+            Some((Err(e), _)) => Err(e),
+            None => {
+                let mut session = session_file(game_home, Launch::default(), Vec::new());
+                session.offline = Some(
+                    crate::i18n::tr("The sign-in service didn't answer in time; playing offline.")
+                        .to_string(),
+                );
+                Ok(session)
+            }
+        };
+    }
     let mut accounts = Accounts::load();
     let pass = launch_for_game(
         &Endpoints::live(),
@@ -3178,6 +3217,21 @@ pub fn session_for_game(
         log_line(format_args!("Horizon: the accounts are not saved: {e}"));
     }
     Ok(session_file(game_home, pass, env))
+}
+
+/// How long a launch waits for the sign-in service before it plays offline.
+const SIGN_IN_WAIT: Duration = Duration::from_secs(10);
+
+/// `job`'s answer, or none when it takes longer than `wait`; the job finishes in the background.
+fn within<T: Send + 'static>(
+    wait: Duration,
+    job: impl FnOnce() -> T + Send + 'static,
+) -> Option<T> {
+    let (tx, rx) = std::sync::mpsc::channel();
+    std::thread::spawn(move || {
+        let _ = tx.send(job());
+    });
+    rx.recv_timeout(wait).ok()
 }
 
 /// [`session_for_game`] for one launch as `who` (`play --account`, a signed-in account): who

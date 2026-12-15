@@ -2569,3 +2569,15 @@ fn joining_a_service_id_tells_mojangs_session_server() {
     );
     assert!(refused.unwrap_err().contains("Sign in again"));
 }
+
+#[test]
+fn a_sign_in_that_takes_too_long_is_given_up_on() {
+    assert_eq!(
+        within(Duration::from_millis(20), || {
+            std::thread::sleep(Duration::from_millis(300));
+            1
+        }),
+        None
+    );
+    assert_eq!(within(Duration::from_secs(5), || 2), Some(2));
+}
