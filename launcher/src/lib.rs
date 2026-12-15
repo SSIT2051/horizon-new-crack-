@@ -6,9 +6,9 @@ pub mod browser;
 pub mod build_import;
 pub mod data_location;
 pub mod datapacks;
-pub mod ely;
 pub mod desktop;
 pub mod desktop_seams;
+pub mod ely;
 pub mod export;
 #[cfg(unix)]
 pub mod game_app;
@@ -48,7 +48,6 @@ pub mod screenshots;
 pub mod server_list;
 pub mod servers;
 pub mod setup_args;
-pub mod shop;
 pub mod shortcut;
 pub mod signed;
 pub mod skins;
@@ -59,7 +58,7 @@ pub mod themes;
 pub mod uninstall_aside;
 pub mod update_handoff;
 pub mod update_recovery;
-pub mod wardrobe;
+pub mod wallpaper;
 #[cfg(windows)]
 mod windows_runtime;
 pub mod worlds;

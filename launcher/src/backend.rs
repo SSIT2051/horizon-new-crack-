@@ -4531,13 +4531,6 @@ pub struct Settings {
     /// one now (the owner gate's screen).
     #[serde(default)]
     pub owner_notice_seen: bool,
-    /// Seconds a partner banner (the sidebar's card or the Servers page's banner) has been on
-    /// screen, over every start, up to `partner::SEEN_BEFORE_HIDE`: only then can the player hide it.
-    #[serde(default)]
-    pub partner_seen_secs: u64,
-    /// The player hid a partner banner: the sidebar's card and the Servers page's banner are both gone for good.
-    #[serde(default)]
-    pub partner_hidden: bool,
     /// What the window does while the game runs. Stays by default.
     #[serde(default)]
     pub while_playing: WhilePlaying,
@@ -4571,6 +4564,10 @@ pub struct Settings {
     /// and before Play (`browser::horizon::auto`). Unset is on.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub mods_auto_update: Option<bool>,
+    /// Whether the launcher shows "In the launcher" on the player's Discord profile (`discord`).
+    /// Unset is on; a running game shows its own presence instead.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub discord_presence: Option<bool>,
     /// The player has read the notice before the first native mod (`native_status::NOTICE`).
     /// Native mods are always on: an older file's `native_mods` switch is ignored.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
@@ -4708,6 +4705,10 @@ impl Settings {
     /// Registry mods update by themselves ([`Settings::mods_auto_update`]): on unless turned off.
     pub fn auto_updates_mods(&self) -> bool {
         self.mods_auto_update.unwrap_or(true)
+    }
+    /// Whether the launcher shows "In the launcher" on Discord: on unless turned off.
+    pub fn discord_presence(&self) -> bool {
+        self.discord_presence.unwrap_or(true)
     }
     /// How many of the newest release versions pruning keeps: at least the newest.
     pub fn keep_newest(&self) -> usize {
@@ -5540,7 +5541,10 @@ pub fn {f}("
         // A broken player file still gets the fork defaults.
         let broken = Settings::from_sources(fork, "not json");
         assert_eq!(broken.keep_versions, Some(3));
-        assert_eq!(Settings::from_sources("not json", r#"{"glass": 4}"#).glass, Some(4.));
+        assert_eq!(
+            Settings::from_sources("not json", r#"{"glass": 4}"#).glass,
+            Some(4.)
+        );
     }
 
     #[test]

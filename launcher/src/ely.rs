@@ -47,9 +47,7 @@ fn request_to(method: &str, url: &str) -> ureq::Request {
 fn send(request: ureq::Request, body: Option<Value>, service: &str) -> Result<(u16, Value), Error> {
     let result = match body {
         None => request.call(),
-        Some(value) => request
-            .set("Accept", "application/json")
-            .send_json(value),
+        Some(value) => request.set("Accept", "application/json").send_json(value),
     };
     let response = match result {
         Ok(r) => r,
@@ -136,7 +134,7 @@ impl std::fmt::Debug for Tokens {
 
 /// The `exp` of a JWT access token, when it has one.
 fn jwt_exp(token: &str) -> Option<u64> {
-    use base64::{Engine, engine::general_purpose::URL_SAFE_NO_PAD};
+    use base64::{engine::general_purpose::URL_SAFE_NO_PAD, Engine};
     let payload = token.split('.').nth(1)?;
     let bytes = URL_SAFE_NO_PAD.decode(payload).ok()?;
     let v: Value = serde_json::from_slice(&bytes).ok()?;
@@ -197,9 +195,8 @@ pub fn authenticate(
         });
     }
     let tokens = tokens(&v, &client)?;
-    let mut account = selected_profile(&v).ok_or_else(|| {
-        Error::Other("This Ely.by account has no Minecraft profile.".into())
-    })?;
+    let mut account = selected_profile(&v)
+        .ok_or_else(|| Error::Other("This Ely.by account has no Minecraft profile.".into()))?;
     if let Ok(Some(profile)) = profile(base, &tokens.access, &account.uuid) {
         account = profile;
     }
@@ -283,8 +280,8 @@ pub fn profile(base: &str, _access: &str, uuid: &str) -> Result<Option<Account>,
 /// The `SKIN` (URL, model) and `CAPE` URL of a `textures` property's base64 payload.
 fn textures(value: &str) -> Option<(Option<(String, String)>, Option<String>)> {
     use base64::{
-        Engine,
         engine::general_purpose::{STANDARD, STANDARD_NO_PAD},
+        Engine,
     };
     let bytes = STANDARD
         .decode(value)
@@ -292,13 +289,7 @@ fn textures(value: &str) -> Option<(Option<(String, String)>, Option<String>)> {
         .ok()?;
     let json: Value = serde_json::from_slice(&bytes).ok()?;
     let textures = json.get("textures")?;
-    let url = |kind: &str| {
-        textures
-            .get(kind)?
-            .get("url")?
-            .as_str()
-            .map(https)
-    };
+    let url = |kind: &str| textures.get(kind)?.get("url")?.as_str().map(https);
     let skin = url("SKIN").map(|url| {
         let slim = textures
             .get("SKIN")
@@ -306,7 +297,14 @@ fn textures(value: &str) -> Option<(Option<(String, String)>, Option<String>)> {
             .and_then(|m| m.get("model"))
             .and_then(|m| m.as_str())
             == Some("slim");
-        (url, if slim { "slim".to_owned() } else { "classic".to_owned() })
+        (
+            url,
+            if slim {
+                "slim".to_owned()
+            } else {
+                "classic".to_owned()
+            },
+        )
     });
     Some((skin, url("CAPE")))
 }
@@ -470,7 +468,11 @@ pub fn device_code(client_id: &str) -> Result<DeviceCode, Error> {
         .ok_or_else(|| Error::Other("Ely.by sent no user code.".into()))?;
     let verification_uri =
         str_field(&v, "verification_uri").unwrap_or_else(|| "https://account.ely.by/code".into());
-    let interval = v.get("interval").and_then(Value::as_u64).unwrap_or(5).max(1);
+    let interval = v
+        .get("interval")
+        .and_then(Value::as_u64)
+        .unwrap_or(5)
+        .max(1);
     let expires_in = v.get("expires_in").and_then(Value::as_u64).unwrap_or(600);
     Ok(DeviceCode {
         device_code,
@@ -525,10 +527,9 @@ pub fn oauth_profile(base: &str, access: &str) -> Result<Account, Error> {
     if status != 200 {
         return Err(error_of(status, &v));
     }
-    let uuid = str_field(&v, "uuid")
-        .ok_or_else(|| Error::Other("Ely.by sent no UUID.".into()))?;
-    let name = str_field(&v, "username")
-        .ok_or_else(|| Error::Other("Ely.by sent no username.".into()))?;
+    let uuid = str_field(&v, "uuid").ok_or_else(|| Error::Other("Ely.by sent no UUID.".into()))?;
+    let name =
+        str_field(&v, "username").ok_or_else(|| Error::Other("Ely.by sent no username.".into()))?;
     let mut account = Account {
         provider: Provider::ElyBy,
         uuid: uuid.replace('-', "").to_lowercase(),
@@ -593,7 +594,7 @@ mod tests {
     use super::*;
 
     fn b64(value: &str) -> String {
-        use base64::{Engine, engine::general_purpose::STANDARD};
+        use base64::{engine::general_purpose::STANDARD, Engine};
         STANDARD.encode(value)
     }
 
@@ -605,10 +606,7 @@ mod tests {
         let (skin, cape) = textures(&value).unwrap();
         assert_eq!(
             skin,
-            Some((
-                "https://textures.ely.by/skin/abc".into(),
-                "slim".into()
-            ))
+            Some(("https://textures.ely.by/skin/abc".into(), "slim".into()))
         );
         assert_eq!(cape.as_deref(), Some("https://textures.ely.by/cape/def"));
         assert_eq!(textures("not base64"), None);
@@ -616,7 +614,10 @@ mod tests {
 
     #[test]
     fn a_token_past_its_exp_is_known() {
-        let payload = b64(r#"{"exp":1700000000}"#).replace('+', "-").replace('/', "_").replace('=', "");
+        let payload = b64(r#"{"exp":1700000000}"#)
+            .replace('+', "-")
+            .replace('/', "_")
+            .replace('=', "");
         let token = format!("e30.{payload}.sig");
         assert_eq!(jwt_exp(&token), Some(1_700_000_000));
         assert_eq!(jwt_exp("not-a-jwt"), None);

@@ -329,10 +329,7 @@ fn an_ely_by_account_signs_in_renews_and_joins() {
     assert_eq!(account.name, "ElyTester");
     assert_eq!(
         account.skin,
-        Some((
-            "https://textures.ely.by/skin/abc".into(),
-            "slim".into()
-        ))
+        Some(("https://textures.ely.by/skin/abc".into(), "slim".into()))
     );
     assert_eq!(
         account.cape.as_deref(),
@@ -358,8 +355,7 @@ fn an_ely_by_account_signs_in_renews_and_joins() {
         secrets_in(&store, ELY_UUID).unwrap().minecraft_token,
         ELY_TOKEN_2
     );
-    session::join_server_with(&ep, "unused", None, &store, &account, &nowhere(), "svc-42")
-        .unwrap();
+    session::join_server_with(&ep, "unused", None, &store, &account, &nowhere(), "svc-42").unwrap();
     let paths: Vec<String> = m
         .lock()
         .unwrap()
@@ -912,9 +908,11 @@ fn refusals_have_messages() {
         "Sign-in was declined in the browser."
     );
     // Nothing listening: a message, not a URL.
-    assert_eq!(
-        device_code(&offline(), "x").unwrap_err(),
-        "Could not reach Microsoft. Check your internet connection."
+    let refused = device_code(&offline(), "x").unwrap_err();
+    assert!(refused.contains("Could not reach Microsoft"), "{refused}");
+    assert!(
+        refused.contains("Check your internet connection."),
+        "{refused}"
     );
 }
 
@@ -1378,6 +1376,26 @@ fn the_java_edition_plays_as_an_owner_even_offline() {
         java_player_with(&offline(), Some("test-client"), &store, &mut accounts).unwrap_err(),
         NoOwner::default().to_string()
     );
+}
+
+#[test]
+fn a_java_instance_plays_offline_with_no_account() {
+    let store = MemoryStore::default();
+    let mut accounts = Accounts::default();
+    accounts.offline_selected = Some("Builder_1".into());
+    let player = java_player_with(&offline(), Some("test-client"), &store, &mut accounts).unwrap();
+    assert_eq!(player.name, "Builder_1");
+    assert_eq!(player.token, "0");
+    assert!(!player.ely);
+    // A Java UUID: 8-4-4-4-12 hex digits, not the account's.
+    let parts: Vec<&str> = player.uuid.split('-').collect();
+    assert_eq!(
+        parts.iter().map(|p| p.len()).collect::<Vec<_>>(),
+        [8, 4, 4, 4, 12]
+    );
+    assert!(parts
+        .iter()
+        .all(|p| p.chars().all(|c| c.is_ascii_hexdigit())));
 }
 
 /// A secrets file of the test's own, gone first.

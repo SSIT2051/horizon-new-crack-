@@ -264,6 +264,32 @@ impl Launcher {
         )
     }
 
+    /// The Launcher card's Discord Rich Presence switch (`crate::discord`).
+    fn discord_presence_row(&mut self, cx: &mut Context<Self>) -> Div {
+        let t = self.theme;
+        let on = self.settings.discord_presence();
+        ui::setting_row(
+            tr("Discord Rich Presence"),
+            Some(
+                div()
+                    .child(tr(
+                        "Shows \"In the launcher\" on your Discord profile. A running game shows what you play.",
+                    ))
+                    .into_any_element(),
+            ),
+            Some(
+                crate::switch("discord-presence", on, &t)
+                    .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
+                        this.settings.discord_presence = Some(!this.settings.discord_presence());
+                        this.save_settings();
+                        this.update_presence();
+                        cx.notify();
+                    }))
+                    .into_any_element(),
+            ),
+        )
+    }
+
     /// The Game card's Native mods row. The mockup has an on/off switch; native mods are always
     /// on here, so the row picks the profile they build with, as the Mods page does.
     fn native_mods_row(&mut self, cx: &mut Context<Self>) -> Div {
@@ -436,6 +462,7 @@ impl Launcher {
             .child(self.home_background_row(cx))
             .child(self.language_row(cx))
             .child(self.while_playing_row(n, cx))
+            .child(self.discord_presence_row(cx))
             .child(index_row(
                 0,
                 tr("Show the opening"),

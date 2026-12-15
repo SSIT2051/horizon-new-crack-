@@ -1,0 +1,95 @@
+# Watches horizon-rust/horizon, the main repository. The game is already fetched from there at
+# run time (stable and nightly), so a game change needs nothing here. The official launcher is a
+# different codebase from this fork's launcher; when it changes, this check records the change and
+# opens an issue so the fork's patches (offline, Ely.by, no Shop/Wardrobe, no ads, Discord Rich
+# Presence, wallpaper) can be reviewed against it. It never merges anything.
+name: upstream-check
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: upstream-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the main repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          upstream_commit=$(gh api repos/horizon-rust/horizon/commits/main --jq .sha)
+          launcher_commit=$(gh api 'repos/horizon-rust/horizon/commits?path=launcher&per_page=1' --jq '.[0].sha')
+          launcher_version=$(gh api 'repos/horizon-rust/horizon/contents/launcher/Cargo.toml?ref=main' --jq .content \
+            | base64 -d | sed -n 's/^version = "\(.*\)"/\1/p' | head -1)
+          game_release=$(gh api repos/horizon-rust/horizon/releases/latest --jq .tag_name || true)
+          python3 - "$upstream_commit" "$launcher_commit" "$launcher_version" "$game_release" <<'PY'
+          import json, os, sys, datetime
+          upstream, launcher, version, game = sys.argv[1:5]
+          path = 'patch-status.json'
+          try:
+              with open(path) as f:
+                  before = json.load(f)
+          except (OSError, ValueError):
+              before = {}
+          changed = before.get('upstream_launcher_commit') not in (None, launcher)
+          status = {
+              'checked_at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+              'upstream_commit': upstream,
+              'upstream_launcher_commit': launcher,
+              'upstream_launcher_version': version,
+              'upstream_game_release': game,
+              'status': 'launcher-changed' if changed else 'current',
+              'note': ('The official launcher changed. This fork patches its own launcher; review '
+                       'the new official code for features worth porting. The game needs nothing.'
+                       if changed else 'No official launcher change since the last check.'),
+          }
+          with open(path, 'w') as f:
+              json.dump(status, f, indent=2)
+              f.write('\n')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write(f'changed={str(changed).lower()}\n')
+              f.write(f'version={version}\n')
+          PY
+        id: read
+
+      - name: Record the check
+        run: |
+          git config user.name "openhands"
+          git config user.email "openhands@all-hands.dev"
+          git add patch-status.json
+          git diff --cached --quiet || git commit -m "upstream check: ${{ steps.read.outputs.version }}"
+          git push
+
+      - name: Open an issue when the official launcher changed
+        if: steps.read.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          body=$(cat <<'BODY'
+          This issue was created by an AI agent (OpenHands) on behalf of the repository owner.
+
+          `horizon-rust/horizon`'s official launcher changed. This fork ships its own launcher, so
+          nothing breaks; the check only asks for a look at the new official code for features worth
+          porting. The game is fetched from that repository at run time, stable or nightly, and needs
+          no action here.
+          BODY
+          )
+          existing=$(gh issue list --state open --search 'Official launcher changed in:title' \
+            --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh issue create --title "Official launcher changed" --body "$body"
+          fi

@@ -40,3 +40,6 @@
 /.upstream-changed
 /.upstream-conflicts
 /sync-report.json
+
+# Agent working memory.
+/.openhands/

@@ -1,0 +1,105 @@
+# Keeps the fork's offline and Ely.by account patches on top of the main repository's account
+# fixes. The main repository is horizon-rust/horizon; only the account files it owns are merged
+# (`tools/elyby/sync-upstream-account.sh`), with the fork's files as "ours", so the offline gate,
+# Ely.by provider and browser sign-in survive. A clean, tested merge becomes a pull request and is
+# merged, which triggers `launcher-release`; a conflict or a failing test opens an issue instead.
+name: account-sync
+
+on:
+  schedule:
+    - cron: '30 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: account-sync
+  cancel-in-progress: false
+
+env:
+  HORIZON_TELEMETRY_URL: "off"
+  HORIZON_LAUNCHER_NO_SELF_UPDATE: "1"
+
+jobs:
+  sync:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: launcher
+
+      - name: Libraries GPUI links to
+        run: bash "$GITHUB_WORKSPACE/tools/ci/apt_install.sh" libxkbcommon-x11-dev libwayland-dev libx11-xcb-dev libfontconfig-dev libvulkan-dev libasound2-dev
+
+      - name: Merge the main repository's account fixes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ./tools/elyby/sync-upstream-account.sh \
+            --upstream-repo https://github.com/horizon-rust/horizon.git \
+            --upstream-ref main \
+            --branch upstream-account-sync \
+            --test \
+            --push origin \
+            --report account-sync-report.json
+
+      - name: Merge the tested branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          status=$(python3 -c 'import json; print(json.load(open("account-sync-report.json"))["status"])')
+          if [ "$status" != "synced" ]; then
+            echo "nothing to merge ($status)"
+            exit 0
+          fi
+          base="${{ github.event.repository.default_branch }}"
+          number=$(gh pr list --head upstream-account-sync --state open --json number --jq '.[0].number')
+          if [ -z "$number" ]; then
+            gh pr create --head upstream-account-sync --base "$base" \
+              --title "Sync the main repository's account fixes" \
+              --body "This PR was created by an AI agent (OpenHands) on behalf of the repository owner.
+
+          Merged account files from \`horizon-rust/horizon\`, with this fork's offline and Ely.by
+          changes kept as the base. Tests passed; merging starts a launcher release."
+            number=$(gh pr list --head upstream-account-sync --state open --json number --jq '.[0].number')
+          fi
+          gh pr merge "$number" --squash --delete-branch
+
+      - name: Upload the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: account-sync
+          path: account-sync-report.json
+          if-no-files-found: ignore
+
+      - name: Open an issue when the sync needs a person
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          body=$(cat <<'BODY'
+          This issue was created by an AI agent (OpenHands) on behalf of the repository owner.
+
+          The account sync from `horizon-rust/horizon` could not finish. Download the `account-sync`
+          artifact for the conflicting files, resolve them by hand (keeping the offline gate and the
+          Ely.by provider), and push. The installed launcher is unchanged until a release succeeds.
+          BODY
+          )
+          existing=$(gh issue list --state open --search 'Account sync needs attention in:title' \
+            --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh issue create --title "Account sync needs attention" --body "$body"
+          fi

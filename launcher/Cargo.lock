@@ -2641,6 +2641,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "horizon-addresses"
+version = "0.1.0"
+
+[[package]]
 name = "horizon-bench"
 version = "0.1.0"
 dependencies = [
@@ -2654,18 +2658,6 @@ name = "horizon-core"
 version = "0.1.0"
 dependencies = [
  "libm",
-]
-
-[[package]]
-name = "horizon-cosmetics"
-version = "0.1.0"
-dependencies = [
- "base64",
- "glam",
- "png 0.18.1",
- "serde",
- "serde_json",
- "ureq",
 ]
 
 [[package]]
@@ -2699,9 +2691,9 @@ dependencies = [
  "glam",
  "gpui-fast",
  "gpui-fast-platform",
+ "horizon-addresses",
  "horizon-bench",
  "horizon-core",
- "horizon-cosmetics",
  "horizon-friends",
  "horizon-mcp",
  "horizon-mod-api-gen",

@@ -14,6 +14,7 @@ mod crash_log;
 mod cull;
 mod datapacks_page;
 mod dev_options;
+mod discord;
 mod export_page;
 mod frame;
 mod game_tools;
@@ -56,7 +57,6 @@ mod native_log_page;
 mod new_instance;
 mod owner_page;
 mod packs_page;
-mod partner;
 mod perf;
 mod picture_cache;
 mod plate;
@@ -77,7 +77,6 @@ mod switch_page;
 mod theme;
 mod themes_page;
 mod titlebar;
-mod wardrobe_page;
 mod while_playing;
 mod worlds_page;
 
@@ -111,11 +110,6 @@ enum Page {
     /// Mods, resource packs and modpacks (imported ones and the browser's).
     Mods,
     Servers,
-    /// What the player wears (`wardrobe_page.rs`), with the cosmetics flag on.
-    Wardrobe,
-    /// Cosmetics to try on and buy (`wardrobe_page/shop.rs`), beside the Wardrobe and under the
-    /// same rule. A plain tab: no badge, and it never opens by itself.
-    Shop,
     Settings,
 }
 
@@ -129,8 +123,6 @@ impl Page {
         let page = match std::env::var("HORIZON_LAUNCHER_PAGE").as_deref() {
             Ok("mods" | "modpacks" | "resourcepacks" | "shaders" | "datapacks") => Page::Mods,
             Ok("servers") => Page::Servers,
-            Ok("wardrobe") if horizon_cosmetics::forced() => Page::Wardrobe,
-            Ok("shop") if horizon_cosmetics::forced() => Page::Shop,
             Ok("versions") => Page::Versions,
             Ok("settings") => Page::Settings,
             _ => Page::Play,
@@ -145,24 +137,19 @@ impl Page {
 
     /// Every page, with its name and icon: the top bar shows all but Settings, which has its
     /// own button.
-    const ALL: [(Page, &'static str, &'static str); 7] = [
+    const ALL: [(Page, &'static str, &'static str); 5] = [
         (Page::Play, "Home", "home"),
         (Page::Mods, "Mods", "package"),
         (Page::Servers, "Servers", "server"),
-        (Page::Wardrobe, "Wardrobe", "user"),
-        (Page::Shop, "Shop", "bag"),
         (Page::Versions, "Versions", "archive"),
         (Page::Settings, "Settings", "sliders"),
     ];
 
-    /// The pages the top bar shows: all but Settings, and the Wardrobe and the Shop only when
-    /// `wardrobe` (`Launcher::wardrobe_shown`).
-    fn in_top_bar(wardrobe: bool) -> impl Iterator<Item = (Page, &'static str, &'static str)> {
-        Self::ALL.into_iter().filter(move |(page, ..)| match page {
-            Page::Settings => false,
-            Page::Wardrobe | Page::Shop => wardrobe,
-            _ => true,
-        })
+    /// The pages the top bar shows: all but Settings.
+    fn in_top_bar() -> impl Iterator<Item = (Page, &'static str, &'static str)> {
+        Self::ALL
+            .into_iter()
+            .filter(|(page, ..)| *page != Page::Settings)
     }
 }
 
@@ -315,24 +302,12 @@ struct Launcher {
     menu_closed_at: Option<Point<Pixels>>,
     /// Settings > Account's skin panel for an offline name (`skin_page.rs`).
     skin: Option<skin_page::SkinPanel>,
-    /// The Wardrobe page's account and outfit (`wardrobe_page.rs`).
-    wardrobe: Option<wardrobe_page::Wardrobe>,
-    /// Name tag styles' marks; they outlive the account's `wardrobe`.
-    wardrobe_marks: wardrobe_page::Marks,
-    /// Ask the service again on the next draw of the Wardrobe (set by each visit).
-    wardrobe_reload: bool,
-    /// The Shop page's basket and choices (`wardrobe_page/shop.rs`).
-    shop: wardrobe_page::Shop,
-    /// The cosmetics service's last word on the founder set's window (`GET /v1/shop`): whether
-    /// the top bar has the Wardrobe page with cosmetics off (`wardrobe_shown`).
-    shop_status: Option<horizon_launcher::wardrobe::Claim>,
-    /// The selected account's own answer on it from its last Wardrobe visit, kept on disk (a
-    /// preview the service grants it, its claim).
-    shop_kept: Option<horizon_launcher::wardrobe::Claim>,
     /// Work the look out again on the next frame (a launcher theme put on or taken off).
     restyle: bool,
     /// Why the last picture for Home's background was refused.
     background_error: Option<String>,
+    /// A calm wallpaper is being looked for (`themes_page.rs`).
+    background_fetching: bool,
     /// Settings' data relocation confirmation and the worker's last result.
     location_target: Option<std::path::PathBuf>,
     location_error: Option<String>,
@@ -530,30 +505,6 @@ impl Launcher {
             }
         })
         .detach();
-        // Counts the time a partner banner is on screen, until it may be hidden.
-        cx.spawn(async move |this, cx| loop {
-            cx.background_executor()
-                .timer(Duration::from_secs(10))
-                .await;
-            let counting = this.update(cx, |this, cx| {
-                let s = &mut this.settings;
-                if s.partner_hidden || s.partner_seen_secs >= partner::SEEN_BEFORE_HIDE {
-                    return false;
-                }
-                // On screen on every page: the card in the sidebar, the banner on Servers.
-                s.partner_seen_secs += 10;
-                if s.partner_seen_secs % 60 == 0 || s.partner_seen_secs >= partner::SEEN_BEFORE_HIDE
-                {
-                    this.save_settings();
-                    cx.notify();
-                }
-                true
-            });
-            if !matches!(counting, Ok(true)) {
-                break;
-            }
-        })
-        .detach();
         let mut settings = Settings::load();
         i18n::set(settings.language());
         if settings.minecraft_dir.is_none() {
@@ -644,15 +595,11 @@ impl Launcher {
             look: horizon_theme::glass::Glass::default_look(),
             menu_closed_at: None,
             skin: None,
-            wardrobe: None,
-            wardrobe_marks: Default::default(),
-            wardrobe_reload: false,
-            shop: Default::default(),
-            shop_status: None,
-            shop_kept: None,
+
             // The first draw takes the launcher theme from Settings.
             restyle: true,
             background_error: None,
+            background_fetching: false,
             location_target: None,
             location_error: location_page::startup_error(),
             location_note: location_page::startup_note(),
@@ -801,7 +748,6 @@ impl Launcher {
         this.fetch_startup_releases();
         this.mods_auto_update();
         this.fetch_links();
-        this.watch_shop(cx);
         if home::getting_ready_preview() {
             this.preparing = true;
             this.play_when_prepared = this.selected().cloned();
@@ -821,15 +767,20 @@ impl Launcher {
         if std::env::var("HORIZON_LAUNCHER_PAGE").as_deref() == Ok("edit-instance") {
             this.open_instance_dialog(this.selected_instance().cloned());
         }
-        if cfg!(debug_assertions)
-            && matches!(
-                std::env::var("HORIZON_LAUNCHER_PAGE").as_deref(),
-                Ok("wardrobe" | "shop")
-            )
-        {
-            this.wardrobe_preview();
-        }
+        discord::start(this.settings.discord_presence());
+        this.update_presence();
         this
+    }
+
+    /// Discord Rich Presence: "In the launcher" while no game runs and the setting is on. A
+    /// running game reports its own presence (`horizon_client::discord_presence`).
+    fn update_presence(&self) {
+        let status = if self.settings.discord_presence() && self.client.is_none() {
+            discord::Status::Launcher
+        } else {
+            discord::Status::Off
+        };
+        discord::set(status);
     }
 
     /// Keeps the current choices in memory if writing fails; every page offers the same retry.
@@ -894,7 +845,6 @@ impl Launcher {
             self.load_auth_statuses(false);
         }
         self.load_profile_heads();
-        self.wardrobe_reload |= matches!(page, Page::Wardrobe | Page::Shop);
         if page != self.page {
             self.page = page;
             self.switches += 1;
@@ -1106,9 +1056,7 @@ impl Launcher {
         self.perf.tick();
         match self.bench.as_mut().map(|b| b.tick(&self.perf)) {
             Some(perf::Step::Go(page)) => {
-                let pages: Vec<Page> = (Page::ALL.iter().map(|p| p.0))
-                    .filter(|p| !matches!(p, Page::Wardrobe | Page::Shop) || self.wardrobe_shown())
-                    .collect();
+                let pages: Vec<Page> = Page::ALL.iter().map(|p| p.0).collect();
                 self.go(pages[page % pages.len()]);
                 changed = true;
             }
@@ -1602,8 +1550,7 @@ impl Launcher {
                         self.servers
                             .text(servers_page::Field::ElyEmail)
                             .set(String::new());
-                        self.ely_note =
-                            Some(format!("Signed in as {} with Ely.by.", account.name));
+                        self.ely_note = Some(format!("Signed in as {} with Ely.by.", account.name));
                     }
                     Err(e) => self.ely_note = Some(e),
                 }
@@ -1626,8 +1573,7 @@ impl Launcher {
                         };
                         cx.open_url(&url);
                     }
-                    self.ely_note =
-                        Some(format!("Open {verification_uri} and enter {user_code}."));
+                    self.ely_note = Some(format!("Open {verification_uri} and enter {user_code}."));
                     changed = true;
                 }
                 account::ElyBrowserState::Done(result) => {
@@ -1655,6 +1601,7 @@ impl Launcher {
         {
             self.check_updates();
         }
+        self.update_presence();
         if changed {
             cx.notify();
         }
@@ -2111,10 +2058,7 @@ impl Launcher {
             .value(servers_page::Field::ElyEmail)
             .trim()
             .to_string();
-        let password = self
-            .servers
-            .text(servers_page::Field::ElyPassword)
-            .take();
+        let password = self.servers.text(servers_page::Field::ElyPassword).take();
         if email.is_empty() || password.is_empty() {
             self.ely_note = Some(tr("Type your Ely.by email and password.").into());
             return;
@@ -2967,7 +2911,7 @@ impl Launcher {
             .flex_wrap()
             .items_center()
             .gap(px(4.));
-        for (page, label, _) in Page::in_top_bar(self.wardrobe_shown()) {
+        for (page, label, _) in Page::in_top_bar() {
             nav = nav.child(
                 shell::tab(format!("nav-{label}"), tr(label), self.page == page, &t).on_click(
                     cx.listener(move |this, _: &ClickEvent, _, cx| {
@@ -3099,7 +3043,6 @@ impl Launcher {
             },
         ));
         let items = self.instance_items(heading, cx);
-        let mut rows = items.len();
         let list = div()
             .flex()
             .flex_col()
@@ -3115,8 +3058,6 @@ impl Launcher {
         if !servers.is_empty() {
             list = list.child(heading(tr("SERVERS").into()));
         }
-        rows += servers.len();
-        let headings = 1 + usize::from(!servers.is_empty());
         for e in servers {
             let up = self.servers.is_up(&e.dir);
             let open = self.page == Page::Servers && self.servers.open.as_ref() == Some(&e.dir);
@@ -3262,34 +3203,6 @@ impl Launcher {
                 )
             }
             _ => {}
-        }
-        // Sculk's card above the links: seen without scrolling, on every page but Servers, which shows
-        // its wide banner. Tall where the sidebar has the height for it besides the wordmark, its rows
-        // (52 high each, under headings of 40) and the links, compact otherwise. After a while on
-        // screen a "Hide" beside its label puts it away for good.
-        if self.page != Page::Servers && !self.settings.partner_hidden {
-            let free = f32::from(window.viewport_size().height)
-                - theme::TOPBAR
-                - 40. * headings as f32
-                - 52. * rows as f32
-                - 110.;
-            let mut side = div().relative().mb(px(8.)).child(partner::card(
-                "partner-side",
-                theme::SIDEBAR - 20.,
-                free < partner::TALL_HEIGHT,
-                &t,
-            ));
-            if self.settings.partner_seen_secs >= partner::SEEN_BEFORE_HIDE {
-                let hide = partner::hide_button("partner-hide", &t).on_click(cx.listener(
-                    |this, _: &ClickEvent, _, cx| {
-                        this.settings.partner_hidden = true;
-                        this.save_settings();
-                        cx.notify();
-                    },
-                ));
-                side = side.child(hide);
-            }
-            foot = foot.child(side);
         }
         if !self.links.sponsor.is_empty() {
             foot = foot.child(link(
@@ -4008,6 +3921,14 @@ impl Launcher {
                 cx.notify();
             },
         ));
+        let discord = switch("discord-presence", self.settings.discord_presence(), &t).on_click(
+            cx.listener(|this, _: &ClickEvent, _, cx| {
+                this.settings.discord_presence = Some(!this.settings.discord_presence());
+                this.save_settings();
+                this.update_presence();
+                cx.notify();
+            }),
+        );
         // Linux: the launcher's entry in the applications menu (`horizon_launcher::desktop`).
         let menu_entry = switch("desktop-entry", self.settings.desktop_entry(), &t).on_click(
             cx.listener(|this, _: &ClickEvent, _, cx| {
@@ -4231,6 +4152,15 @@ impl Launcher {
                     .child(self.home_background_row(cx))
                     .child(self.language_row(cx))
                     .child(self.while_playing_row(n + 3, cx))
+                    .child(index_row(
+                        n + 3,
+                        tr("Discord Rich Presence"),
+                        Some(plain(
+                            "Shows \"In the launcher\" on your Discord profile. A running game shows what you play.",
+                        )),
+                        Some(discord.into_any_element()),
+                        &t,
+                    ))
                     .child(index_row(
                         n + 3,
                         tr("Show the opening"),
@@ -4587,11 +4517,16 @@ impl Launcher {
         let t = self.theme;
         let (mut rows, mut n) = self.microsoft_rows(cx, account::Provider::ElyBy);
         n += 1;
-        let add = button("ely-browser-add", "Sign in with Ely.by", Kind::Secondary, &t)
-            .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
-                this.ely_browser_start();
-                cx.notify();
-            }));
+        let add = button(
+            "ely-browser-add",
+            "Sign in with Ely.by",
+            Kind::Secondary,
+            &t,
+        )
+        .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
+            this.ely_browser_start();
+            cx.notify();
+        }));
         rows = rows.child(index_row(
             n,
             "Ely.by",
@@ -4629,26 +4564,36 @@ impl Launcher {
             let mut actions = div().flex().gap(px(4.));
             if plays {
                 actions = actions.child(
-                    button(format!("{prefix}-offline-{i}"), "Play offline", Kind::Ghost, &t).on_click(
-                        cx.listener(|this, _: &ClickEvent, _, cx| {
-                            let mut accounts = Accounts::load();
-                            accounts.selected = None;
-                            if accounts.save().is_ok() {
-                                this.accounts = accounts;
-                            }
-                            cx.notify();
-                        }),
-                    ),
+                    button(
+                        format!("{prefix}-offline-{i}"),
+                        "Play offline",
+                        Kind::Ghost,
+                        &t,
+                    )
+                    .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
+                        let mut accounts = Accounts::load();
+                        accounts.selected = None;
+                        if accounts.save().is_ok() {
+                            this.accounts = accounts;
+                        }
+                        cx.notify();
+                    })),
                 );
             } else {
                 let player = account::Player::account(&a);
                 actions = actions.child(
-                    button(format!("{prefix}-select-{i}"), "Play as", Kind::Secondary, &t).on_click(
-                        cx.listener(move |this, _: &ClickEvent, _, cx| {
+                    button(
+                        format!("{prefix}-select-{i}"),
+                        "Play as",
+                        Kind::Secondary,
+                        &t,
+                    )
+                    .on_click(cx.listener(
+                        move |this, _: &ClickEvent, _, cx| {
                             this.play_as(player.clone());
                             cx.notify();
-                        }),
-                    ),
+                        },
+                    )),
                 );
             }
             let sign_in_progress = self
@@ -4697,7 +4642,12 @@ impl Launcher {
                     cx.notify();
                 }))
             });
-            let sign_out = button(format!("{prefix}-sign-out-{i}"), "Sign out", Kind::Ghost, &t);
+            let sign_out = button(
+                format!("{prefix}-sign-out-{i}"),
+                "Sign out",
+                Kind::Ghost,
+                &t,
+            );
             actions = actions.child(if busy {
                 disabled(sign_out)
             } else {
@@ -5496,14 +5446,10 @@ impl Render for Launcher {
             Page::Versions => self.versions_page(cx),
             Page::Mods => self.mods_page(cx),
             Page::Servers => self.servers_page(cx),
-            Page::Wardrobe => self.wardrobe_page(cx),
-            Page::Shop => self.shop_page(cx),
             Page::Settings => self.settings_page(cx),
         };
         self.sky.free_replaced(window);
         self.pictures.free_retired(window);
-        self.wardrobe_marks.free_replaced(window);
-        self.shop.free_replaced(window);
         // The new page fades in and rises a few pixels, as the website's tabs do (`hzl-pop`).
         let content = div()
             .relative()
@@ -5839,6 +5785,7 @@ actions!(horizon_launcher, [Quit, CloseWindow]);
 /// that is running keeps running. Cmd+Q goes through here too.
 fn shut_down(cx: &mut App) {
     servers_page::stop_on_quit();
+    discord::stop();
     // A staged launcher update goes in once this process has exited.
     horizon_launcher::update_handoff::on_quit();
     cx.quit()

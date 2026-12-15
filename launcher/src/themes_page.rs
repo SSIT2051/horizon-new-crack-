@@ -601,6 +601,36 @@ impl Launcher {
         }
     }
 
+    /// Looks for a calm Minecraft landscape (or a peaceful picture) online and puts it behind
+    /// Home. Optional: only this button fetches anything.
+    fn find_wallpaper(&mut self, cx: &mut Context<Self>) {
+        if self.background_fetching {
+            return;
+        }
+        self.background_fetching = true;
+        self.background_error = None;
+        cx.notify();
+        let dir = backend::data_dir().join("wallpapers");
+        cx.spawn(async move |this, cx| {
+            let result = cx
+                .background_executor()
+                .spawn(async move { horizon_launcher::wallpaper::fetch(&dir) })
+                .await;
+            let _ = this.update(cx, |this, cx| {
+                this.background_fetching = false;
+                match result {
+                    Ok(path) => {
+                        this.take_background(&path);
+                        let _ = std::fs::remove_file(path);
+                    }
+                    Err(e) => this.background_error = Some(e),
+                }
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+
     pub(super) fn home_background_row(&self, cx: &mut Context<Self>) -> Div {
         let t = self.theme;
         let custom = self.home_background().is_some();
@@ -616,6 +646,13 @@ impl Launcher {
                 cx.notify();
             })),
         );
+        actions = actions.child(
+            button("background-find", "Find a wallpaper", Kind::Ghost, &t).on_click(cx.listener(
+                |this, _: &ClickEvent, _, cx| {
+                    this.find_wallpaper(cx);
+                },
+            )),
+        );
         if custom {
             actions = actions.child(
                 button("background-reset", "Landscape", Kind::Ghost, &t).on_click(cx.listener(
@@ -627,12 +664,14 @@ impl Launcher {
                 )),
             );
         }
-        let said = if custom {
-            tr("Your picture, behind Home, cropped to fill it.")
+        let said = if self.background_fetching {
+            tr("Looking for a calm picture…").to_string()
+        } else if custom {
+            tr("Your picture, behind Home, cropped to fill it.").to_string()
         } else {
-            tr("Horizon's landscape. Pick a PNG, JPEG or WebP picture of your own.")
+            tr("Horizon's landscape. Pick a PNG, JPEG or WebP picture of your own.").to_string()
         };
-        let detail = div().flex().flex_col().child(said.to_string()).children(
+        let detail = div().flex().flex_col().child(said).children(
             self.background_error
                 .clone()
                 .map(|e| div().text_color(t.danger).child(e)),

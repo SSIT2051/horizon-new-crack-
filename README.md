@@ -30,7 +30,10 @@
 - **No account is required.** Play starts the game offline under your own name, and everything works without one: mods, resource packs, shaders, instances, servers, friends. These builds have no Microsoft sign-in at all.
 - **Ely.by accounts work too.** Settings → Account → Ely.by signs in with an Ely.by email or username, or with **Sign in with browser** (OAuth 2.0 device code): Ely.by's own page opens, you confirm, and the launcher keeps and refreshes the token and starts the game with authlib-injector. Ely.by-enabled servers see your Ely.by profile. There is no Microsoft sign-in.
 - **No data collection.** The launcher sends no telemetry, and every game launch sets `HORIZON_TELEMETRY_URL=off`, so the game's telemetry and its "I'm playing" ping stay off.
-- **Wardrobe and Shop** show whenever cosmetics are on (the default); the Shop uses Horizon's cosmetics service.
+- **No Shop or Wardrobe.** The cosmetics shop and wardrobe pages are removed from this fork.
+- **No ads.** The Sculk partner banner is gone from the sidebar and the Servers page.
+- **Discord Rich Presence.** While the launcher is open, your Discord profile says "In the launcher"; Settings → Launcher turns it off. A running game shows what you play.
+- **A wallpaper in one click.** Settings → Appearance → Home background → **Find a wallpaper** fetches a calm Minecraft landscape (or a peaceful picture) and puts it behind Home. Choose your own picture as before.
 - **Your own skin and cape.** Pick a skin PNG (classic or slim arms) and a cape PNG in Settings → Account: you wear them in single player and on servers that send no skin of their own.
 - **You can pick your own jar.** "Choose jar…" takes a `26.3.jar` from anywhere: TLauncher, your Downloads folder, a USB stick. Without a choice, the launcher finds it by itself in the folders of the official launcher, TLauncher, Prism, MultiMC, Modrinth, AstralRinth, ATLauncher, GDLauncher, Dawn and SKLauncher.
 - **Launcher updates come from this repository.** `update-horizon` and the in-app Update button download the latest launcher release from `SSIT2051/horizon-new-crack-` and check its `SHA256SUMS`. An upstream launcher update can't bring the Microsoft account gate back.
@@ -154,7 +157,7 @@ GitHub Actions builds Windows, Linux and macOS (Apple Silicon and Intel):
 
 - A `launcher@1.4.6` tag: the launcher, with the Windows installer and the install scripts. It becomes the repository's latest release.
 - The game is installed straight from Horizon's Nightly (`horizon-rust/horizon`), so a new game or Minecraft version arrives without a launcher release.
-- The daily `upstream-sync` workflow merges the launcher upstream, runs the launcher tests, pushes the default branch, tags the next launcher release and starts its build. Your Ely.by and offline changes travel with the fork through the merge.
+- The `launcher-release` workflow runs the launcher tests on every push that changes `launcher/`, tags the next `launcher@X.Y.Z` release and starts its build. There is no automatic merge from the community launcher fork: this repository's launcher is the source, so its offline, Ely.by, no-Shop/Wardrobe, no-ads, Discord Rich Presence and wallpaper changes cannot be overwritten.
 
 Launcher releases are signed when `RELEASE_SIGNING_KEY` is set. Without it they carry a plain `SHA256SUMS`; both `update-horizon` and the in-app updater check that file. Game Nightlies are always Horizon's signed builds.
 
@@ -197,7 +200,10 @@ The game and nearly all of the code are [Horizon](https://github.com/horizon-rus
 - **Аккаунт не нужен.** «Играть» запускает игру офлайн под вашим ником, и без аккаунта работает всё: моды, ресурс-паки, шейдеры, сборки, серверы, друзья. Входа через Microsoft в этих сборках нет вообще.
 - **Аккаунты Ely.by тоже работают.** «Настройки → Аккаунт → Ely.by» — вход по email или нику Ely.by либо кнопкой **«Войти через браузер»** (OAuth 2.0 device code): открывается страница Ely.by, вы подтверждаете вход, а лаунчер хранит и обновляет токен и запускает игру с authlib-injector. Серверы с Ely.by видят ваш профиль. Входа через Microsoft нет.
 - **Никакого сбора данных.** Лаунчер ничего не отправляет, а игра запускается с `HORIZON_TELEMETRY_URL=off`, поэтому телеметрия и пинг «I'm playing» тоже выключены.
-- **Гардероб и магазин** показываются, когда косметика включена (по умолчанию); магазин использует сервис косметики Horizon.
+- **Без магазина и гардероба.** Страницы магазина косметики и гардероба удалены из этого форка.
+- **Без рекламы.** Баннер партнёра Sculk убран из боковой панели и со страницы серверов.
+- **Discord Rich Presence.** Пока лаунчер открыт, в профиле Discord написано «In the launcher»; выключается в «Настройки → Лаунчер». Запущенная игра показывает, во что вы играете.
+- **Обои в один клик.** «Настройки → Внешний вид → Фон главной → **Найти обои**» скачивает спокойный пейзаж Minecraft (или мирную картинку) и ставит его на главную. Свою картинку тоже можно выбрать, как раньше.
 - **Свой скин и плащ.** PNG скина (обычные или тонкие руки) и PNG плаща выбираются в «Настройки → Аккаунт»: они видны на вас в одиночной игре и на серверах, которые не дают свой скин.
 - **Можно выбрать свой jar.** Кнопка «Выбрать jar…» берёт файл `26.3.jar` откуда угодно: из TLauncher, папки «Загрузки» или с флешки. Без выбора лаунчер сам ищет его в папках официального лаунчера, TLauncher, Prism, MultiMC, Modrinth, AstralRinth, ATLauncher, GDLauncher, Dawn и SKLauncher.
 - **Обновления лаунчера — из этого репозитория.** `update-horizon` и кнопка обновления в приложении скачивают последний релиз лаунчера `SSIT2051/horizon-new-crack-` и проверяют `SHA256SUMS`. Обновление из upstream не вернёт обязательный вход Microsoft.
@@ -321,7 +327,7 @@ GitHub Actions собирает Windows, Linux и macOS (Apple Silicon и Intel)
 
 - Тег `launcher@1.4.6` — лаунчер, с установщиком для Windows и скриптами установки. Становится последним релизом репозитория.
 - Игра ставится напрямую из Nightly Horizon (`horizon-rust/horizon`), поэтому новая версия игры или Minecraft приходит без релиза лаунчера.
-- Ежедневный workflow `upstream-sync` сливает обновления лаунчера, запускает тесты, пушит ветку по умолчанию, ставит следующий тег лаунчера и запускает его сборку. Патчи Ely.by и офлайн-режима остаются в форке и проходят через merge.
+- Workflow `launcher-release` запускает тесты лаунчера при каждом пуше, меняющем `launcher/`, ставит следующий тег `launcher@X.Y.Z` и запускает сборку. Автоматического слияния с форком сообщества больше нет: лаунчер этого репозитория — источник, поэтому его изменения (офлайн, Ely.by, без магазина/гардероба, без рекламы, Discord Rich Presence и обои) не могут быть перезаписаны.
 
 Релизы лаунчера подписываются при секрете `RELEASE_SIGNING_KEY`. Без него они несут обычный `SHA256SUMS`; `update-horizon` и встроенное обновление проверяют этот файл. Nightly игры всегда подписаны Horizon.
 

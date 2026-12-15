@@ -6,5 +6,6 @@
   "desktop_entry": true,
   "appearance": "Dark",
   "performance": false,
-  "mods_auto_update": true
+  "mods_auto_update": true,
+  "discord_presence": true
 }

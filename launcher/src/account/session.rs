@@ -148,17 +148,19 @@ pub(super) fn lock_within(
             None => std::thread::sleep(Duration::from_millis(50)),
         }
     };
-    let failed = "Account operation failed. Restart the launcher.";
     let mut process = None;
     match deadline {
-        None => process = Some(store.operations().lock().map_err(|_| failed)?),
+        None => process = Some(store.operations().lock().unwrap_or_else(|e| e.into_inner())),
         Some(_) => wait(&mut || match store.operations().try_lock() {
             Ok(guard) => {
                 process = Some(guard);
                 Ok(Some(()))
             }
             Err(std::sync::TryLockError::WouldBlock) => Ok(None),
-            Err(std::sync::TryLockError::Poisoned(_)) => Err(failed.into()),
+            Err(std::sync::TryLockError::Poisoned(poisoned)) => {
+                process = Some(poisoned.into_inner());
+                Ok(Some(()))
+            }
         })?,
     }
     let file = store
@@ -309,10 +311,7 @@ pub(super) fn refresh_account(
                     }
                     (Status::from_secrets_for(account.provider, Some(&s)), s)
                 }
-                Check::DoesNot(s) => (
-                    Status::from_secrets_for(account.provider, Some(&s)),
-                    s,
-                ),
+                Check::DoesNot(s) => (Status::from_secrets_for(account.provider, Some(&s)), s),
                 Check::NoAnswer(e, s) => {
                     let mut status = Status::from_secrets_for(account.provider, Some(&s));
                     if !s.sign_in_required {

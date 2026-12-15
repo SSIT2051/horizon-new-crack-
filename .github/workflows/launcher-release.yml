@@ -1,0 +1,93 @@
+# Builds and publishes this fork's launcher whenever its code changes, so every patch (offline
+# accounts, Ely.by, no Shop/Wardrobe, no ads, Discord Rich Presence, the wallpaper button) reaches
+# installed launchers through their own updater. The game itself still comes from
+# horizon-rust/horizon at run time (`backend::GAME_REPO`), so a new Minecraft/Horizon build needs
+# no launcher release.
+name: launcher-release
+
+on:
+  push:
+    branches: [main, elyby-auth]
+    paths:
+      - 'launcher/**'
+      - 'fork-settings.json'
+      - '.github/workflows/launcher-release.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: launcher-release
+  cancel-in-progress: false
+
+env:
+  HORIZON_TELEMETRY_URL: "off"
+  HORIZON_LAUNCHER_NO_SELF_UPDATE: "1"
+
+jobs:
+  release:
+    # A tag this workflow pushes must not start it again.
+    if: "!startsWith(github.event.head_commit.message, 'launcher release')"
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: launcher
+
+      - name: Libraries GPUI links to
+        run: bash "$GITHUB_WORKSPACE/tools/ci/apt_install.sh" libxkbcommon-x11-dev libwayland-dev libx11-xcb-dev libfontconfig-dev libvulkan-dev libasound2-dev
+
+      - name: Test the launcher
+        working-directory: launcher
+        run: cargo test --release --locked
+
+      - name: Tag the next launcher version and start its build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' launcher/Cargo.toml | head -1)
+          IFS=. read -r major minor patch <<< "$version"
+          next="$major.$minor.$((patch + 1))"
+          tag="launcher@$next"
+          while git ls-remote --exit-code --tags origin "$tag" >/dev/null 2>&1; do
+            patch=$((patch + 1))
+            next="$major.$minor.$patch"
+            tag="launcher@$next"
+          done
+          git -c user.name="openhands" -c user.email="openhands@all-hands.dev" \
+            tag -a "$tag" -m "Horizon Offline Launcher $next"
+          git push origin "$tag"
+          # A tag pushed with GITHUB_TOKEN does not start another workflow, so ask for it.
+          gh workflow run launcher.yml --repo "$GITHUB_REPOSITORY" --ref "$tag"
+          echo "Started $tag" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open an issue when a release could not start
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          body=$(cat <<'BODY'
+          This issue was created by an AI agent (OpenHands) on behalf of the repository owner.
+
+          The automatic launcher release could not finish. The installed launcher keeps its
+          current version; check the failed run, fix the build or test, and push again. The next
+          push to `launcher/` retries.
+          BODY
+          )
+          existing=$(gh issue list --state open --search 'Launcher release needs attention in:title' \
+            --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh issue create --title "Launcher release needs attention" --body "$body"
+          fi

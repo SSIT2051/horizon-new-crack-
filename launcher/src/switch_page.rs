@@ -46,13 +46,7 @@ impl Launcher {
             .accounts
             .accounts
             .iter()
-            .map(|a| {
-                (
-                    Player::account(a),
-                    a.name.clone(),
-                    tr(a.provider.label()),
-                )
-            })
+            .map(|a| (Player::account(a), a.name.clone(), tr(a.provider.label())))
             .collect();
         out.extend(
             self.accounts

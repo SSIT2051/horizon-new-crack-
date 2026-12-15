@@ -1,7 +1,22 @@
 # Ely.by and upstream account patches
 
 This directory keeps the account work separate from the fork so it can be replayed and kept in
-sync with `https://gitlab.com/horizon-rust/horizon`.
+sync with the main repository, `https://github.com/horizon-rust/horizon` (its GitLab mirror is
+`https://gitlab.com/horizon-rust/horizon`).
+
+## Automation
+
+`.github/workflows/account-sync.yml` runs daily (and on demand):
+
+1. `sync-upstream-account.sh` fetches the main repository's `launcher/src/account.rs`,
+   `account/session.rs` and `java_launch.rs`, and three-way merges them into this fork with the
+   fork's files as "ours", so the offline gate and the Ely.by provider survive.
+2. `cargo test --locked` runs in `launcher/`.
+3. A clean, tested merge is pushed as `upstream-account-sync`, opened as a pull request and
+   merged. The merge triggers `launcher-release`, which tags and builds the next launcher.
+4. A conflict or a failing test opens an issue with the artifact; nothing is merged.
+
+The main repository is only read; the fork is where the patches live.
 
 ## Patches
 
@@ -113,11 +128,15 @@ the release. The curl updater follows `releases/latest`, so the next timer run i
 in-app **Update** button reads the same release list and installs the same patched build.
 
 The first sync connected the fork's snapshot history to upstream commit `280c0ed`
-(`patches/fork-base/COMMIT`). Every later run is an ordinary merge, so the Ely.by and offline
-changes stay in the fork while upstream launcher changes arrive.
+(`patches/fork-base/COMMIT`). Every later run is an ordinary merge, so the fork's changes stay
+while upstream launcher changes arrive: offline play, Ely.by sign-in, no Shop or Wardrobe, and
+Discord Rich Presence. The release built from that merge is already the patched launcher; the
+in-app **Update** button and `update-horizon` install it without patching anything on the
+player's computer.
 
-Game versions are separate: the launcher reads `horizon-rust/horizon`'s Nightlies directly and
-checks Horizon's signatures. A new game build does not need a launcher release.
+Game versions are separate: the launcher reads `horizon-rust/horizon`'s releases and Nightlies
+directly and checks Horizon's signatures. A new game build, stable or nightly, does not need a
+launcher release.
 
 If `RELEASE_SIGNING_KEY` is set in the repository, launcher releases are signed as before. If it
 is not set, they are published unsigned with a plain `SHA256SUMS`; both the curl updater and the

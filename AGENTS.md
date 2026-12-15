@@ -18,18 +18,29 @@ This is **Horizon Offline Launcher** (`SSIT2051/horizon-new-crack-`), a fork of
   with its own key when `RELEASE_SIGNING_KEY` is set. The launcher updates itself unless
   `HORIZON_LAUNCHER_NO_SELF_UPDATE=1`.
 - Game updates come straight from Horizon (`backend::GAME_REPO`, `horizon-rust/horizon`): the
-  launcher reads that repository's Nightly list, trusts Horizon's release keys in
-  `crates/horizon-release-sign/release-keys.txt`, and downloads Horizon's signed Nightly. A new
-  Minecraft/Horizon build therefore arrives without a launcher release.
+  launcher reads that repository's releases and Nightly list, trusts Horizon's release keys in
+  `crates/horizon-release-sign/release-keys.txt`, and downloads Horizon's signed build. A new
+  Minecraft/Horizon build, stable or nightly, therefore arrives without a launcher release.
+- No Shop or Wardrobe: the launcher has no `shop.rs`, `wardrobe.rs` or `wardrobe_page/`, no
+  `Page::Shop`/`Page::Wardrobe`, and no `horizon-cosmetics` dependency. Discord Rich Presence is
+  `launcher/src/discord.rs`, on by default (`Settings::discord_presence`); it shows "In the
+  launcher" and clears while a game runs so the game's own presence shows.
+- Offline and Ely.by are patches: `patches/elyby-account.patch` records them, and
+  `.github/workflows/account-sync.yml` merges the main repository's account files
+  (`horizon-rust/horizon`) into the fork daily with `tools/elyby/sync-upstream-account.sh`, tests
+  the result, and merges it; a conflict or failing test opens an issue. The main repository is
+  never modified.
 - Releases: a `launcher@X.Y.Z` tag runs `.github/workflows/launcher.yml` (the launcher, GitHub's
   "latest" release, with the Windows installer `Horizon-Offline-Launcher-Setup.exe` from
-  `packaging/windows/setup.iss`, install.ps1 and install.sh). `.github/workflows/upstream-sync.yml`
-  merges the launcher upstream (`gerdaroot/Horizon-Offline-Launcher`, base
-  `patches/fork-base/COMMIT`) into this fork, runs `cargo test --release --locked` in `launcher/`,
-  pushes the default branch, tags the next `launcher@X.Y.Z` and dispatches that release build. The
-  game is not rebuilt here. Old fork releases `vX.Y.Z[.R]` stay: the fourth number is a fork revision
-  (`backend::release_order`). Native mods take sources and commits from this fork, else from upstream
-  (`native_mods::either_repo`, `backend::UPSTREAM_REPO`).
+  `packaging/windows/setup.iss`, install.ps1 and install.sh). `.github/workflows/launcher-release.yml`
+  runs `cargo test --release --locked` in `launcher/` on every push that changes `launcher/`, tags
+  the next `launcher@X.Y.Z` and dispatches that release build. The community launcher fork
+  (`gerdaroot/Horizon-Offline-Launcher`) is no longer merged automatically: this fork's launcher is
+  the source, so a community update cannot overwrite the offline, Ely.by, no-Shop/Wardrobe, no-ads,
+  Discord Rich Presence or wallpaper changes. The game is not rebuilt here. Old fork releases
+  `vX.Y.Z[.R]` stay: the fourth number is a fork revision (`backend::release_order`). Native mods
+  take sources and commits from this fork, else from upstream (`native_mods::either_repo`,
+  `backend::UPSTREAM_REPO`).
 - The protocol reads a compressed packet like vanilla's Inflater: exactly the declared size, without
   needing the stream's end (`horizon-protocol` frame.rs, `Inflater::inflate`).
 - Horizon's GitHub mirror serves upstream's repository only (`github::mirror_url_with`).

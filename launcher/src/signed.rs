@@ -88,9 +88,7 @@ pub fn digest_allow_unsigned_in(
         .into_iter()
         .find(|(name, _)| name == asset)
         .map(|(_, hex)| hex)
-        .ok_or_else(|| {
-            format!("{asset} is not in {tag}'s {SUMS}, so it was not installed.")
-        })
+        .ok_or_else(|| format!("{asset} is not in {tag}'s {SUMS}, so it was not installed."))
 }
 
 /// The signed SHA-256 of `asset` in the Nightly published under `tag` (`nightly`, or a dated
