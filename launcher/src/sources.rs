@@ -418,6 +418,32 @@ pub fn resolve(
     Ok(Resolved::Folder(linked.to_path_buf()))
 }
 
+/// The version a jar says it is: the `version.json` inside it, else the JSON beside it.
+fn jar_says(jar: &Path) -> Option<String> {
+    let id = |text: &str| {
+        serde_json::from_str::<serde_json::Value>(text)
+            .ok()?
+            .get("id")?
+            .as_str()
+            .map(str::to_owned)
+    };
+    if let Ok(file) = std::fs::File::open(jar) {
+        if let Ok(mut zip) = zip::ZipArchive::new(file) {
+            if let Ok(mut entry) = zip.by_name("version.json") {
+                let mut text = String::new();
+                if std::io::Read::read_to_string(&mut entry, &mut text).is_ok() {
+                    if let Some(id) = id(&text) {
+                        return Some(id);
+                    }
+                }
+            }
+        }
+    }
+    std::fs::read_to_string(jar.with_extension("json"))
+        .ok()
+        .and_then(|text| id(&text))
+}
+
 /// A client jar the player picked themselves, wherever it is: checked against the pin, then
 /// linked into the official layout with the `libraries` and `assets` of the launcher folder it
 /// sits in (the closest folder above that has them, up to Prism's and ATLauncher's
@@ -437,9 +463,19 @@ pub fn from_jar(
         return Err(format!("{}: the file doesn't exist", jar.display()));
     }
     if sha1_file(jar).as_ref() != Some(&pins.client_sha1) {
-        return Err(format!(
-            "{} is not the Minecraft {v} release client jar. Pick the {v}.jar your launcher \
-             downloaded (versions/{v}/{v}.jar in its folder): Horizon is made for {v} only.",
+        // This fork: a jar the player built or a cracked one is not the release's sha1, but it
+        // still says which version it is. Use it when that is the version Horizon targets; the
+        // exporters check the data they read.
+        if jar_says(jar).as_deref() != Some(v.as_str()) {
+            return Err(format!(
+                "{} is not the Minecraft {v} release client jar. Pick the {v}.jar your launcher \
+                 downloaded (versions/{v}/{v}.jar in its folder): Horizon is made for {v} only.",
+                jar.display()
+            ));
+        }
+        log(format!(
+            "{} is not the pinned {v} client jar (its sha1 differs); its version.json says {v}, \
+             so using it.",
             jar.display()
         ));
     }

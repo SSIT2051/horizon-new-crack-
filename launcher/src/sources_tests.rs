@@ -120,6 +120,27 @@ fn assert_linked(linked: &Path, base: &Path, jar: &str) {
     assert!(linked.join("assets/indexes/30.json").is_file());
 }
 
+/// A jar that is not the release's sha1 is still used when its version JSON says the version
+/// Horizon targets: the fork's players may build or crack their own client.
+#[test]
+fn a_jar_that_says_26_3_is_used_even_with_a_different_sha1() {
+    let s = Scratch::new("cracked");
+    let fetch = |_: &str| Ok(MANIFEST.to_vec());
+    let linked = s.0.join("linked");
+    let jar = s.write("Downloads/cracked.jar", b"cracked 26.3 client");
+    s.write("Downloads/cracked.json", br#"{"id": "26.3"}"#);
+    let said = Mutex::new(Vec::new());
+    let log = |line: String| said.lock().unwrap().push(line);
+    from_jar(&jar, &pins(), &linked, &[], &fetch, &log).unwrap();
+    assert!(
+        said.lock()
+            .unwrap()
+            .iter()
+            .any(|l| l.contains("sha1 differs")),
+        "{said:?}"
+    );
+}
+
 /// Folders whose names cmd would read as its own syntax unquoted are still linked (Windows makes
 /// a junction through `mklink /J`; a name without spaces isn't quoted by itself).
 #[test]
