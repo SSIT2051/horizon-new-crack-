@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "Masuk kembali sebagai {name}",
   "Signed in as {name}.": "Masuk sebagai {name}.",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "Halaman Microsoft sendiri terbuka di browser-mu. Horizon tidak pernah melihat kata sandimu.",
-  "Play online with your Microsoft account": "Main online dengan akun Microsoft-mu"
+  "Play online with your Microsoft account": "Main online dengan akun Microsoft-mu",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

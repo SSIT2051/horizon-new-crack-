@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "Erneut als {name} anmelden",
   "Signed in as {name}.": "Signed in as {name}.",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "Microsofts eigene Seite öffnet sich in deinem Browser. Horizon sieht dein Passwort nie.",
-  "Play online with your Microsoft account": "Mit deinem Microsoft-Konto online spielen"
+  "Play online with your Microsoft account": "Mit deinem Microsoft-Konto online spielen",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

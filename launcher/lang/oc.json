@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "Connectatz-vos tornarmai coma {name}",
   "Signed in as {name}.": "Connectat coma {name}.",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "La pagina pròpria de Microsoft se dobrís dins vòstre navigador. Horizon vei pas jamai vòstre senhal.",
-  "Play online with your Microsoft account": "Jugar en linha amb vòstre compte Microsoft"
+  "Play online with your Microsoft account": "Jugar en linha amb vòstre compte Microsoft",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

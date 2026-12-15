@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "Đăng nhập lại với tên {name}",
   "Signed in as {name}.": "Đăng nhập là {name}.",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "Trang của chính Microsoft mở trong trình duyệt của bạn. Horizon không bao giờ thấy mật khẩu của bạn.",
-  "Play online with your Microsoft account": "Chơi trực tuyến bằng tài khoản Microsoft của bạn"
+  "Play online with your Microsoft account": "Chơi trực tuyến bằng tài khoản Microsoft của bạn",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "{name} として再度サインイン",
   "Signed in as {name}.": "{name} としてサインインしました。",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "Microsoft 自身のページがブラウザで開きます。Horizon がパスワードを見ることはありません。",
-  "Play online with your Microsoft account": "Microsoft アカウントでオンラインプレイ"
+  "Play online with your Microsoft account": "Microsoft アカウントでオンラインプレイ",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

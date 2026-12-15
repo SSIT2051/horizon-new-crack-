@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "Mar kale u soo gal sida {name}",
   "Signed in as {name}.": "Loo soo galay sidii {name}.",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "Bogga Microsoft ayaa ka furan biraawsarkaaga. Horizon waligiis ma arko eraygaaga sirta ah",
-  "Play online with your Microsoft account": "Ku ciyaar khadka tooska ah akoonkaaga Microsoft"
+  "Play online with your Microsoft account": "Ku ciyaar khadka tooska ah akoonkaaga Microsoft",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

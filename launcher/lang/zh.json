@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "重新以 {name} 登录",
   "Signed in as {name}.": "已以 {name} 身份登录。",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "Microsoft 自己的页面会在浏览器中打开。Horizon 永远看不到你的密码。",
-  "Play online with your Microsoft account": "用 Microsoft 账户在线游玩"
+  "Play online with your Microsoft account": "用 Microsoft 账户在线游玩",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

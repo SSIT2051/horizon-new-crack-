@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "Mewngofnodwch eto fel {name}",
   "Signed in as {name}.": "Wedi mewngofnodi fel {name}.",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "Mae tudalen Microsoft ei hun yn agor yn eich porwr. Nid yw Horizon byth yn gweld eich cyfrinair.",
-  "Play online with your Microsoft account": "Chwarae ar-lein gyda'ch cyfrif Microsoft"
+  "Play online with your Microsoft account": "Chwarae ar-lein gyda'ch cyfrif Microsoft",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

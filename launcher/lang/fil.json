@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "Mag-sign in muli bilang {name}",
   "Signed in as {name}.": "Naka-sign in bilang {name}.",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "Ang sariling pahina ng Microsoft ay bubukas sa iyong browser. Hindi kailanman nakikita ni Horizon ang iyong password.",
-  "Play online with your Microsoft account": "Maglaro online gamit ang iyong Microsoft account"
+  "Play online with your Microsoft account": "Maglaro online gamit ang iyong Microsoft account",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

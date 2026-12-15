@@ -2135,12 +2135,25 @@ fn download_for_owner(
     let mut accounts = account::Accounts::load();
     // The strict gate, never `launch_for_game`: the developer option that lets offline names
     // play without an owner must not download the game for them.
+    let store = account::store();
     let pass = account::launch(
         &account::Endpoints::live(),
         account::client_id().as_deref(),
-        account::store(),
+        store,
         &mut accounts,
     );
+    // One verified owner covers downloads for any account or offline name that plays: the
+    // selected account may be Ely.by, or its keychain unread, while another owns the game.
+    let pass = match pass {
+        Ok(pass) if pass.owner.is_none() => match accounts.owner(store) {
+            Some((owner, secrets)) => Ok(account::Launch {
+                owner: Some((owner, secrets)),
+                ..pass
+            }),
+            None => Ok(pass),
+        },
+        pass => pass,
+    };
     if let Err(e) = accounts.save() {
         log(format!("Horizon: the accounts are not saved: {e}"));
     }

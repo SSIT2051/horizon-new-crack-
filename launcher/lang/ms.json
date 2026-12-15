@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "Log masuk semula sebagai {name}",
   "Signed in as {name}.": "Log masuk sebagai {name}.",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "Halaman Microsoft sendiri dibuka dalam penyemak imbas anda. Horizon tidak pernah melihat kata laluan anda.",
-  "Play online with your Microsoft account": "Main dalam talian dengan akaun Microsoft anda"
+  "Play online with your Microsoft account": "Main dalam talian dengan akaun Microsoft anda",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

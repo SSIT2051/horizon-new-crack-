@@ -780,7 +780,17 @@ impl Launcher {
         } else {
             discord::Status::Off
         };
-        discord::set(status);
+        let account = (status == discord::Status::Launcher)
+            .then(|| {
+                self.accounts.playing_name().or_else(|| {
+                    player_name(
+                        &std::fs::read_to_string(backend::game_home().join("horizon-player.txt"))
+                            .ok()?,
+                    )
+                })
+            })
+            .flatten();
+        discord::set_account(status, account);
     }
 
     /// Keeps the current choices in memory if writing fails; every page offers the same retry.

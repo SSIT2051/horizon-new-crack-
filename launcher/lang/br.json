@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "En em lugañ en-dro evel {name}",
   "Signed in as {name}.": "Kevreet evel {name}.",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "Pajenn Microsoft e-unan a zigor en ho merdeer. Horizon ne wel ket ho ker-tremen morse.",
-  "Play online with your Microsoft account": "C'hoari enlinenn gant ho kont Microsoft"
+  "Play online with your Microsoft account": "C'hoari enlinenn gant ho kont Microsoft",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "Loga sisa fas {name}",
   "Signed in as {name}.": "Sisaloggen {name}.",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "Microsoft iežas siidu rahppo neahttasiiddus. Horizon ii goassege oainne du beassansáni.",
-  "Play online with your Microsoft account": "Speallat neahtas iežat Microsoft-kontuin"
+  "Play online with your Microsoft account": "Speallat neahtas iežat Microsoft-kontuin",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

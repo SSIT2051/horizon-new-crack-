@@ -2414,12 +2414,40 @@ impl Accounts {
             .any(|a| secrets_in(store, &a.uuid).is_some_and(|s| s.owns))
     }
 
+    /// The account that owned the game at its last check, the selected one first, with its
+    /// secrets: a verified owner covers downloads even when another account or an offline name
+    /// plays.
+    pub fn owner(&self, store: &dyn SecretStore) -> Option<(Account, Secrets)> {
+        self.selected()
+            .into_iter()
+            .chain(self.accounts.iter().filter(|a| Some(*a) != self.selected()))
+            .find_map(|a| {
+                secrets_in(store, &a.uuid)
+                    .filter(|s| s.owns)
+                    .map(|s| (a.clone(), s))
+            })
+    }
+
     /// Who plays now.
     pub fn player(&self) -> Player {
         match (self.selected(), &self.offline_selected) {
             (Some(a), _) => Player::account(a),
             (None, Some(name)) => Player::Offline(name.clone()),
             (None, None) => Player::GameName,
+        }
+    }
+
+    /// The name of the account or offline name that plays now, when one is chosen (the game's own
+    /// name otherwise).
+    pub fn playing_name(&self) -> Option<String> {
+        match self.player() {
+            Player::Microsoft(uuid) | Player::ElyBy(uuid) => self
+                .accounts
+                .iter()
+                .find(|a| a.uuid == uuid)
+                .map(|a| a.name.clone()),
+            Player::Offline(name) => Some(name),
+            Player::GameName => None,
         }
     }
 
@@ -2747,6 +2775,10 @@ pub fn launch_for_game(
                 .is_some_and(|s| s.owns));
     if owns {
         Ok(pass)
+    } else if GATE_OPEN {
+        // A signed-in account that doesn't own the game (Ely.by, or a Microsoft account whose
+        // check failed) still starts it offline: this fork never asks for an owner to play.
+        Ok(Launch::default())
     } else {
         // Why that account can't play (it doesn't own the game, signed out, an unread keyring).
         Err(NoOwner {

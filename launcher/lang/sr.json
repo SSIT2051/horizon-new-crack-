@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "Пријавите се поново као {name}",
   "Signed in as {name}.": "Пријављен као {name}.",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "Microsoft-ова страница се отвара у вашем прегледачу. Horizon никада не види вашу лозинку.",
-  "Play online with your Microsoft account": "Играјте онлајн са својим Microsoft налогом"
+  "Play online with your Microsoft account": "Играјте онлајн са својим Microsoft налогом",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

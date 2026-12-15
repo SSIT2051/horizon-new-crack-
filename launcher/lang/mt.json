@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "Idħol mill-ġdid bħala {name}",
   "Signed in as {name}.": "Iffirmat bħala {name}.",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "Il-paġna ta' Microsoft stess tiftaħ fil-browser tiegħek. Horizon qatt ma jara l-password tiegħek.",
-  "Play online with your Microsoft account": "Ilgħab online bil-kont tiegħek Microsoft"
+  "Play online with your Microsoft account": "Ilgħab online bil-kont tiegħek Microsoft",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

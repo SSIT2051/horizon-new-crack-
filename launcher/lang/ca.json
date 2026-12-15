@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "Torna a iniciar la sessió com a {name}",
   "Signed in as {name}.": "S'ha iniciat la sessió com a {name}.",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "La pàgina de Microsoft s'obre al navegador. Horizon no veu mai la teva contrasenya.",
-  "Play online with your Microsoft account": "Juga en línia amb el teu compte de Microsoft"
+  "Play online with your Microsoft account": "Juga en línia amb el teu compte de Microsoft",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

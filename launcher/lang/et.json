@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "Logige uuesti sisse kasutajana {name}",
   "Signed in as {name}.": "Sisse logitud kui {name}.",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "Microsofti enda leht avaneb teie brauseris. Horizon ei näe kunagi teie parooli.",
-  "Play online with your Microsoft account": "Mängige võrgus oma Microsofti kontoga"
+  "Play online with your Microsoft account": "Mängige võrgus oma Microsofti kontoga",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

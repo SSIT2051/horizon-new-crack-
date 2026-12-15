@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "ເຂົ້າສູ່ລະບົບອີກຄັ້ງເປັນ {name}",
   "Signed in as {name}.": "ເຂົ້າສູ່ລະບົບເປັນ {name}.",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "ຫນ້າ Microsoft ຂອງຕົນເອງເປີດຢູ່ໃນຕົວທ່ອງເວັບຂອງທ່ານ. Horizon ບໍ່ເຄີຍເຫັນລະຫັດຜ່ານຂອງເຈົ້າ.",
-  "Play online with your Microsoft account": "ຫຼິ້ນອອນໄລນ໌ດ້ວຍບັນຊີ Microsoft ຂອງທ່ານ"
+  "Play online with your Microsoft account": "ຫຼິ້ນອອນໄລນ໌ດ້ວຍບັນຊີ Microsoft ຂອງທ່ານ",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

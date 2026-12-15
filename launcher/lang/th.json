@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "ลงชื่อเข้าใช้อีกครั้งเป็น {name}",
   "Signed in as {name}.": "ลงชื่อเข้าใช้เป็น {name} แล้ว",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "หน้าของ Microsoft เองจะเปิดในเบราว์เซอร์ของคุณ Horizon ไม่เห็นรหัสผ่านของคุณเลย",
-  "Play online with your Microsoft account": "เล่นออนไลน์ด้วยบัญชี Microsoft ของคุณ"
+  "Play online with your Microsoft account": "เล่นออนไลน์ด้วยบัญชี Microsoft ของคุณ",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

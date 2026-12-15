@@ -576,10 +576,19 @@ impl Launcher {
             prompt: Some(tr("Choose").to_string().into()),
         });
         cx.spawn(async move |this, cx| {
-            let Ok(Ok(Some(mut paths))) = paths.await else {
-                return;
+            let chosen = match paths.await {
+                Ok(Ok(Some(mut paths))) => paths.pop(),
+                Ok(Ok(None)) => None,
+                Ok(Err(e)) => {
+                    let _ = this.update(cx, |this, cx| {
+                        this.background_error = Some(format!("{e}"));
+                        cx.notify();
+                    });
+                    return;
+                }
+                Err(_) => return,
             };
-            let Some(path) = paths.pop() else {
+            let Some(path) = chosen else {
                 return;
             };
             let _ = this.update(cx, |this, cx| {
@@ -631,6 +640,47 @@ impl Launcher {
         .detach();
     }
 
+    /// Downloads the picture whose address is on the clipboard: a player's own wallpaper.
+    fn background_from_clipboard(&mut self, cx: &mut Context<Self>) {
+        if self.background_fetching {
+            return;
+        }
+        let Some(url) = cx.read_from_clipboard().and_then(|c| c.text()) else {
+            self.background_error = Some(tr("The clipboard has no picture address.").to_string());
+            cx.notify();
+            return;
+        };
+        let url = url.trim().to_string();
+        if !(url.starts_with("https://") || url.starts_with("http://")) {
+            self.background_error =
+                Some(tr("Copy a picture's https:// address first.").to_string());
+            cx.notify();
+            return;
+        }
+        self.background_fetching = true;
+        self.background_error = None;
+        cx.notify();
+        let dir = backend::data_dir().join("wallpapers");
+        cx.spawn(async move |this, cx| {
+            let result = cx
+                .background_executor()
+                .spawn(async move { horizon_launcher::wallpaper::fetch_url(&url, &dir) })
+                .await;
+            let _ = this.update(cx, |this, cx| {
+                this.background_fetching = false;
+                match result {
+                    Ok(path) => {
+                        this.take_background(&path);
+                        let _ = std::fs::remove_file(path);
+                    }
+                    Err(e) => this.background_error = Some(e),
+                }
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+
     pub(super) fn home_background_row(&self, cx: &mut Context<Self>) -> Div {
         let t = self.theme;
         let custom = self.home_background().is_some();
@@ -646,13 +696,25 @@ impl Launcher {
                 cx.notify();
             })),
         );
-        actions = actions.child(
-            button("background-find", "Find a wallpaper", Kind::Ghost, &t).on_click(cx.listener(
-                |this, _: &ClickEvent, _, cx| {
-                    this.find_wallpaper(cx);
-                },
-            )),
-        );
+        actions = actions
+            .child(
+                button("background-find", "Find a wallpaper", Kind::Ghost, &t).on_click(
+                    cx.listener(|this, _: &ClickEvent, _, cx| {
+                        this.find_wallpaper(cx);
+                    }),
+                ),
+            )
+            .child(
+                button(
+                    "background-from-clipboard",
+                    "From clipboard",
+                    Kind::Ghost,
+                    &t,
+                )
+                .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
+                    this.background_from_clipboard(cx);
+                })),
+            );
         if custom {
             actions = actions.child(
                 button("background-reset", "Landscape", Kind::Ghost, &t).on_click(cx.listener(

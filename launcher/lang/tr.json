@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "{name} olarak tekrar oturum aç",
   "Signed in as {name}.": "Signed in as {name}.",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "Microsoft'un kendi sayfası tarayıcında açılır. Horizon parolanı asla görmez.",
-  "Play online with your Microsoft account": "Microsoft hesabınla çevrim içi oyna"
+  "Play online with your Microsoft account": "Microsoft hesabınla çevrim içi oyna",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

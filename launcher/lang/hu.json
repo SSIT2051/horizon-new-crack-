@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "Jelentkezzen be újra mint {name}",
   "Signed in as {name}.": "Bejelentkezve mint {name}.",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "A Microsoft saját oldala nyílik meg a böngészőjében. A Horizon soha nem látja a jelszavát.",
-  "Play online with your Microsoft account": "Játsszon online a Microsoft-fiókjával"
+  "Play online with your Microsoft account": "Játsszon online a Microsoft-fiókjával",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

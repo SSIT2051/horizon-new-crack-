@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "Pierakstieties vēlreiz kā {name}",
   "Signed in as {name}.": "Pierakstījies kā {name}.",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "Microsoft lapa tiek atvērta jūsu pārlūkā. Horizon nekad neredz jūsu paroli.",
-  "Play online with your Microsoft account": "Spēlējiet tiešsaistē ar savu Microsoft kontu"
+  "Play online with your Microsoft account": "Spēlējiet tiešsaistē ar savu Microsoft kontu",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

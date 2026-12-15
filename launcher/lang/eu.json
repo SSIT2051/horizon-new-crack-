@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "Hasi saioa berriro {name} gisa",
   "Signed in as {name}.": "{name} gisa hasi da saioa.",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "Microsoft-en orria irekitzen da zure arakatzailean. Horizon ez du inoiz zure pasahitza ikusten.",
-  "Play online with your Microsoft account": "Jokatu linean zure Microsoft kontuarekin"
+  "Play online with your Microsoft account": "Jokatu linean zure Microsoft kontuarekin",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "Жүйеге {name} ретінде қайта кіру",
   "Signed in as {name}.": "{name} ретінде кірдіңіз.",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "Браузеріңізде Microsoft-тың жеке беті ашылады. Horizon құпия сөзіңізді ешқашан көрмейді.",
-  "Play online with your Microsoft account": "Microsoft тіркелгісімен онлайн ойнаңыз"
+  "Play online with your Microsoft account": "Microsoft тіркелгісімен онлайн ойнаңыз",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

@@ -44,11 +44,14 @@ pub enum Status {
 
 struct Shared {
     wanted: Status,
+    /// The account or offline name that plays, shown on Discord so the profile is recognizable.
+    account: Option<String>,
     stop: bool,
     stopped: bool,
 }
 static SHARED: Mutex<Shared> = Mutex::new(Shared {
     wanted: Status::Launcher,
+    account: None,
     stop: false,
     stopped: false,
 });
@@ -74,14 +77,20 @@ pub fn start(enabled: bool) {
 
 /// What the launcher shows now; only a change wakes the thread. Free without [`start`].
 pub fn set(status: Status) {
+    set_account(status, None);
+}
+
+/// [`set`] with the name that plays, so Discord shows which profile is in use.
+pub fn set_account(status: Status, account: Option<String>) {
     let Some(thread) = THREAD.get() else {
         return;
     };
     let mut shared = lock();
-    if shared.wanted == status {
+    if shared.wanted == status && shared.account == account {
         return;
     }
     shared.wanted = status;
+    shared.account = account;
     drop(shared);
     thread.unpark();
 }
@@ -103,13 +112,13 @@ fn lock() -> std::sync::MutexGuard<'static, Shared> {
 
 fn run() {
     let mut client: Option<Client> = None;
-    let mut sent: Option<(Status, Instant)> = None;
+    let mut sent: Option<(Status, Option<String>, Instant)> = None;
     let mut last_try: Option<Instant> = None;
     let mut limit = RateLimit::default();
     loop {
-        let (wanted, stop) = {
+        let (wanted, account, stop) = {
             let s = lock();
-            (s.wanted, s.stop)
+            (s.wanted, s.account.clone(), s.stop)
         };
         if stop || wanted == Status::Off {
             if let Some(mut c) = client.take() {
@@ -137,9 +146,11 @@ fn run() {
                 continue;
             }
         }
-        let due = sent.is_none_or(|(w, at)| w != wanted || now - at >= REFRESH);
+        let due = sent
+            .as_ref()
+            .is_none_or(|(w, a, at)| *w != wanted || *a != account || now - *at >= REFRESH);
         if !due {
-            let (_, at) = sent.expect("sent");
+            let at = sent.as_ref().expect("sent").2;
             std::thread::park_timeout(REFRESH - (now - at));
             continue;
         }
@@ -150,8 +161,8 @@ fn run() {
         }
         limit.record(now);
         let c = client.as_mut().expect("connected");
-        match c.set_activity(activity(wanted)) {
-            Ok(()) => sent = Some((wanted, now)),
+        match c.set_activity(activity(wanted, account.as_deref())) {
+            Ok(()) => sent = Some((wanted, account.clone(), now)),
             Err(_) => {
                 client = None;
                 sent = None;
@@ -160,13 +171,14 @@ fn run() {
     }
 }
 
-/// The activity Discord shows for `status`; `None` clears it. Only the launcher's own state is
-/// sent: never a world, a server or an account.
-fn activity(status: Status) -> Option<Value> {
+/// The activity Discord shows for `status`; `None` clears it. Only the launcher's own state and
+/// the name that plays are sent: never a world, a server or a token.
+fn activity(status: Status, account: Option<&str>) -> Option<Value> {
     match status {
         Status::Off => None,
         Status::Launcher => Some(json!({
             "details": "In the launcher",
+            "state": account.map(|a| format!("Playing as {a}")).unwrap_or_else(|| "No account selected".into()),
             "assets": {"large_image": "horizon", "large_text": "Horizon"},
         })),
     }
@@ -373,12 +385,15 @@ mod tests {
     }
 
     #[test]
-    fn activities_show_the_launcher_and_nothing_private() {
-        assert_eq!(activity(Status::Off), None);
-        let launcher = activity(Status::Launcher).unwrap();
+    fn activities_show_the_launcher_and_the_name_that_plays() {
+        assert_eq!(activity(Status::Off, None), None);
+        let launcher = activity(Status::Launcher, None).unwrap();
         assert_eq!(launcher["details"], "In the launcher");
-        assert!(launcher.get("state").is_none());
+        assert_eq!(launcher["state"], "No account selected");
         assert_eq!(launcher["assets"]["large_image"], "horizon");
+        let named = activity(Status::Launcher, Some("Steve")).unwrap();
+        assert_eq!(named["state"], "Playing as Steve");
+        assert_eq!(named["assets"]["large_image"], "horizon");
     }
 
     #[test]
@@ -426,7 +441,7 @@ mod tests {
             nonce: 0,
         };
         client.handshake().unwrap();
-        let shown = activity(Status::Launcher);
+        let shown = activity(Status::Launcher, Some("Steve"));
         client.set_activity(shown.clone()).unwrap();
         let got = server.join().unwrap();
         assert_eq!(got["cmd"], "SET_ACTIVITY");

@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "Meld weer aan as {name}",
   "Signed in as {name}.": "Aangemeld as {name}.",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "Microsoft se eie bladsy maak in jou blaaier oop. Horizon sien nooit jou wagwoord nie.",
-  "Play online with your Microsoft account": "Speel aanlyn met jou Microsoft-rekening"
+  "Play online with your Microsoft account": "Speel aanlyn met jou Microsoft-rekening",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

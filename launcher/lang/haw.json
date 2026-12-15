@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "E ʻeʻe hou me {name}",
   "Signed in as {name}.": "Kau inoa ma ke ʻano he {name}.",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "Wehe ʻia ko Microsoft ʻaoʻao ponoʻī ma kāu polokalamu kele pūnaewele. ʻAʻole ʻike ʻo Horizon i kāu ʻōlelo huna.",
-  "Play online with your Microsoft account": "E pāʻani ma ka pūnaewele me kāu moʻokāki Microsoft"
+  "Play online with your Microsoft account": "E pāʻani ma ka pūnaewele me kāu moʻokāki Microsoft",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

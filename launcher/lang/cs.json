@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "Znovu se přihlaste jako {name}",
   "Signed in as {name}.": "Jste přihlášeni jako {name}.",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "Vlastní stránka Microsoftu se otevře ve vašem prohlížeči. Horizon vaše heslo nikdy nevidí.",
-  "Play online with your Microsoft account": "Hrajte online se svým účtem Microsoft"
+  "Play online with your Microsoft account": "Hrajte online se svým účtem Microsoft",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

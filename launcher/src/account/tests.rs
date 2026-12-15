@@ -854,6 +854,31 @@ fn offline_names_play_without_an_owner_in_this_fork() {
 }
 
 #[test]
+fn a_verified_owner_covers_downloads_when_another_account_plays() {
+    let store = MemoryStore::default();
+    let mut accounts = signed_in(&store, &secrets("mc-token", true));
+    accounts.accounts.push(Account {
+        provider: Provider::ElyBy,
+        uuid: "ely".into(),
+        name: "Ely".into(),
+        skin: None,
+        cape: None,
+    });
+    accounts.selected = Some("ely".into());
+    assert_eq!(accounts.owner(&store).unwrap().0.name, "Notch");
+}
+
+#[test]
+fn a_signed_in_account_that_does_not_own_still_starts_the_game_offline() {
+    assert!(GATE_OPEN);
+    let store = MemoryStore::default();
+    let mut accounts = signed_in(&store, &secrets("mc-token", false));
+    let (_, ep) = mock(|m| m.owns_game = false);
+    let pass = launch_for_game(&ep, Some("test-client"), &store, &mut accounts, false).unwrap();
+    assert!(pass.session.is_none() && pass.owner.is_none());
+}
+
+#[test]
 fn the_developer_option_plays_offline_names_without_an_owner() {
     let store = MemoryStore::default();
     let mut accounts = Accounts::default();

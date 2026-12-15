@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "Conectați-vă din nou ca {name}",
   "Signed in as {name}.": "Conectat ca {name}.",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "Pagina Microsoft se deschide în browser. Horizon nu vă vede niciodată parola.",
-  "Play online with your Microsoft account": "Jucați online cu contul Microsoft"
+  "Play online with your Microsoft account": "Jucați online cu contul Microsoft",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

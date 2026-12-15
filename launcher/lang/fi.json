@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "Kirjaudu uudelleen sisään käyttäjänä {name}",
   "Signed in as {name}.": "Kirjautunut sisään nimellä {name}.",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "Microsoftin oma sivu avautuu selaimessasi. Horizon ei koskaan näe salasanaasi.",
-  "Play online with your Microsoft account": "Pelaa verkossa Microsoft-tililläsi"
+  "Play online with your Microsoft account": "Pelaa verkossa Microsoft-tililläsi",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

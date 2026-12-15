@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "ხელახლა შედით როგორც {name}",
   "Signed in as {name}.": "შესული ხართ როგორც {name}.",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "Microsoft-ის საკუთარი გვერდი იხსნება თქვენს ბრაუზერში. Horizon არასოდეს ხედავს თქვენს პაროლს.",
-  "Play online with your Microsoft account": "ითამაშეთ ონლაინ თქვენი Microsoft ანგარიშით"
+  "Play online with your Microsoft account": "ითამაშეთ ონლაინ თქვენი Microsoft ანგარიშით",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

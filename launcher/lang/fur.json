@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "Accedi di gnûf come {name}",
   "Signed in as {name}.": "Accedût come {name}.",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "La pagjine proprie di Microsoft si vierç tal navigadôr. Horizon no viôt mai la tô clâf.",
-  "Play online with your Microsoft account": "Zuegâ in rêt cul to conto Microsoft"
+  "Play online with your Microsoft account": "Zuegâ in rêt cul to conto Microsoft",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

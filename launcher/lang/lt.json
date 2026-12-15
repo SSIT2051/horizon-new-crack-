@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "Prisijunkite dar kartą kaip {name}",
   "Signed in as {name}.": "Prisijungta kaip {name}.",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "Naršyklėje atsidaro paties „Microsoft“ puslapis. „Horizon“ niekada nemato jūsų slaptažodžio.",
-  "Play online with your Microsoft account": "Žaiskite internetu su savo „Microsoft“ paskyra"
+  "Play online with your Microsoft account": "Žaiskite internetu su savo „Microsoft“ paskyra",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

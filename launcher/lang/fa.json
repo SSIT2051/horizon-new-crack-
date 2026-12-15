@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "دوباره با نام {name} وارد شوید",
   "Signed in as {name}.": "با نام {name} وارد شده است.",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "صفحهٔ خود Microsoft در مرورگرتان باز می‌شود. Horizon هرگز رمز عبور شما را نمی‌بیند.",
-  "Play online with your Microsoft account": "با حساب Microsoft خود آنلاین بازی کنید"
+  "Play online with your Microsoft account": "با حساب Microsoft خود آنلاین بازی کنید",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

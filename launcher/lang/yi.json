@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "צייכן אין ווידער ווי {name}",
   "Signed in as {name}.": "איינגעשריבן ווי {name}.",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "די אייגענע בלאַט פון Microsoft עפֿנט זיך אין דיין בלעטערער. Horizon קיינמאָל זעט דיין פּאַראָל.",
-  "Play online with your Microsoft account": "שפּיל אָנליין מיט דיין Microsoft חשבון"
+  "Play online with your Microsoft account": "שפּיל אָנליין מיט דיין Microsoft חשבון",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "Skráðu þig inn aftur sem {name}",
   "Signed in as {name}.": "Skráður inn sem {name}.",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "Síða Microsoft opnast í vafranum þínum. Horizon sér aldrei lykilorðið þitt.",
-  "Play online with your Microsoft account": "Spilaðu á netinu með Microsoft-reikningnum þínum"
+  "Play online with your Microsoft account": "Spilaðu á netinu með Microsoft-reikningnum þínum",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "Sínigh isteach arís mar {name}",
   "Signed in as {name}.": "Sínithe isteach mar {name}.",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "Osclaíonn leathanach Microsoft féin i do bhrabhsálaí. Ní fheiceann Horizon do phasfhocal riamh.",
-  "Play online with your Microsoft account": "Seinn ar líne le do chuntas Microsoft"
+  "Play online with your Microsoft account": "Seinn ar líne le do chuntas Microsoft",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

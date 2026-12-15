@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "Эмиэ киирэн {name}",
   "Signed in as {name}.": "{name} быһыытынан киирдибит.",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "Браузергар Microsoft бэйэтин страницата арыллар. Horizon парольгун хаһан да көрбөт.",
-  "Play online with your Microsoft account": "Microsoft аккаунккытынан онлайн оонньоо"
+  "Play online with your Microsoft account": "Microsoft аккаунккытынан онлайн оонньоо",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

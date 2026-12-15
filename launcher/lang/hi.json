@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "{name} के रूप में फिर से साइन इन करें",
   "Signed in as {name}.": "{name} के रूप में साइन इन किया गया।",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "Microsoft का अपना पेज आपके ब्राउज़र में खुलता है। Horizon आपका पासवर्ड कभी नहीं देखता।",
-  "Play online with your Microsoft account": "अपने Microsoft खाते से ऑनलाइन खेलें"
+  "Play online with your Microsoft account": "अपने Microsoft खाते से ऑनलाइन खेलें",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

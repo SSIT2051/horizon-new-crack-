@@ -14,6 +14,8 @@ use serde::Deserialize;
 const WALLHAVEN: &str = "https://wallhaven.cc/api/v1/search?q=minecraft%20landscape&categories=100&purity=100&sorting=random&atleast=1920x1080&ratios=16x9";
 /// Bing's daily picture: a calm landscape, no key needed.
 const BING: &str = "https://www.bing.com/HPImageArchive.aspx?format=js&idx=0&n=8&mkt=en-US";
+/// Picsum's random picture: a last resort that needs no key and no search.
+const PICSUM: &str = "https://picsum.photos/1920/1080";
 /// The same limit `themes::keep_background` enforces.
 const MAX_BYTES: u64 = 40 * 1024 * 1024;
 
@@ -40,23 +42,49 @@ struct BingImage {
 /// Fetches one picture into `dir` and returns its path. `dir` is a scratch folder; the caller
 /// hands the file to `themes::keep_background` and removes it.
 pub fn fetch(dir: &Path) -> Result<PathBuf, String> {
-    let url = find_url()?;
-    let bytes = download(&url)?;
-    let ext = extension(&bytes).ok_or_else(|| {
+    // Each source is tried whole (its list, then the picture): a Wallhaven picture host that
+    // doesn't answer must not stop Bing or Picsum from being tried.
+    let mut last = String::new();
+    for url in find_urls() {
+        match download(&url) {
+            Ok(bytes) => return write_picture(dir, &bytes),
+            Err(e) => last = e,
+        }
+    }
+    Err(last)
+}
+
+/// Fetches the picture at `url` (a player's own link) into `dir` and returns its path.
+pub fn fetch_url(url: &str, dir: &Path) -> Result<PathBuf, String> {
+    let url = url.trim();
+    if !url.starts_with("https://") && !url.starts_with("http://") {
+        return Err(format!("{url}: a picture's https:// address, please."));
+    }
+    let bytes = download(url)?;
+    write_picture(dir, &bytes)
+}
+
+fn write_picture(dir: &Path, bytes: &[u8]) -> Result<PathBuf, String> {
+    let ext = extension(bytes).ok_or_else(|| {
         "The wallpaper service sent something that isn't a picture. Try again later.".to_string()
     })?;
     std::fs::create_dir_all(dir).map_err(|e| format!("{}: {e}", dir.display()))?;
     let path = dir.join(format!("horizon-wallpaper-{}.{ext}", std::process::id()));
-    std::fs::write(&path, &bytes).map_err(|e| format!("{}: {e}", path.display()))?;
+    std::fs::write(&path, bytes).map_err(|e| format!("{}: {e}", path.display()))?;
     Ok(path)
 }
 
-/// A Minecraft landscape from Wallhaven, else Bing's daily picture.
-fn find_url() -> Result<String, String> {
-    match wallhaven_url() {
-        Ok(url) => Ok(url),
-        Err(wallhaven) => bing_url().map_err(|bing| format!("{wallhaven}; {bing}")),
+/// A Minecraft landscape from Wallhaven, else Bing's daily picture, else a random Picsum photo.
+fn find_urls() -> Vec<String> {
+    let mut urls = Vec::new();
+    if let Ok(url) = wallhaven_url() {
+        urls.push(url);
     }
+    if let Ok(url) = bing_url() {
+        urls.push(url);
+    }
+    urls.push(PICSUM.to_string());
+    urls
 }
 
 fn wallhaven_url() -> Result<String, String> {
@@ -141,6 +169,13 @@ mod tests {
         let bing = br#"{"images":[{"url":"/th?id=OHR.Somewhere_1920x1080.jpg"}]}"#;
         let found: Bing = serde_json::from_slice(bing).unwrap();
         assert_eq!(found.images[0].url, "/th?id=OHR.Somewhere_1920x1080.jpg");
+    }
+
+    #[test]
+    fn a_custom_wallpaper_needs_a_web_address() {
+        let dir = std::env::temp_dir();
+        assert!(fetch_url("not a url", &dir).is_err());
+        assert!(fetch_url("file:///etc/passwd", &dir).is_err());
     }
 
     #[test]

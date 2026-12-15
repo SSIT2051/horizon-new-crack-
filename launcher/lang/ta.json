@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "{name} ஆக மீண்டும் உள்நுழையவும்",
   "Signed in as {name}.": "{name} ஆக உள்நுழைந்துள்ளார்.",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "Microsoft-இன் சொந்தப் பக்கம் உங்கள் உலாவியில் திறக்கும். Horizon உங்கள் கடவுச்சொல்லை ஒருபோதும் பார்ப்பதில்லை.",
-  "Play online with your Microsoft account": "உங்கள் Microsoft கணக்குடன் ஆன்லைனில் விளையாடுங்கள்"
+  "Play online with your Microsoft account": "உங்கள் Microsoft கணக்குடன் ஆன்லைனில் விளையாடுங்கள்",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

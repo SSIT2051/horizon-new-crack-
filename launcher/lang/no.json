@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "Logg på igjen som {name}",
   "Signed in as {name}.": "Logget på som {name}.",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "Microsofts egen side åpnes i nettleseren din. Horizon ser aldri passordet ditt.",
-  "Play online with your Microsoft account": "Spill på nett med Microsoft-kontoen din"
+  "Play online with your Microsoft account": "Spill på nett med Microsoft-kontoen din",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }

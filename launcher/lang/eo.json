@@ -1171,5 +1171,8 @@
   "Sign in again as {name}": "Ensalutu denove kiel {name}",
   "Signed in as {name}.": "Ensalutinta kiel {name}.",
   "Microsoft's own page opens in your browser. Horizon never sees your password.": "La propra paĝo de Microsoft malfermiĝas en via retumilo. Horizon neniam vidas vian pasvorton.",
-  "Play online with your Microsoft account": "Ludu interrete per via Microsoft konto"
+  "Play online with your Microsoft account": "Ludu interrete per via Microsoft konto",
+  "From clipboard": "From clipboard",
+  "The clipboard has no picture address.": "The clipboard has no picture address.",
+  "Copy a picture's https:// address first.": "Copy a picture's https:// address first."
 }
