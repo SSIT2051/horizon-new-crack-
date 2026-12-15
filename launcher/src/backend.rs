@@ -2175,6 +2175,33 @@ pub fn download_version_for_owner(
 /// (the instance's own, else one found here, else Mojang's, downloaded), and the game in the
 /// instance's folder. The caller wraps it (`launch::wrap`) and never logs it: it holds the token.
 /// A Java instance's game, ready to start; `server` (`host[:port]`) is joined once it has.
+/// The folder that holds `id`'s version file: this launcher's own, else the first launcher's
+/// folder that has it (the official launcher, Prism, MultiMC, the Modrinth App...). Vanilla
+/// versions then start from files already on the machine, without a download.
+fn java_game_root(id: &str, own: &Path) -> PathBuf {
+    let relative = match mojang::relative(id) {
+        Ok(relative) => relative,
+        Err(_) => return own.to_path_buf(),
+    };
+    let has = |root: &Path| {
+        root.join("versions")
+            .join(&relative)
+            .join(format!("{id}.json"))
+            .is_file()
+    };
+    if has(own) {
+        return own.to_path_buf();
+    }
+    if let Some(folders) = sources::Folders::current() {
+        for (_, root) in sources::known_folders(sources::Os::current(), &folders) {
+            if has(&root) {
+                return root;
+            }
+        }
+    }
+    own.to_path_buf()
+}
+
 pub fn java_game(
     instance: &crate::instances::Instance,
     server: Option<&str>,
@@ -2187,18 +2214,22 @@ pub fn java_game(
         )
     })?;
     let player = account::java_player()?;
-    let minecraft = data_dir().join("minecraft");
+    let own = data_dir().join("minecraft");
+    // A Vanilla version already in another launcher's folder starts from there: no download and
+    // no Microsoft account. A loader's profile is installed into this launcher's own folder.
+    let minecraft = match game.loader {
+        None => java_game_root(&game.minecraft, &own),
+        Some(_) => own.clone(),
+    };
     let id = mojang::relative(&game.minecraft)?;
     let natives = minecraft.join("natives").join(&id);
+    let version_json = minecraft
+        .join("versions")
+        .join(&id)
+        .join(format!("{}.json", game.minecraft));
     // Each version and loader profile is fetched once; it then starts offline too.
-    let downloaded = |id: &str| -> Result<PathBuf, String> {
-        Ok(minecraft
-            .join("versions")
-            .join(mojang::relative(id)?)
-            .join(".downloaded"))
-    };
-    let marker = downloaded(&game.minecraft)?;
-    if !marker.is_file() {
+    let marker = own.join("versions").join(&id).join(".downloaded");
+    if !marker.is_file() && !version_json.is_file() {
         let listed = crate::minecraft_versions::load()?;
         let version = listed.find(&game.minecraft)?;
         download_version_for_owner(&version.id, &version.sha1, log)?;
@@ -2238,6 +2269,13 @@ pub fn java_game(
             log(format!("Downloading Java {} from Mojang", need.major));
             crate::java::install(&need, log)?
         }
+    };
+    // Loader profiles live in this launcher's own folder, so their marker does too.
+    let downloaded = |id: &str| -> Result<PathBuf, String> {
+        Ok(own
+            .join("versions")
+            .join(mojang::relative(id)?)
+            .join(".downloaded"))
     };
     let mut start = game.minecraft.clone();
     if let Some(loader) = &game.loader {
