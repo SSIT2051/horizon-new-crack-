@@ -390,7 +390,17 @@ pub fn command(version: &Value, launch: &Launch) -> Result<Command, String> {
             if p.ely { String::new() } else { p.xuid.clone() },
         ),
         ("clientid", String::new()),
-        ("user_type", if p.ely { "mojang" } else { "msa" }.into()),
+        (
+            "user_type",
+            if p.ely {
+                "mojang"
+            } else if p.token == "0" {
+                "legacy"
+            } else {
+                "msa"
+            }
+            .into(),
+        ),
         ("user_properties", "{}".into()),
         ("version_name", id.to_string()),
         (
