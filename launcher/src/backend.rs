@@ -1112,6 +1112,11 @@ fn program_mod_api_level(path: &Path) -> u32 {
 }
 
 /// Installed versions, newest tag first.
+/// Whether the game binary for `tag` is installed.
+pub fn is_installed(tag: &str) -> bool {
+    installed().iter().any(|t| t == tag)
+}
+
 pub fn installed() -> Vec<String> {
     installed_in(&versions_dir())
 }

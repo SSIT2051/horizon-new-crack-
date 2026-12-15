@@ -1834,6 +1834,9 @@ impl Launcher {
             return;
         };
         if !self.can_start(&tag) {
+            if !self.preparing && !backend::is_installed(&tag) {
+                self.client_error = Some(tr("Install this version first.").to_string());
+            }
             return;
         }
         // Native mods the start's automatic update moved on: the game they are built into is
@@ -1882,7 +1885,8 @@ impl Launcher {
     /// running or starting.
     pub(crate) fn can_start(&self, tag: &str) -> bool {
         let running = self.client.is_some() || self.starting_client.is_some();
-        starts_now(backend::is_prepared(tag), self.preparing, running)
+        let ready = backend::is_installed(tag) && backend::is_prepared(tag);
+        starts_now(ready, self.preparing, running)
     }
 
     /// Whether the selected instance's version can start now, from a shortcut (a server's Join,
