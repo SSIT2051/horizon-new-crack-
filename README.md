@@ -27,8 +27,8 @@
 
 [Horizon](https://github.com/horizon-rust/horizon) is Minecraft: Java Edition 26.3 rewritten in Rust: its own renderer, world, mobs and redstone, compatible with vanilla worlds. This repository is a fork of it where:
 
-- **No account is required.** Play starts the game offline under your own name, and everything works without one: mods, resource packs, shaders, instances, servers, friends. These builds have no Microsoft sign-in at all.
-- **Ely.by accounts work too.** Settings → Account → Ely.by signs in with an Ely.by email or username, or with **Sign in with browser** (OAuth 2.0 device code): Ely.by's own page opens, you confirm, and the launcher keeps and refreshes the token and starts the game with authlib-injector. Ely.by-enabled servers see your Ely.by profile. There is no Microsoft sign-in.
+- **No account is required.** Play starts the game offline under your own name, and everything works without one: mods, resource packs, shaders, instances, servers, friends. Microsoft sign-in is optional, only to download Minecraft: Java Edition for a Vanilla or Modded instance and to play online servers.
+- **Ely.by accounts work too.** Settings → Account → Ely.by signs in with an Ely.by email or username, or with **Sign in with browser** (OAuth 2.0 device code): Ely.by's own page opens, you confirm, and the launcher keeps and refreshes the token and starts the game with authlib-injector. Ely.by-enabled servers see your Ely.by profile. Microsoft sign-in stays optional, for Java Edition downloads.
 - **No data collection.** The launcher sends no telemetry, and every game launch sets `HORIZON_TELEMETRY_URL=off`, so the game's telemetry and its "I'm playing" ping stay off.
 - **No Shop or Wardrobe.** The cosmetics shop and wardrobe pages are removed from this fork.
 - **No ads.** The Sculk partner banner is gone from the sidebar and the Servers page.
@@ -165,7 +165,7 @@ Launcher releases are signed when `RELEASE_SIGNING_KEY` is set. Without it they 
 
 | | Horizon | Horizon Offline Launcher |
 |---|---|---|
-| Microsoft account | required | removed |
+| Microsoft account | required | optional: Java Edition downloads and online servers |
 | Ely.by account | no | optional, browser sign-in |
 | Your own skin offline | no | yes, Settings → Account |
 | Windows installer | no, a zip | yes, Setup.exe |
@@ -197,8 +197,8 @@ The game and nearly all of the code are [Horizon](https://github.com/horizon-rus
 
 [Horizon](https://github.com/horizon-rust/horizon) — это Minecraft: Java Edition 26.3, заново написанный на Rust: свои рендер, мир, мобы и редстоун, совместимые с ванильными мирами. Этот репозиторий — его форк, в котором:
 
-- **Аккаунт не нужен.** «Играть» запускает игру офлайн под вашим ником, и без аккаунта работает всё: моды, ресурс-паки, шейдеры, сборки, серверы, друзья. Входа через Microsoft в этих сборках нет вообще.
-- **Аккаунты Ely.by тоже работают.** «Настройки → Аккаунт → Ely.by» — вход по email или нику Ely.by либо кнопкой **«Войти через браузер»** (OAuth 2.0 device code): открывается страница Ely.by, вы подтверждаете вход, а лаунчер хранит и обновляет токен и запускает игру с authlib-injector. Серверы с Ely.by видят ваш профиль. Входа через Microsoft нет.
+- **Аккаунт не нужен.** «Играть» запускает игру офлайн под вашим ником, и без аккаунта работает всё: моды, ресурс-паки, шейдеры, сборки, серверы, друзья. Вход через Microsoft необязателен: он нужен только для скачивания Minecraft: Java Edition (сборки Vanilla или Modded) и игры на онлайн-серверах.
+- **Аккаунты Ely.by тоже работают.** «Настройки → Аккаунт → Ely.by» — вход по email или нику Ely.by либо кнопкой **«Войти через браузер»** (OAuth 2.0 device code): открывается страница Ely.by, вы подтверждаете вход, а лаунчер хранит и обновляет токен и запускает игру с authlib-injector. Серверы с Ely.by видят ваш профиль. Вход через Microsoft остаётся необязательным — для скачивания Java Edition.
 - **Никакого сбора данных.** Лаунчер ничего не отправляет, а игра запускается с `HORIZON_TELEMETRY_URL=off`, поэтому телеметрия и пинг «I'm playing» тоже выключены.
 - **Без магазина и гардероба.** Страницы магазина косметики и гардероба удалены из этого форка.
 - **Без рекламы.** Баннер партнёра Sculk убран из боковой панели и со страницы серверов.
