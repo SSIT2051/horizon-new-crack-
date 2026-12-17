@@ -1,9 +1,9 @@
 {
-  "checked_at": "2026-12-16T16:22:37Z",
-  "upstream_commit": "87f37a793e5d08fbce702adf80f12c1f943157de",
-  "upstream_launcher_commit": "4a0c7c4e96a801954600cce870cc2bfb1c9810d2",
+  "checked_at": "2026-12-17T11:58:25Z",
+  "upstream_commit": "2da1c007d805b4090fc10812762944a3d1a59667",
+  "upstream_launcher_commit": "1b4c6289668efc6858c8578ab20fc3e8ec14cbb2",
   "upstream_launcher_version": "0.2.0",
   "upstream_game_release": "launcher@0.2.110",
-  "status": "current",
-  "note": "No official launcher change since the last check."
+  "status": "launcher-changed",
+  "note": "The official launcher changed. This fork patches its own launcher; review the new official code for features worth porting. The game needs nothing."
 }
