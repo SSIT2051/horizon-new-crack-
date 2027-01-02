@@ -1,7 +1,7 @@
 {
-  "checked_at": "2027-01-01T14:00:33Z",
-  "upstream_commit": "4142f46ed3c9efa2b55999a00229f8f675f22437",
-  "upstream_launcher_commit": "625ef4ffed6ef06c9b9c439359fde1059c1e3e5d",
+  "checked_at": "2027-01-02T12:42:08Z",
+  "upstream_commit": "12f8727a4ae18731307bbe0453b3bff256817e85",
+  "upstream_launcher_commit": "38e7ce9c4ad0f0907444953b50be1271a11bc38a",
   "upstream_launcher_version": "0.2.0",
   "upstream_game_release": "v0.2.97",
   "status": "launcher-changed",
